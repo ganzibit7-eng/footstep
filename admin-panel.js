@@ -211,53 +211,67 @@ function create(context){
   }
   async function renderAdminTotals(){
     const el = document.getElementById('admin-stats');
-    if(!el)return false;const current=beginAdminSection('admin-stats');let ok=false;
+    const period = document.getElementById('admin-lifetime-period');
+    const retry = document.getElementById('admin-lifetime-retry');
+    if(!el || !period || !retry) return false;
+    const current = beginAdminSection('admin-stats');
     if(!sectionChecks.has('admin-stats'))el.innerHTML = '<p class="empty-admin">불러오는 중...</p>';
+    retry.disabled = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
     try{
-      const [membersRes, pointsRes, pageViewsRes] = await Promise.all([
-        readSignupMembers().then(data=>({count:data.length,error:null})),
-        adminReadRows('points_log','amount'),
-        adminReadRows('page_views','visitor_id')
-      ]);
+      const {data, error} = await sb.rpc('admin_lifetime_stats').abortSignal(controller.signal);
+      if(!current()) return false;
+      if(error) throw error;
+      const keys = ['views','visitors','engaged_visitors','members','points_issued'];
+      if(!data || !keys.every(key => Number.isSafeInteger(data[key]) && data[key] >= 0)
+        || !Number.isFinite(Date.parse(data.as_of))
+        || (data.views > 0 && !Number.isFinite(Date.parse(data.first_at)))){
+        throw new Error('invalid_lifetime_stats');
+      }
       const userCourseCount = context.courses.filter(c=>c.ownerId).length;
-      const seedCourseCount = allCourses().length - userCourseCount;
       const totalReviews = Object.values(context.reviews).reduce((s,list)=>s+list.length, 0);
-      if(!current())return false;
-      for(const result of [membersRes,pointsRes,pageViewsRes])if(result.error)throw result.error;
-      if(!Array.isArray(pointsRes.data)||!Array.isArray(pageViewsRes.data))throw new Error('invalid_rows');
-      const totalMembers = membersRes.count || 0;
-      const totalPointsIssued = (pointsRes.data||[]).reduce((s,r)=>s+Math.max(0,Number(r.amount)||0), 0);
-      const pvRows = pageViewsRes.data || [];
-      const totalPageViews = pvRows.length;
-      const totalUniqueVisitors = new Set(pvRows.map(r=>r.visitor_id).filter(Boolean)).size;
       const stats = [
         { num: allCourses().length, label:'전체 코스' },
         { num: userCourseCount, label:'사용자 등록 코스' },
         { num: allBins().length, label:'배변봉투함' },
         { num: context.facilities.length, label:'동반시설' },
         { num: totalReviews, label:'리뷰 수' },
-        { num: totalMembers, label:'가입 회원' },
-        { num: totalPointsIssued.toLocaleString(), label:'누적 지급 포인트' },
-        { num: totalUniqueVisitors.toLocaleString(), label:'누적 방문 브라우저', detail:'visitors' },
-        { num: totalPageViews.toLocaleString(), label:'누적 페이지뷰', detail:'pageviews' },
+        { num: data.members, label:'현재 가입 회원' },
+        { num: data.points_issued, label:'누적 지급 포인트' },
+        { num: data.engaged_visitors, label:'누적 활동 확인 브라우저' },
+        { num: data.visitors, label:'누적 방문 브라우저', detail:'visitors' },
+        { num: data.views, label:'누적 집계 포함 조회', detail:'pageviews' },
       ];
+      period.textContent = data.first_at
+        ? `방문 기록 기간 · ${adminDayKey(data.first_at)} ~ ${adminDayKey(data.as_of)} (KST)`
+        : '집계에 포함된 방문 기록이 아직 없어요.';
+      period.hidden = false;
       el.innerHTML = stats.map(s=>{
-        const clickable = s.detail ? ' clickable' : '';
-        return `<div class="stat-card${clickable}" ${s.detail ? `data-stat-detail="${s.detail}"` : ''}><div class="num">${s.num}</div><div class="label">${s.label}</div></div>`;
+        const content = `<span class="num">${s.num.toLocaleString('ko-KR')}</span><span class="label">${s.label}</span>`;
+        return s.detail
+          ? `<button type="button" class="stat-card clickable" data-stat-detail="${s.detail}">${content}</button>`
+          : `<div class="stat-card">${content}</div>`;
       }).join('');
       el.querySelectorAll('[data-stat-detail]').forEach(card=>{
         card.addEventListener('click', ()=> toggleVisitorTrend(card.dataset.statDetail));
       });
-      markAdminSection('admin-stats','ready');ok=true;
+      retry.hidden = true;
+      markAdminSection('admin-stats','ready');
+      return true;
     }catch(e){
-      if(!current())return false;
-      console.error(e);
-      if(!sectionChecks.has('admin-stats'))el.innerHTML = '<p class="empty-admin">통계를 불러오지 못했어요.</p>';markAdminSection('admin-stats','error');
+      if(!current()) return false;
+      console.warn('관리자 누적 통계 조회 실패', e?.code || e?.message || '');
+      if(!sectionChecks.has('admin-stats'))el.innerHTML = '<p class="empty-admin">통계를 불러오지 못했어요.</p>';
+      retry.hidden = false;
+      markAdminSection('admin-stats','error');
+      return false;
+    }finally{
+      clearTimeout(timeout);
+      if(current()) retry.disabled = false;
     }
-    if(!current())return false;
-    renderAdminTopCourses();
-    return ok;
   }
+  document.getElementById('admin-lifetime-retry')?.addEventListener('click', () => loadAdminDetail('stats'));
 
   // ===== 실시간 접속자 =====
   let liveVisitorInterval = null;
