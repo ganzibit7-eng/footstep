@@ -1,6 +1,6 @@
 (function(root){'use strict';
 const VERSION='20261106-corrections';
-const PANEL_VERSION='20261129-lifetime';
+const PANEL_VERSION='20261129-lifetime2';
 const CSV_PARSER='https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js';
 const scripts=new Map();
 let stylesheet=null;
