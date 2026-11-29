@@ -9,6 +9,50 @@ test('server identity and role rejection prevent all activity reads',async()=>{f
 test('duplicate pending detail loads coalesce and close suppresses late private content',async()=>{const c=client(),gate=deferred();c.auth.getUser=()=>gate.promise;const h=controller(c),a=h.control.open('member');assert.equal(h.control.open('member'),a);h.control.close();gate.resolve({data:{user:{id:'admin'}}});assert.equal(await a,false);assert.equal(c.reads.length,0);assert.deepEqual(h.events,['begin']);});
 test('latest member selection wins; logout and disposal invalidate pending reads',async()=>{const c=client(),gate=deferred();c.auth.getUser=()=>gate.promise;const h=controller(c),a=h.control.open('first'),b=h.control.open('second');gate.resolve({data:{user:{id:'admin'}}});assert.equal(await a,false);assert.equal(await b,true);assert(!h.events.includes('first'));assert(h.events.includes('second'));h.control.dispose();assert.equal(await h.control.open('third'),false);const c2=client(),gate2=deferred();c2.auth.getUser=()=>gate2.promise;const h2=controller(c2),pending=h2.control.open('member');h2.setViewer(null);gate2.resolve({data:{user:{id:'admin'}}});assert.equal(await pending,false);assert.equal(c2.reads.length,0);});
 test('missing member snapshot or local role never starts a detail request',async()=>{const c=client(),h=controller(c);h.setSnapshot(false);assert.equal(await h.control.open('missing'),false);h.setSnapshot(true);h.setAdmin(false);assert.equal(await h.control.open('member'),false);assert.equal(c.reads.length,0);});
-test('cumulative stats reject failed point/view reads and retain last valid cards',async()=>{const src=fs.readFileSync(require.resolve('../admin-panel.js'),'utf8');const fn=src.slice(src.indexOf('  async function renderAdminTotals(){'),src.indexOf('\n  ',src.indexOf('    return ok;'))+5);for(const failed of ['points_log','page_views']){let state;const el={innerHTML:'previous valid cards'},ctx={document:{getElementById:()=>el},beginAdminSection:()=>()=>true,sectionChecks:new Map([['admin-stats',new Date()]]),markAdminSection:(_,s)=>state=s,readSignupMembers:async()=>[],adminReadRows:async table=>table===failed?{error:Error('network')}:{data:[]},context:{courses:[],reviews:{},facilities:[]},allCourses:()=>[],allBins:()=>[],renderAdminTopCourses(){},renderAdminTodayStats:async()=>true,renderHourlyStats:async()=>true,console:{error(){}}};vm.createContext(ctx);vm.runInContext(fn,ctx);assert.equal(await ctx.renderAdminTotals(),false);assert.equal(el.innerHTML,'previous valid cards');assert.equal(state,'error');}});
+function lifetimeHarness(response, {previous=false, current=true}={}){
+  const source=fs.readFileSync(require.resolve('../admin-panel.js'),'utf8');
+  const start=source.indexOf('  async function renderAdminTotals(){');
+  const end=source.indexOf("  document.getElementById('admin-lifetime-retry')",start);
+  const nodes={
+    'admin-stats':{innerHTML:previous?'previous valid cards':'',querySelectorAll:()=>[]},
+    'admin-lifetime-period':{hidden:true},'admin-lifetime-retry':{hidden:true}
+  };
+  const states=[],calls=[];
+  const context={
+    document:{getElementById:id=>nodes[id]},beginAdminSection:()=>()=>current,
+    sectionChecks:new Map(previous?[['admin-stats',new Date()]]:[]),
+    markAdminSection:(_,state)=>states.push(state),
+    sb:{rpc(name){calls.push(name);return{abortSignal(signal){assert.equal(signal.aborted,false);return Promise.resolve(response);}};}},
+    context:{courses:[],reviews:{},facilities:[]},allCourses:()=>[],allBins:()=>[],
+    adminDayKey:value=>new Date(Date.parse(value)+9*3600000).toISOString().slice(0,10),
+    AbortController,setTimeout,clearTimeout,console:{warn(){}}
+  };
+  vm.createContext(context);vm.runInContext(source.slice(start,end),context);
+  return {render:context.renderAdminTotals,nodes,states,calls};
+}
+test('all retained traffic is rendered using one aggregate and the recorded KST period',async()=>{
+  const h=lifetimeHarness({data:{views:120000,visitors:10237,engaged_visitors:5601,members:25,
+    points_issued:1800,first_at:'2026-08-30T16:00:00Z',as_of:'2026-11-29T13:00:00Z'}});
+  assert.equal(await h.render(),true);
+  assert.deepEqual(h.calls,['admin_lifetime_stats']);
+  assert.match(h.nodes['admin-stats'].innerHTML,/120,000/);
+  assert.match(h.nodes['admin-stats'].innerHTML,/10,237/);
+  assert.match(h.nodes['admin-lifetime-period'].textContent,/2026-08-31 ~ 2026-11-29/);
+  assert.equal(h.nodes['admin-lifetime-retry'].hidden,true);
+  assert.deepEqual(h.states,['ready']);
+});
+test('lifetime failure offers retry and preserves a previously verified result',async()=>{
+  for(const response of [{error:Error('network')},{data:{views:null}}]){
+    const h=lifetimeHarness(response,{previous:true});
+    assert.equal(await h.render(),false);
+    assert.equal(h.nodes['admin-stats'].innerHTML,'previous valid cards');
+    assert.equal(h.nodes['admin-lifetime-retry'].hidden,false);
+    assert.equal(h.nodes['admin-lifetime-retry'].disabled,false);
+    assert.deepEqual(h.states,['error']);
+  }
+  const h=lifetimeHarness({error:Error('network')},{current:false});
+  assert.equal(await h.render(),false);
+  assert.deepEqual(h.states,[]);
+});
 test('late activity after logout cannot render private member history',async()=>{const c=client(),gate=deferred();c.from=()=>{const q={select(){return q},eq(){return q},order(){return q},limit(){return q},then(ok){return gate.promise.then(ok)}};return q;};const h=controller(c),pending=h.control.open('member');for(let i=0;i<10;i++)await Promise.resolve();h.setAdmin(false);gate.resolve({data:[],count:0});assert.equal(await pending,false);assert(!h.events.some(x=>typeof x==='object'));});
 test('refresh reports failed sections explicitly and blocks duplicate runs',async()=>{const src=fs.readFileSync(require.resolve('../admin-panel.js'),'utf8'),a=src.indexOf('  async function refreshAdminDashboard(){'),b=src.indexOf("  document.getElementById('admin-refresh-btn')",a);const button={disabled:false},status={textContent:''},gate=deferred();let calls=0;const ctx={context:{myDeviceId:'admin'},isAdminUser:()=>true,isSuperAdmin:()=>true,document:{getElementById:id=>id==='admin-refresh-btn'?button:id==='admin-last-refreshed'?status:{hidden:true}},loadData:()=>{calls++;return gate.promise;},renderAllMemberList:async()=>false,renderAdminTraffic:async()=>true,renderAdminSummary:async()=>true,renderAdminStats:async()=>false,renderLiveVisitorCount:async()=>true,renderAdminList(){},renderPendingApprovals(){},renderManagerList:async()=>true,AdminAnalytics:{kstTime:()=> '12:00 KST'},toast(){}};vm.createContext(ctx);vm.runInContext(src.slice(a,b),ctx);const first=ctx.refreshAdminDashboard();await ctx.refreshAdminDashboard();assert.equal(calls,1);assert.equal(button.disabled,true);gate.resolve();await first;assert.match(status.textContent,/표시 중 활동 통계/);assert.match(status.textContent,/회원 집계/);assert.equal(button.disabled,false);});
