@@ -9,7 +9,7 @@ test('server identity and role rejection prevent all activity reads',async()=>{f
 test('duplicate pending detail loads coalesce and close suppresses late private content',async()=>{const c=client(),gate=deferred();c.auth.getUser=()=>gate.promise;const h=controller(c),a=h.control.open('member');assert.equal(h.control.open('member'),a);h.control.close();gate.resolve({data:{user:{id:'admin'}}});assert.equal(await a,false);assert.equal(c.reads.length,0);assert.deepEqual(h.events,['begin']);});
 test('latest member selection wins; logout and disposal invalidate pending reads',async()=>{const c=client(),gate=deferred();c.auth.getUser=()=>gate.promise;const h=controller(c),a=h.control.open('first'),b=h.control.open('second');gate.resolve({data:{user:{id:'admin'}}});assert.equal(await a,false);assert.equal(await b,true);assert(!h.events.includes('first'));assert(h.events.includes('second'));h.control.dispose();assert.equal(await h.control.open('third'),false);const c2=client(),gate2=deferred();c2.auth.getUser=()=>gate2.promise;const h2=controller(c2),pending=h2.control.open('member');h2.setViewer(null);gate2.resolve({data:{user:{id:'admin'}}});assert.equal(await pending,false);assert.equal(c2.reads.length,0);});
 test('missing member snapshot or local role never starts a detail request',async()=>{const c=client(),h=controller(c);h.setSnapshot(false);assert.equal(await h.control.open('missing'),false);h.setSnapshot(true);h.setAdmin(false);assert.equal(await h.control.open('member'),false);assert.equal(c.reads.length,0);});
-function lifetimeHarness(response, {previous=false, current=true}={}){
+function lifetimeHarness(response, {previous=false, current=true, catalog={courses:555,facilities:4147,places:21844}}={}){
   const source=fs.readFileSync(require.resolve('../admin-panel.js'),'utf8');
   const start=source.indexOf('  async function renderAdminTotals(){');
   const end=source.indexOf("  document.getElementById('admin-lifetime-retry')",start);
@@ -23,6 +23,7 @@ function lifetimeHarness(response, {previous=false, current=true}={}){
     sectionChecks:new Map(previous?[['admin-stats',new Date()]]:[]),
     markAdminSection:(_,state)=>states.push(state),
     sb:{rpc(name){calls.push(name);return{abortSignal(signal){assert.equal(signal.aborted,false);return Promise.resolve(response);}};}},
+    fetch:async url=>{assert.equal(url,'/data/public-counts.json');return {ok:!!catalog,json:async()=>catalog};},
     context:{courses:[],reviews:{},facilities:[]},allCourses:()=>[],allBins:()=>[],
     adminDayKey:value=>new Date(Date.parse(value)+9*3600000).toISOString().slice(0,10),
     AbortController,setTimeout,clearTimeout,console:{warn(){}}
@@ -37,9 +38,20 @@ test('all retained traffic is rendered using one aggregate and the recorded KST 
   assert.deepEqual(h.calls,['admin_lifetime_stats']);
   assert.match(h.nodes['admin-stats'].innerHTML,/120,000/);
   assert.match(h.nodes['admin-stats'].innerHTML,/10,237/);
+  assert.match(h.nodes['admin-stats'].innerHTML,/4,147.*공개 동반장소/);
+  assert.match(h.nodes['admin-stats'].innerHTML,/555.*공개 산책코스/);
+  assert.match(h.nodes['admin-stats'].innerHTML,/21,844.*공개 반려생활 장소/);
   assert.match(h.nodes['admin-lifetime-period'].textContent,/2026-08-31 ~ 2026-11-29/);
   assert.equal(h.nodes['admin-lifetime-retry'].hidden,true);
   assert.deepEqual(h.states,['ready']);
+});
+test('unavailable public counts stay unknown while the real cumulative traffic is still displayed',async()=>{
+  const h=lifetimeHarness({data:{views:10,visitors:7,engaged_visitors:3,members:5,
+    points_issued:9,first_at:'2026-09-01T00:00:00Z',as_of:'2026-11-29T13:00:00Z'}},{catalog:null});
+  assert.equal(await h.render(),true);
+  assert.match(h.nodes['admin-stats'].innerHTML,/확인 불가.*공개 동반장소/);
+  assert.match(h.nodes['admin-stats'].innerHTML,/>10<.*누적 집계 포함 조회/);
+  assert.equal(h.nodes['admin-lifetime-retry'].hidden,false);
 });
 test('lifetime failure offers retry and preserves a previously verified result',async()=>{
   for(const response of [{error:Error('network')},{data:{views:null}}]){

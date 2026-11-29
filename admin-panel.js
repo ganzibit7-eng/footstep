@@ -220,8 +220,14 @@ function create(context){
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     try{
-      const {data, error} = await sb.rpc('admin_lifetime_stats').abortSignal(controller.signal);
+      const [traffic, catalog] = await Promise.all([
+        sb.rpc('admin_lifetime_stats').abortSignal(controller.signal),
+        fetch('/data/public-counts.json', {cache:'no-cache', signal:controller.signal})
+          .then(response => response.ok ? response.json() : null)
+          .catch(() => null)
+      ]);
       if(!current()) return false;
+      const {data, error} = traffic;
       if(error) throw error;
       const keys = ['views','visitors','engaged_visitors','members','points_issued'];
       if(!data || !keys.every(key => Number.isSafeInteger(data[key]) && data[key] >= 0)
@@ -232,10 +238,11 @@ function create(context){
       const userCourseCount = context.courses.filter(c=>c.ownerId).length;
       const totalReviews = Object.values(context.reviews).reduce((s,list)=>s+list.length, 0);
       const stats = [
-        { num: allCourses().length, label:'전체 코스' },
+        { num: catalog?.courses, label:'공개 산책코스' },
         { num: userCourseCount, label:'사용자 등록 코스' },
         { num: allBins().length, label:'배변봉투함' },
-        { num: context.facilities.length, label:'동반시설' },
+        { num: catalog?.facilities, label:'공개 동반장소' },
+        { num: catalog?.places, label:'공개 반려생활 장소' },
         { num: totalReviews, label:'리뷰 수' },
         { num: data.members, label:'현재 가입 회원' },
         { num: data.points_issued, label:'누적 지급 포인트' },
@@ -248,7 +255,8 @@ function create(context){
         : '집계에 포함된 방문 기록이 아직 없어요.';
       period.hidden = false;
       el.innerHTML = stats.map(s=>{
-        const content = `<span class="num">${s.num.toLocaleString('ko-KR')}</span><span class="label">${s.label}</span>`;
+        const value = Number.isSafeInteger(s.num) && s.num >= 0 ? s.num.toLocaleString('ko-KR') : '확인 불가';
+        const content = `<span class="num">${value}</span><span class="label">${s.label}</span>`;
         return s.detail
           ? `<button type="button" class="stat-card clickable" data-stat-detail="${s.detail}">${content}</button>`
           : `<div class="stat-card">${content}</div>`;
@@ -256,7 +264,7 @@ function create(context){
       el.querySelectorAll('[data-stat-detail]').forEach(card=>{
         card.addEventListener('click', ()=> toggleVisitorTrend(card.dataset.statDetail));
       });
-      retry.hidden = true;
+      retry.hidden = ['courses','facilities','places'].every(key => Number.isSafeInteger(catalog?.[key]) && catalog[key] >= 0);
       markAdminSection('admin-stats','ready');
       return true;
     }catch(e){
