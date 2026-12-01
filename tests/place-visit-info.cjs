@@ -3,6 +3,16 @@ const root=path.resolve(__dirname,'..'),Evidence=require('../place-evidence.js')
 const records=JSON.parse(fs.readFileSync(path.join(root,'place-evidence.js'),'utf8').match(/const records=(\[[\s\S]*?\]);\r?\n/)[1]);
 const transferred=new Set(JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync(path.join(root,'docs/detail-editorial-20261025/gallery-transfer.json.gz')))).objects.map(x=>'/'+x.key));
 const coverage=JSON.parse(fs.readFileSync(path.join(root,'docs/nationwide-expansion-20261020e/summary.json')));
+test('Dongnae Bistro publishes the corrected entrance and evening-only schedule',()=>{
+ const id='mfds_20261111_9b209c159c51fd0501';
+ const html=fs.readFileSync(path.join(root,'places',id,'index.html'),'utf8');
+ assert(html.includes('명륜로 145, 2층 (산성식육점 위). 동래역 4번 출구에서 약 375m.'));
+ assert(html.includes('월~토 17:00~24:00 · 브레이크타임 없음 (2026년 12월 2일부터)'));
+ assert(html.includes('월~토 23:00'));
+ assert(html.includes('매주 일요일'));
+ assert(html.includes('https://m.place.naver.com/restaurant/1142664073/home'));
+ assert(!/어바웃더슈트|11:30|13:30|리조또|하우스 샐러드/.test(html));
+});
 test('official visit facts remain identity and description bound, with their own date and source',()=>{
  let visits=0,notes=0;for(const r of records){if(!r.visitInfo)continue;visits++;if(r.visitInfo.petNotes.length)notes++;
   assert.equal(Evidence.visit({...r,address:r.address+' 다른 주소'}),null);assert.equal(Evidence.visit({...r,description:r.description+' 변경'}),null);
