@@ -56,7 +56,7 @@ test('home content and all search records stay intact after approved home remova
   'place-photos.js':'20261113-venue-followup',
   'place-conditions.js':'20261111-pet-audit',
  };
- let homeBeforeAudit=h;
+ let homeBeforeAudit=h.replace('course-pet-access.js?v=20261201-precision','course-pet-access.js?v=20261201-expansion');
  for(const [file,version] of Object.entries(precedingCacheVersions)){
   homeBeforeAudit=homeBeforeAudit.replaceAll(file+'?v=20261201-expansion',file+'?v='+version);
  }

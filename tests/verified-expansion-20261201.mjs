@@ -111,6 +111,9 @@ test('each walk publishes its verified access policy, own photo and only the sup
     assert.equal(source,e.source,row.id);
     assert(e.routeSource.startsWith('https://')&&e.scope.trim(),row.id);
     assert.deepEqual(courseAccess.get(row)?.conditions,e.conditions,row.id);
+    const serialized = {...row, lat: Number(row.lat.toPrecision(15)), lng: Number(row.lng.toPrecision(15))};
+    assert.deepEqual(courseAccess.get(serialized)?.conditions, e.conditions, row.id);
+    assert.equal(courseAccess.get({...serialized, lat: serialized.lat + 0.000001}), null, row.id);
     assert.equal(courseAccess.get({...row,name:row.name+' 다른 곳'}),null,row.id);
     assert(addresses.get(row)?.address,row.id);
     assert(own.includes(esc(e.conditions['동반 관련 상세정보'])),row.id);
