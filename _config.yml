@@ -883,3 +883,25 @@ exclude:
   - assets/place-supplement/kto-2820641-2a578b2a0919.jpg
   - assets/place-supplement/kto-1624617-95ee3e69c1e5.jpg
   - assets/place-supplement/kto-1624617-dd16d0210d75.jpg
+  # Originals of withdrawn listings (2026-12-01) are retained in Git.
+  - assets/place-supplement/kto-2730866-2d0b1cdeb497.jpg
+  - assets/place-supplement/kto-2727223-8b0caba02e9a.jpg
+  - assets/place-supplement/kto-2726665-cf8f2573e7fd.jpg
+  - assets/place-supplement/kto-2762799-737579837796.jpg
+  - assets/place-supplement/kto-2739370-51de8538799a.jpg
+  - assets/place-supplement/kto-2738781-5dc96cbb535c.jpg
+  - assets/place-supplement/kto-2729253-8bb407daf22e.jpg
+  - assets/place-supplement/kto-2726796-489b7068a399.jpg
+  - assets/place-supplement/kto-2726649-4ad73c2c35b2.jpg
+  - assets/place-supplement/kto-2734066-3a91b8cd137a.jpg
+  - assets/place-supplement/kto-2734296-5cfbb54dab92.jpg
+  - assets/place-supplement/kto-2743236-fb06e1f3b497.jpg
+  - assets/place-supplement/kto-2730840-8826b1705c8b.jpg
+  - assets/place-supplement/kto-2729132-f12308b59053.jpg
+  - assets/place-supplement/kto-2740122-388faf3c8d6f.jpg
+  - assets/place-supplement/kto-2744522-a79f92761745.jpg
+  - assets/place-supplement/kto-3046273-49651b4f0f94.jpg
+  - assets/place-supplement/kto-2731150-76ba8f682f64.jpg
+  - assets/place-supplement/kto-2729566-4b68bde9cbd5.jpg
+  - assets/place-supplement/kto-2740048-c80adb50a961.jpg
+  - assets/place-supplement/kto-2726659-252cacc1b9f4.jpg

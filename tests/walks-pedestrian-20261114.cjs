@@ -4,6 +4,7 @@ const {readFileSync}=require('node:fs');
 const {createHash}=require('node:crypto');
 const batch=require('../docs/walks-pedestrian-20261114/batch.json');
 const prior=require('../docs/walks-followup-20261114/batch.json');
+const next=require('../docs/expansion-20261201/batch.json');
 const Access=require('../course-pet-access.js');
 const Addresses=require('../course-addresses.js');
 const Photos=require('../course-photos.js');
@@ -13,7 +14,8 @@ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 test('new and revised walks follow exact consecutive public path nodes',()=>{
  assert.equal(batch.publicBefore,prior.publicAfter);
  assert.equal(batch.publicAfter,batch.publicBefore+batch.courses.length);
- assert.equal(batch.publicAfter,require('../data/public-counts.json').courses);
+ assert.equal(batch.publicAfter,next.baseline.courses);
+ assert.equal(require('../data/public-counts.json').courses,next.baseline.courses+next.courses.length);
  const reviewed=[...batch.updates.map(x=>x.after.id.split('_').at(-1)),...Object.keys(batch.holds)];
  assert.deepEqual(reviewed.sort(),Object.keys(prior.holds).sort());
  for(const row of [...batch.courses,...batch.updates.map(x=>x.after)]){

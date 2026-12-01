@@ -1,0 +1,1240 @@
+{
+  "checked": "2026-12-01",
+  "publicBefore": 555,
+  "publicAfter": 575,
+  "courses": [
+    {
+      "id": "walk_20261201_kto_125716",
+      "name": "양양 동호해변 옆 해안 산책로",
+      "description": "반려견은 해변 옆 산책로로 걸어야 합니다. 백사장은 반려동물 출입 제한 구역입니다. 인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=868 확인일: 2026-12-01",
+      "lat": 38.054660819643,
+      "lng": 128.685343041758,
+      "path": null,
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "강원관광재단·한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_2588752",
+      "name": "강릉 월화거리 월화교 보행 구간",
+      "description": "강릉역에서 이어지는 월화거리 중 남대천 위 보행교 구간입니다. 양쪽 끝의 접속부에서 다리로 진입합니다. 인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요. 지도에 표시한 보행 구간의 길이는 공개 지도 좌표로 계산했습니다. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=382 확인일: 2026-12-01",
+      "lat": 37.7530966,
+      "lng": 128.9005683,
+      "path": [
+        [
+          37.7530966,
+          128.9005683
+        ],
+        [
+          37.7530768,
+          128.9006036
+        ],
+        [
+          37.7514103,
+          128.9023638
+        ]
+      ],
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "제안 경로"
+      ],
+      "diff": "미확인",
+      "distance": "0.24km",
+      "author": "강원관광재단·한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_2721544",
+      "name": "강릉 강문솟대다리 건너는 길",
+      "description": "경포천이 바다에 닿는 곳에서 두 해변 쪽을 연결하는 보도교입니다. 백사장과 항구 작업장은 이 구간에서 제외됩니다. 인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요. 지도에 표시한 보행 구간의 길이는 공개 지도 좌표로 계산했습니다. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=390 확인일: 2026-12-01",
+      "lat": 37.7976549,
+      "lng": 128.9164586,
+      "path": [
+        [
+          37.7976549,
+          128.9164586
+        ],
+        [
+          37.7976802,
+          128.9165248
+        ],
+        [
+          37.7977452,
+          128.9165728
+        ],
+        [
+          37.797747,
+          128.9166733
+        ],
+        [
+          37.7977073,
+          128.9166756
+        ],
+        [
+          37.7975954,
+          128.9166847
+        ],
+        [
+          37.7975124,
+          128.9167669
+        ],
+        [
+          37.7971479,
+          128.9171529
+        ],
+        [
+          37.7970991,
+          128.9171974
+        ],
+        [
+          37.7970383,
+          128.9171964
+        ],
+        [
+          37.7968555,
+          128.9168971
+        ],
+        [
+          37.79679,
+          128.9168592
+        ]
+      ],
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "제안 경로"
+      ],
+      "diff": "미확인",
+      "distance": "0.16km",
+      "author": "강원관광재단·한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_2821072",
+      "name": "강릉 사근진해중공원 전망대 계단길",
+      "description": "해변 쪽 전망대 입구에서 날개 모양의 계단을 따라 전망 공간까지 오릅니다. 계단 이용이 어려운 반려견은 유의해 주세요. 인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=391 확인일: 2026-12-01",
+      "lat": 37.8127223199453,
+      "lng": 128.898873784301,
+      "path": null,
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "강원관광재단·한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_129585",
+      "name": "강릉 소돌아들바위공원 해안 산책로",
+      "description": "소돌해안일주 산책로에서 아들바위와 해안 바위 지형을 볼 수 있습니다. 바닷가 암반과 물 안은 안내 구간에서 제외합니다. 인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=376 확인일: 2026-12-01",
+      "lat": 37.9058805920416,
+      "lng": 128.830106770044,
+      "path": null,
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "강원관광재단·한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_2702470",
+      "name": "화천 꺼먹다리 목교 산책",
+      "description": "화천댐 아래에 놓인 검은 나무 상판을 따라 강 양쪽을 잇는 교량입니다. 문화유산 관람 시에는 현장 통제와 보행 안내를 따라 주세요. 인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=334 확인일: 2026-12-01",
+      "lat": 38.1066359327397,
+      "lng": 127.762350035117,
+      "path": null,
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "강원관광재단·한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_2568667",
+      "name": "화천 동구래마을 야생화단지와 연꽃단지 산책로",
+      "description": "토종 야생화가 자라는 단지에서 연꽃단지 쪽으로 이어지는 길입니다. 인근 공예공방 체험과 실내 관람은 이 코스에서 제외합니다. 인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=328 확인일: 2026-12-01",
+      "lat": 38.0409705085163,
+      "lng": 127.663880391243,
+      "path": null,
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "강원관광재단·한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_1223212",
+      "name": "동해 논골담길 묵호등대 벽화골목",
+      "description": "논골1길에서 골목 벽화를 지나 묵호등대 쪽으로 올라갑니다. 경사와 계단이 있는 주거 골목이므로 대문 안이나 상점으로 들어가지 않고 공공 보행로를 따라 주세요. 인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=324 확인일: 2026-12-01",
+      "lat": 37.5527701604314,
+      "lng": 129.116586815158,
+      "path": null,
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "강원관광재단·한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_125777",
+      "name": "정선 아우라지 강변 둘레길",
+      "description": "합류 지점 주변 강변에서 걷는 산책입니다. 줄배 탑승과 하천 횡단, 야영장 이용은 이 코스에 포함하지 않습니다. 인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=296 확인일: 2026-12-01",
+      "lat": 37.4738755278697,
+      "lng": 128.723111351452,
+      "path": null,
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "강원관광재단·한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_127770",
+      "name": "평창 허브나라농원 야외 허브정원 산책",
+      "description": "정원 관람로에서 허브와 꽃을 볼 수 있습니다. 운영기관은 안고 다닐 수 있는 소형견만 받으며 가든카페·식당과 펜션은 이 산책에 포함하지 않습니다. 동반 범위는 안고 다닐 수 있는 소형견 · 중형견과 대형견 출입 제한입니다. 야외에서는 목줄을 착용해 주세요. 식음료 시설에 반려견을 동반할 수 없습니다. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://www.herbnara.com/default/mp1/mp1_sub13.php?sub=05 확인일: 2026-12-01",
+      "lat": 37.6358093569298,
+      "lng": 128.342651261219,
+      "path": null,
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "강원관광재단·한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_1949976",
+      "name": "평창 대관령 하늘목장 너른풍경길",
+      "description": "목장 안내도에서 너른풍경길 표지를 따라 걷는 구간입니다. 트랙터마차 탑승, 축사 출입과 선자령 등산은 별도입니다. 동반 범위는 소형·중형·대형견 · 법정 맹견과 운영기관 지정 제한 견종 제외입니다. 출입 인증·서약서를 작성하고 등록된 반려견에 1.5m 이내 목줄을 착용해 주세요. 질병·발정 중인 개와 공격성이 있는 개는 출입이 제한됩니다. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://skyranch.co.kr/spectacle/pet.php 확인일: 2026-12-01",
+      "lat": 37.7117423422807,
+      "lng": 128.732139394581,
+      "path": null,
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "강원관광재단·한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_125694",
+      "name": "강릉 송정해변 딴봉마을 솔숲 산책로",
+      "description": "해변 입구에서 모래사장 옆의 소나무 숲길을 걷습니다. 해수욕장 개장 기간에는 동반이 제한될 수 있습니다. 해변 운영기관에 당일 허용 구역을 확인해 주세요. 인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=400 확인일: 2026-12-01",
+      "lat": 37.7768513530577,
+      "lng": 128.938127787474,
+      "path": null,
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "강원관광재단·한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_2714850",
+      "name": "동해 추암조각공원 촛대바위길",
+      "description": "공원에 전시된 조각을 지나 촛대바위 방향으로 이어지는 육상 보행길입니다. 출렁다리와 백사장은 이 코스에서 제외합니다. 인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요. 지도에 표시한 보행 구간의 길이는 공개 지도 좌표로 계산했습니다. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=326 확인일: 2026-12-01",
+      "lat": 37.4784945,
+      "lng": 129.1580599,
+      "path": [
+        [
+          37.4784945,
+          129.1580599
+        ],
+        [
+          37.4784895,
+          129.1581302
+        ],
+        [
+          37.4784849,
+          129.1581944
+        ],
+        [
+          37.4784668,
+          129.1583469
+        ],
+        [
+          37.478396,
+          129.1589426
+        ],
+        [
+          37.4783757,
+          129.1590056
+        ],
+        [
+          37.4783449,
+          129.1590424
+        ],
+        [
+          37.4779644,
+          129.1591908
+        ],
+        [
+          37.4776408,
+          129.1592767
+        ],
+        [
+          37.4772492,
+          129.1593196
+        ],
+        [
+          37.4768235,
+          129.159384
+        ],
+        [
+          37.4766128,
+          129.1593979
+        ],
+        [
+          37.4764999,
+          129.1594034
+        ]
+      ],
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "제안 경로"
+      ],
+      "diff": "미확인",
+      "distance": "0.30km",
+      "author": "강원관광재단·한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_127872",
+      "name": "삼척 맹방해변 뒤편 송림 산책로",
+      "description": "백사장 뒤의 소나무 숲을 걷는 구간입니다. 송림보호구역은 야영이 금지되어 있습니다. 해수욕장 개장 기간에는 동반이 제한될 수 있습니다. 해변 운영기관에 당일 허용 구역을 확인해 주세요. 인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=307 확인일: 2026-12-01",
+      "lat": 37.3897485747995,
+      "lng": 129.231979105918,
+      "path": null,
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "강원관광재단·한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_126010",
+      "name": "서천 마량리 동백나무숲 동백정 오름길",
+      "description": "언덕의 돌계단을 올라 동백나무 사이로 동백정에 닿는 길입니다. 이 코스는 정자 내부 출입을 안내하지 않습니다. 동반 범위는 맹견을 제외한 견종입니다. 목줄 착용 및 배변봉투 지참이 필요합니다. 대형견은 입마개를 착용해 주세요. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=126010&langDiv=KOR 확인일: 2026-12-01",
+      "lat": 36.1375,
+      "lng": 126.4935,
+      "path": null,
+      "tags": [
+        "충남",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_129659",
+      "name": "가평 어비계곡 물가 데크 산책길",
+      "description": "물길을 따라 놓인 데크와 데크다리에서 계곡을 감상하는 산책입니다. 비가 온 뒤에는 수위와 현장 통제를 확인하고 계곡 안으로 내려가지 마세요. 개 목줄을 착용하고 배설물을 수거할 봉투를 지참한 보호자에 한해 동반이 허용됩니다. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=129659&langDiv=KOR 확인일: 2026-12-01",
+      "lat": 37.6002078291,
+      "lng": 127.4950729288,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_2557807",
+      "name": "부산 송도 거북섬 구름산책로",
+      "description": "거북섬 쪽으로 이어지는 해상 보행교입니다. 일부 바닥은 투명 강화유리와 격자로 되어 있습니다. 눈·비·강풍이나 보수 공사 때에는 출입이 제한될 수 있습니다. 동반 범위는 전 견종입니다. 목줄과 배변봉투를 준비하고 배설물은 바로 처리해 주세요. 맹견은 입마개를 착용해야 합니다. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2557807&langDiv=KOR 확인일: 2026-12-01",
+      "lat": 35.0753645109,
+      "lng": 129.0224999494,
+      "path": null,
+      "tags": [
+        "부산",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_1907688",
+      "name": "대전 대청호오백리길 4구간 명상정원 데크길",
+      "description": "마산동 쉼터 쪽에서 무장애 데크길을 따라 호반의 명상정원에 이릅니다. 지도 표시는 동구가 안내하는 정원 위치입니다. 동반 범위는 전 견종입니다. 목줄과 배변봉투를 준비하고 배설물은 바로 처리해 주세요. 맹견은 입마개를 착용해야 합니다. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=1907688&langDiv=KOR 확인일: 2026-12-01",
+      "lat": 36.37965805348714,
+      "lng": 127.48562428801554,
+      "path": null,
+      "tags": [
+        "대전",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_2603800",
+      "name": "고령 트리독스 캠핑장 반려견 산책로",
+      "description": "캠핑·피크닉 이용객이 반려견과 함께 걸을 수 있는 시설 안 산책로입니다. 사유 시설이므로 방문 전에 운영자에게 예약과 당일 이용 가능 여부를 확인해 주세요. 동반 범위는 예방접종을 마친 전 견종입니다. 목줄과 배변봉투를 준비하고 배설물은 바로 처리해 주세요. 맹견은 입마개를 착용해야 합니다. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2603800&langDiv=KOR 확인일: 2026-12-01",
+      "lat": 35.6504820091,
+      "lng": 128.2300755203,
+      "path": null,
+      "tags": [
+        "경북",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    },
+    {
+      "id": "walk_20261201_kto_2930674",
+      "name": "진주휴게소 부산방향 반려견 산책로",
+      "description": "휴게소 안 반려견 전용 공간에서 걷는 짧은 구간입니다. 놀이터의 중소형견과 대형견 공간은 체고 40cm를 기준으로 구분됩니다. 동반 범위는 전 견종 · 체고별 구역 구분입니다. 전용 공간으로 들어가거나 나올 때는 목줄을 착용해 주세요. 지도는 이 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2930674&langDiv=KOR 확인일: 2026-12-01",
+      "lat": 35.1596926521,
+      "lng": 128.1219839764,
+      "path": null,
+      "tags": [
+        "경남",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "created_at": "2026-12-01T13:13:24.545Z",
+      "status": "approved"
+    }
+  ],
+  "updates": [],
+  "evidence": [
+    {
+      "id": "walk_20261201_kto_125716",
+      "contentId": "125716",
+      "source": "https://dangdangmap.net/pet/tour/spot?contentSeq=868",
+      "routeSource": "https://tour.yangyang.go.kr/pub/yysea.do?mode=v&seq=138",
+      "coordinateSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=868",
+      "additionalSources": [
+        "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=125716&langDiv=KOR"
+      ],
+      "scope": "동호해변 백사장 옆의 육상 산책로",
+      "conditions": {
+        "동반구분": "동호해변 백사장 옆의 육상 산책로에서 반려견과 함께 걸을 수 있습니다.",
+        "동반시 필요사항": "인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요.",
+        "동반 관련 상세정보": "반려견은 해변 옆 산책로로 걸어야 합니다. 백사장은 반려동물 출입 제한 구역입니다."
+      },
+      "rawStructuredPet": null,
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          38.054660819643,
+          128.685343041758
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=125716&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/51/3518251_image2_1.jpg",
+        "title": "양양_동호해변 (3)",
+        "rightsType": "Type1",
+        "sourceSha256": "9d0c2fd9d8303265ec4248b4f1668d5ca42050483710784c7318fbb937929445",
+        "assetSha256": "6d1dbe9939a37a94a26ebf109d3440668a16578020728025ffff5615d3ee234a"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_2588752",
+      "contentId": "2588752",
+      "source": "https://dangdangmap.net/pet/tour/spot?contentSeq=382",
+      "routeSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=382",
+      "coordinateSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=382",
+      "additionalSources": [
+        "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2588752&langDiv=KOR"
+      ],
+      "scope": "폐철도 산책로 월화거리에서 남대천을 건너는 월화교",
+      "conditions": {
+        "동반구분": "폐철도 산책로 월화거리에서 남대천을 건너는 월화교에서 반려견과 함께 걸을 수 있습니다.",
+        "동반시 필요사항": "인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요.",
+        "동반 관련 상세정보": "강릉역에서 이어지는 월화거리 중 남대천 위 보행교 구간입니다. 양쪽 끝의 접속부에서 다리로 진입합니다."
+      },
+      "rawStructuredPet": null,
+      "coordinates": {
+        "kind": "mapped-pedestrian-way",
+        "wayId": 1324003202,
+        "nodes": [
+          12251898877,
+          13416338892,
+          12251898878
+        ],
+        "meters": 245
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2588752&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/06/4136306_image2_1.jpg",
+        "title": "강원_강릉_강릉 월화거리 (2).jpg",
+        "rightsType": "Type1",
+        "sourceSha256": "74ec22b809f21b55051e0221aa671fdb5bd4fbb32bb1915d8dc078d6e24b087a",
+        "assetSha256": "ac4233a647fe17267dbfb78d15e859cd5d7243c84bedc889e16caa6abe37f963"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_2721544",
+      "contentId": "2721544",
+      "source": "https://dangdangmap.net/pet/tour/spot?contentSeq=390",
+      "routeSource": "https://access.visitkorea.or.kr/ms/detail.do?cotId=728e2480-8b56-4f8a-bf80-4cf872439562",
+      "coordinateSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=390",
+      "additionalSources": [
+        "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2721544&langDiv=KOR"
+      ],
+      "scope": "경포해변 쪽과 강문해변 쪽을 잇는 강문솟대다리 보행로",
+      "conditions": {
+        "동반구분": "경포해변 쪽과 강문해변 쪽을 잇는 강문솟대다리 보행로에서 반려견과 함께 걸을 수 있습니다.",
+        "동반시 필요사항": "인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요.",
+        "동반 관련 상세정보": "경포천이 바다에 닿는 곳에서 두 해변 쪽을 연결하는 보도교입니다. 백사장과 항구 작업장은 이 구간에서 제외됩니다."
+      },
+      "rawStructuredPet": null,
+      "coordinates": {
+        "kind": "mapped-pedestrian-way",
+        "wayId": 472264142,
+        "nodes": [
+          4664816711,
+          4664816712,
+          4664816713,
+          4664816714,
+          4664816715,
+          4664816716,
+          4664816717,
+          4664816718,
+          4664816719,
+          4664816720,
+          5973803936,
+          5420328808
+        ],
+        "meters": 160
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2721544&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/16/4145216_image2_1.jpg",
+        "title": "강릉_강문솟대다리 (3).jpg",
+        "rightsType": "Type1",
+        "sourceSha256": "79d786829ebcd166513f2a607c5d433d063f6b58fb3b13ef64e0e5a33b09ae44",
+        "assetSha256": "512933745a492e36d22fa814c01b418b3059318be72bd885eaca9c1f5cb3b09b"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_2821072",
+      "contentId": "2821072",
+      "source": "https://dangdangmap.net/pet/tour/spot?contentSeq=391",
+      "routeSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=391",
+      "coordinateSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=391",
+      "additionalSources": [
+        "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2821072&langDiv=KOR"
+      ],
+      "scope": "사근진해중공원 전망대의 야외 계단과 전망 공간",
+      "conditions": {
+        "동반구분": "사근진해중공원 전망대의 야외 계단과 전망 공간에서 반려견과 함께 걸을 수 있습니다.",
+        "동반시 필요사항": "인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요.",
+        "동반 관련 상세정보": "해변 쪽 전망대 입구에서 날개 모양의 계단을 따라 전망 공간까지 오릅니다. 계단 이용이 어려운 반려견은 유의해 주세요."
+      },
+      "rawStructuredPet": null,
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          37.8127223199453,
+          128.898873784301
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2821072&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/12/4153212_image2_1.jpg",
+        "title": "강원_강릉_사근진 해중공원 전망대 (2).jpg",
+        "rightsType": "Type1",
+        "sourceSha256": "51eba5b2dde4e9449144964f9e1d13a7ce1fd32bd08f0a6e95457a06efd6814a",
+        "assetSha256": "394ee01eb796a25fa552e8bfbb6c02c55597905dd00742d052a93ef0495ecdab"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_129585",
+      "contentId": "129585",
+      "source": "https://dangdangmap.net/pet/tour/spot?contentSeq=376",
+      "routeSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=376",
+      "coordinateSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=376",
+      "additionalSources": [
+        "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=129585&langDiv=KOR"
+      ],
+      "scope": "소돌아들바위공원의 아들바위 주변 야외 보행로",
+      "conditions": {
+        "동반구분": "소돌아들바위공원의 아들바위 주변 야외 보행로에서 반려견과 함께 걸을 수 있습니다.",
+        "동반시 필요사항": "인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요.",
+        "동반 관련 상세정보": "소돌해안일주 산책로에서 아들바위와 해안 바위 지형을 볼 수 있습니다. 바닷가 암반과 물 안은 안내 구간에서 제외합니다."
+      },
+      "rawStructuredPet": {
+        "contId": "129585",
+        "acmpyTypeCd": "일부구역 동반가능",
+        "acmpyPsblCpam": "전 견종 동반 가능",
+        "acmpyNeedMtr": "목줄 착용",
+        "etcAcmpyInfo": "- 맹견의 경우, 입마개 착용 필수- 배변봉투 지참 및 배변처리 필수"
+      },
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          37.9058805920416,
+          128.830106770044
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=129585&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource_photo/42/3590142_image2_1.jpg",
+        "title": "소돌아들바위공원",
+        "rightsType": "Type1",
+        "sourceSha256": "6bd33512ad2d8a35db97392e7cc8c8a15f665e35927ac85d5942ab80fe1e0f3b",
+        "assetSha256": "425586627c5abe688014cd9e6fc8f7389e6c8d3450393919053f0e40f64c94cd"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_2702470",
+      "contentId": "2702470",
+      "source": "https://dangdangmap.net/pet/tour/spot?contentSeq=334",
+      "routeSource": "https://tour.ihc.go.kr/tour/attraction/river?contsSn=65",
+      "coordinateSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=334",
+      "additionalSources": [
+        "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2702470&langDiv=KOR"
+      ],
+      "scope": "북한강 위 꺼먹다리의 공개 보행 구간",
+      "conditions": {
+        "동반구분": "북한강 위 꺼먹다리의 공개 보행 구간에서 반려견과 함께 걸을 수 있습니다.",
+        "동반시 필요사항": "인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요.",
+        "동반 관련 상세정보": "화천댐 아래에 놓인 검은 나무 상판을 따라 강 양쪽을 잇는 교량입니다. 문화유산 관람 시에는 현장 통제와 보행 안내를 따라 주세요."
+      },
+      "rawStructuredPet": null,
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          38.1066359327397,
+          127.762350035117
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2702470&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/46/4121646_image2_1.jpg",
+        "title": "북한강 물길을 따라가는 화천 여행_강원_화천_꺼먹다리_6.jpg",
+        "rightsType": "Type1",
+        "sourceSha256": "cbd1fe6044c4de73cdb3e9f6188c2c9bddee8e84defd33cd1d8ee60a49afd226",
+        "assetSha256": "d00754109212356c3b478881caa77e73f20f314ea6d43f4373d142af072b2ecc"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_2568667",
+      "contentId": "2568667",
+      "source": "https://dangdangmap.net/pet/tour/spot?contentSeq=328",
+      "routeSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=328",
+      "coordinateSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=328",
+      "additionalSources": [
+        "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2568667&langDiv=KOR"
+      ],
+      "scope": "동구래마을 야생화단지에서 연꽃단지로 이어지는 야외 산책로",
+      "conditions": {
+        "동반구분": "동구래마을 야생화단지에서 연꽃단지로 이어지는 야외 산책로에서 반려견과 함께 걸을 수 있습니다.",
+        "동반시 필요사항": "인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요.",
+        "동반 관련 상세정보": "토종 야생화가 자라는 단지에서 연꽃단지 쪽으로 이어지는 길입니다. 인근 공예공방 체험과 실내 관람은 이 코스에서 제외합니다."
+      },
+      "rawStructuredPet": null,
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          38.0409705085163,
+          127.663880391243
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2568667&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/90/2921690_image2_1.jpg",
+        "title": "동구래마을_2",
+        "rightsType": "Type3",
+        "sourceSha256": "6fbea8b45ad761ec28febe23304ee80250428cecb40d6afd59e7a18820dec2eb",
+        "assetSha256": "6fbea8b45ad761ec28febe23304ee80250428cecb40d6afd59e7a18820dec2eb"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_1223212",
+      "contentId": "1223212",
+      "source": "https://dangdangmap.net/pet/tour/spot?contentSeq=324",
+      "routeSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=324",
+      "coordinateSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=324",
+      "additionalSources": [
+        "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=1223212&langDiv=KOR"
+      ],
+      "scope": "논골담길의 야외 골목길",
+      "conditions": {
+        "동반구분": "논골담길의 야외 골목길에서 반려견과 함께 걸을 수 있습니다.",
+        "동반시 필요사항": "인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요.",
+        "동반 관련 상세정보": "논골1길에서 골목 벽화를 지나 묵호등대 쪽으로 올라갑니다. 경사와 계단이 있는 주거 골목이므로 대문 안이나 상점으로 들어가지 않고 공공 보행로를 따라 주세요."
+      },
+      "rawStructuredPet": null,
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          37.5527701604314,
+          129.116586815158
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=1223212&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/67/4127867_image2_1.jpg",
+        "title": "강원_동해시_동해 논골담길(등대 담화마을) (6).jpg",
+        "rightsType": "Type1",
+        "sourceSha256": "299affaf43282516956b2927a385d2e33c24895c2dd7cba54bc4c092b964cb01",
+        "assetSha256": "f62307ca9a45b26f75f79bfb7877d1fc9ccf5daca5c3890ffd725b8132a300af"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_125777",
+      "contentId": "125777",
+      "source": "https://dangdangmap.net/pet/tour/spot?contentSeq=296",
+      "routeSource": "https://www.jeongseon.go.kr/tour/jeongseontour/attractions?contentSeq=289&mode=read",
+      "coordinateSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=296",
+      "additionalSources": [
+        "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=125777&langDiv=KOR"
+      ],
+      "scope": "송천과 골지천이 합류하는 아우라지의 강변 둘레길",
+      "conditions": {
+        "동반구분": "송천과 골지천이 합류하는 아우라지의 강변 둘레길에서 반려견과 함께 걸을 수 있습니다.",
+        "동반시 필요사항": "인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요.",
+        "동반 관련 상세정보": "합류 지점 주변 강변에서 걷는 산책입니다. 줄배 탑승과 하천 횡단, 야영장 이용은 이 코스에 포함하지 않습니다."
+      },
+      "rawStructuredPet": null,
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          37.4738755278697,
+          128.723111351452
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=125777&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource_photo/53/4073453_image2_1.jpg",
+        "title": "아우라지",
+        "rightsType": "Type1",
+        "sourceSha256": "66f020e679dc1f3d04f9f21f374f2b1d5d42fd970f9ccdfccccaeafaffe83648",
+        "assetSha256": "0387131d3b4f16de82870c6b0bfa914d362308eeb8780ccea95e36c7327c0ef2"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_127770",
+      "contentId": "127770",
+      "source": "https://www.herbnara.com/default/mp1/mp1_sub13.php?sub=05",
+      "routeSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=199",
+      "coordinateSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=199",
+      "additionalSources": [
+        "https://dangdangmap.net/pet/tour/spot?contentSeq=199",
+        "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=127770&langDiv=KOR"
+      ],
+      "scope": "허브나라농원의 야외 테마정원",
+      "conditions": {
+        "동반구분": "허브나라농원의 야외 테마정원에서 반려견과 함께 걸을 수 있습니다.",
+        "동반가능동물": "안고 다닐 수 있는 소형견 · 중형견과 대형견 출입 제한",
+        "동반시 필요사항": "야외에서는 목줄을 착용해 주세요. 식음료 시설에 반려견을 동반할 수 없습니다.",
+        "동반 관련 상세정보": "정원 관람로에서 허브와 꽃을 볼 수 있습니다. 운영기관은 안고 다닐 수 있는 소형견만 받으며 가든카페·식당과 펜션은 이 산책에 포함하지 않습니다."
+      },
+      "rawStructuredPet": null,
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          37.6358093569298,
+          128.342651261219
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=127770&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/89/4071489_image2_1.jpg",
+        "title": "강원_평창_허브나라농원_외부_7.jpg",
+        "rightsType": "Type1",
+        "sourceSha256": "3cee7086e3380483b098ccbb1407f8aba1df85aa237f755ad679417638b42b79",
+        "assetSha256": "be5033ce7034313d9c629fe2f11dc0fe738ca4d96f16e3bd9466eea9042b3a78"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_1949976",
+      "contentId": "1949976",
+      "source": "https://skyranch.co.kr/spectacle/pet.php",
+      "routeSource": "https://skyranch.co.kr/down/가이드맵(국문).pdf",
+      "coordinateSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=500",
+      "additionalSources": [
+        "https://dangdangmap.net/pet/tour/spot?contentSeq=500",
+        "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=1949976&langDiv=KOR"
+      ],
+      "scope": "하늘목장 안내도에 표시된 야외 산책로 너른풍경길",
+      "conditions": {
+        "동반구분": "하늘목장 안내도에 표시된 야외 산책로 너른풍경길에서 반려견과 함께 걸을 수 있습니다.",
+        "동반가능동물": "소형·중형·대형견 · 법정 맹견과 운영기관 지정 제한 견종 제외",
+        "동반시 필요사항": "출입 인증·서약서를 작성하고 등록된 반려견에 1.5m 이내 목줄을 착용해 주세요. 질병·발정 중인 개와 공격성이 있는 개는 출입이 제한됩니다.",
+        "동반 관련 상세정보": "목장 안내도에서 너른풍경길 표지를 따라 걷는 구간입니다. 트랙터마차 탑승, 축사 출입과 선자령 등산은 별도입니다."
+      },
+      "rawStructuredPet": null,
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          37.7117423422807,
+          128.732139394581
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=1949976&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/35/4095735_image2_1.jpg",
+        "title": "강원_평창_대관령 하늘목장_외부_2.jpg",
+        "rightsType": "Type1",
+        "sourceSha256": "69cb0d6df77ead3c61d0d992858cc74e2bfe32f24bb803b5259511614f4ad2b0",
+        "assetSha256": "19c5aea35e2c011cafbcff0399be1cadb014785f477ca5825e9a6098c9651e94"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_125694",
+      "contentId": "125694",
+      "source": "https://dangdangmap.net/pet/tour/spot?contentSeq=400",
+      "routeSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=400",
+      "coordinateSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=400",
+      "additionalSources": [
+        "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=125694&langDiv=KOR"
+      ],
+      "scope": "송정해변 입구 옆 솔숲의 딴봉마을산책로",
+      "conditions": {
+        "동반구분": "송정해변 입구 옆 솔숲의 딴봉마을산책로에서 반려견과 함께 걸을 수 있습니다.",
+        "동반시 필요사항": "인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요.",
+        "동반 관련 상세정보": "해변 입구에서 모래사장 옆의 소나무 숲길을 걷습니다. 해수욕장 개장 기간에는 동반이 제한될 수 있습니다. 해변 운영기관에 당일 허용 구역을 확인해 주세요."
+      },
+      "rawStructuredPet": {
+        "contId": "125694",
+        "acmpyTypeCd": "일부구역 동반가능",
+        "acmpyPsblCpam": "전 견종 동반 가능",
+        "acmpyNeedMtr": "입마개 착용,목줄 착용,기타",
+        "etcAcmpyInfo": "- 해수욕장 개장 기간에는 동반이 제한될 수 있음- 맹견의 경우, 입마개 착용 필수- 배변봉투 지참 및 배변처리 필수"
+      },
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          37.7768513530577,
+          128.938127787474
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=125694&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/76/4120376_image2_1.jpg",
+        "title": "강릉시_송정해변 (3).jpg",
+        "rightsType": "Type1",
+        "sourceSha256": "4dbde7e66b3c8b94259c01365acda3d76a8ba3bceb75d9af3ca6cb347ff36be3",
+        "assetSha256": "83cbf621789b4e69d9ebc54ec23ece6f044a4dcc537cc01b398754c373be4520"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_2714850",
+      "contentId": "2714850",
+      "source": "https://dangdangmap.net/pet/tour/spot?contentSeq=326",
+      "routeSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=326",
+      "coordinateSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=326",
+      "additionalSources": [
+        "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2714850&langDiv=KOR"
+      ],
+      "scope": "추암조각공원에서 촛대바위 방향으로 이어지는 야외 산책로",
+      "conditions": {
+        "동반구분": "추암조각공원에서 촛대바위 방향으로 이어지는 야외 산책로에서 반려견과 함께 걸을 수 있습니다.",
+        "동반시 필요사항": "인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요.",
+        "동반 관련 상세정보": "공원에 전시된 조각을 지나 촛대바위 방향으로 이어지는 육상 보행길입니다. 출렁다리와 백사장은 이 코스에서 제외합니다."
+      },
+      "rawStructuredPet": null,
+      "coordinates": {
+        "kind": "mapped-pedestrian-way",
+        "wayId": 1243547324,
+        "nodes": [
+          11557712632,
+          1929000882,
+          11557712573,
+          11557712636,
+          11557712570,
+          1929000894,
+          11557712569,
+          1928995278,
+          1928995279,
+          1928995280,
+          1928995284,
+          6788124496,
+          1928995285
+        ],
+        "meters": 298
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2714850&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/74/4127974_image2_1.jpg",
+        "title": "강원_동해시_추암조각공원 (2).jpg",
+        "rightsType": "Type1",
+        "sourceSha256": "0ca14a699a90b2aa2ec075294c05861144d41d573837b8d1c77479f5a44bf83c",
+        "assetSha256": "8abc4d32ca1c5337fd8327b4dc38817434aff166fcfede9796f3df45c840f51d"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_127872",
+      "contentId": "127872",
+      "source": "https://dangdangmap.net/pet/tour/spot?contentSeq=307",
+      "routeSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=307",
+      "coordinateSource": "https://dangdangmap.net/pet/tour/spot?contentSeq=307",
+      "additionalSources": [
+        "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=127872&langDiv=KOR"
+      ],
+      "scope": "맹방해변 뒤편 송림의 산책로",
+      "conditions": {
+        "동반구분": "맹방해변 뒤편 송림의 산책로에서 반려견과 함께 걸을 수 있습니다.",
+        "동반시 필요사항": "인식표와 목줄, 입마개를 착용하고 배변봉투·물티슈를 챙겨 배설물을 바로 치워 주세요.",
+        "동반 관련 상세정보": "백사장 뒤의 소나무 숲을 걷는 구간입니다. 송림보호구역은 야영이 금지되어 있습니다. 해수욕장 개장 기간에는 동반이 제한될 수 있습니다. 해변 운영기관에 당일 허용 구역을 확인해 주세요."
+      },
+      "rawStructuredPet": {
+        "contId": "127872",
+        "acmpyTypeCd": "일부구역 동반가능",
+        "acmpyPsblCpam": "전 견종 동반 가능",
+        "acmpyNeedMtr": "목줄 착용",
+        "etcAcmpyInfo": "- 해수욕장 개장 기간에는 동반이 제한될 수 있음- 맹견의 경우, 입마개 착용 필수- 배변봉투 지참 및 배변처리 필수"
+      },
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          37.3897485747995,
+          129.231979105918
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=127872&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/09/4123509_image2_1.jpg",
+        "title": "강원_삼척시_맹방해변 (1).jpg",
+        "rightsType": "Type1",
+        "sourceSha256": "1e9c24ce88159af65bf2af176241abb9d7aff3d887bfe18750008badb0cd71db",
+        "assetSha256": "a07b33fa2f967beb4e56faa3b2fe5da3922214230a304886979462fb5e318d88"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_126010",
+      "contentId": "126010",
+      "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=126010&langDiv=KOR",
+      "routeSource": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=4c7b468f-a788-4bf0-8668-f42cdd94abb8",
+      "coordinateSource": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=126010&langDiv=KOR",
+      "additionalSources": [],
+      "scope": "마량리 동백나무숲에서 동백정으로 향하는 야외 관람로",
+      "conditions": {
+        "동반구분": "마량리 동백나무숲에서 동백정으로 향하는 야외 관람로에서 반려견과 함께 걸을 수 있습니다.",
+        "동반가능동물": "맹견을 제외한 견종",
+        "동반시 필요사항": "목줄 착용 및 배변봉투 지참이 필요합니다. 대형견은 입마개를 착용해 주세요.",
+        "동반 관련 상세정보": "언덕의 돌계단을 올라 동백나무 사이로 동백정에 닿는 길입니다. 이 코스는 정자 내부 출입을 안내하지 않습니다."
+      },
+      "rawStructuredPet": {
+        "contId": "126010",
+        "acmpyTypeCd": "전구역 동반가능",
+        "acmpyPsblCpam": "맹견 제외 전 견종 동반 가능",
+        "acmpyNeedMtr": "목줄 착용",
+        "etcAcmpyInfo": "- 맹견과 대형견의 경우, 입마개 착용 필수- 배변봉투 지참 및 배변처리 필수"
+      },
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          36.1375,
+          126.4935
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=126010&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/54/4056854_image2_1.png",
+        "title": "충남_서천_서천 마량리 동백나무숲_외부_6.png",
+        "rightsType": "Type1",
+        "sourceSha256": "220d48d413e1ace38da73a1a6602d079a4837e6ae0266a04122837ed67ed30fb",
+        "assetSha256": "511ca4560f1a34da27643e65deb13052b6671376fd84bdf3a3fa700963bcdfd6"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_129659",
+      "contentId": "129659",
+      "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=129659&langDiv=KOR",
+      "routeSource": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=129659&langDiv=KOR",
+      "coordinateSource": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=129659&langDiv=KOR",
+      "additionalSources": [],
+      "scope": "어비계곡을 따라 난 공개 야외 데크길",
+      "conditions": {
+        "동반구분": "어비계곡을 따라 난 공개 야외 데크길에서 반려견과 함께 걸을 수 있습니다.",
+        "동반시 필요사항": "개 목줄을 착용하고 배설물을 수거할 봉투를 지참한 보호자에 한해 동반이 허용됩니다.",
+        "동반 관련 상세정보": "물길을 따라 놓인 데크와 데크다리에서 계곡을 감상하는 산책입니다. 비가 온 뒤에는 수위와 현장 통제를 확인하고 계곡 안으로 내려가지 마세요."
+      },
+      "rawStructuredPet": {
+        "contId": "129659",
+        "acmpyTypeCd": "일부구역 동반가능",
+        "acmpyPsblCpam": "",
+        "acmpyNeedMtr": "",
+        "etcAcmpyInfo": "동반가능(단, 개목줄 착용, 배설물 처리를 위한 비닐봉지 등을 구비한 이용객에 한하여 허용)"
+      },
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          37.6002078291,
+          127.4950729288
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=129659&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/82/3381882_image2_1.JPG",
+        "title": "경기_가평_어비계곡 (2)",
+        "rightsType": "Type3",
+        "sourceSha256": "9213d0b3c97aeb2812ab578001f1a6193821aa1fc10ffaff1305a00391e922af",
+        "assetSha256": "9213d0b3c97aeb2812ab578001f1a6193821aa1fc10ffaff1305a00391e922af"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_2557807",
+      "contentId": "2557807",
+      "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2557807&langDiv=KOR",
+      "routeSource": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&uc_seq=282&lang_cd=ko",
+      "coordinateSource": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2557807&langDiv=KOR",
+      "additionalSources": [],
+      "scope": "송도해수욕장 동쪽의 송도 구름산책로 보행 구간",
+      "conditions": {
+        "동반구분": "송도해수욕장 동쪽의 송도 구름산책로 보행 구간에서 반려견과 함께 걸을 수 있습니다.",
+        "동반가능동물": "전 견종",
+        "동반시 필요사항": "목줄과 배변봉투를 준비하고 배설물은 바로 처리해 주세요. 맹견은 입마개를 착용해야 합니다.",
+        "동반 관련 상세정보": "거북섬 쪽으로 이어지는 해상 보행교입니다. 일부 바닥은 투명 강화유리와 격자로 되어 있습니다. 눈·비·강풍이나 보수 공사 때에는 출입이 제한될 수 있습니다."
+      },
+      "rawStructuredPet": {
+        "contId": "2557807",
+        "acmpyTypeCd": "전구역 동반가능",
+        "acmpyPsblCpam": "전 견종 동반 가능",
+        "acmpyNeedMtr": "목줄 착용",
+        "etcAcmpyInfo": "- 맹견의 경우, 입마개 착용 필수\n- 배변봉투 지참 및 배변처리 필수"
+      },
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          35.0753645109,
+          129.0224999494
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2557807&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/66/2687366_image2_1.jpg",
+        "title": "부산_서구_ 송도 구름산책로(스카이워크)02",
+        "rightsType": "Type3",
+        "sourceSha256": "25dd62d1e81edd3cb814d17af86cfdbf001a22121c706f4ba5d07555bf236507",
+        "assetSha256": "25dd62d1e81edd3cb814d17af86cfdbf001a22121c706f4ba5d07555bf236507"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_1907688",
+      "contentId": "1907688",
+      "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=1907688&langDiv=KOR",
+      "routeSource": "https://www.donggu.go.kr/dg/tour/209/81/sights",
+      "coordinateSource": "https://www.donggu.go.kr/dg/tour/209/81/sights",
+      "additionalSources": [],
+      "scope": "대청호오백리길 4구간 중 마산동 쉼터에서 명상정원으로 이어지는 데크길",
+      "conditions": {
+        "동반구분": "대청호오백리길 4구간 중 마산동 쉼터에서 명상정원으로 이어지는 데크길에서 반려견과 함께 걸을 수 있습니다.",
+        "동반가능동물": "전 견종",
+        "동반시 필요사항": "목줄과 배변봉투를 준비하고 배설물은 바로 처리해 주세요. 맹견은 입마개를 착용해야 합니다.",
+        "동반 관련 상세정보": "마산동 쉼터 쪽에서 무장애 데크길을 따라 호반의 명상정원에 이릅니다. 지도 표시는 동구가 안내하는 정원 위치입니다."
+      },
+      "rawStructuredPet": {
+        "contId": "1907688",
+        "acmpyTypeCd": "전구역 동반가능",
+        "acmpyPsblCpam": "전 견종 동반 가능",
+        "acmpyNeedMtr": "목줄 착용",
+        "etcAcmpyInfo": "- 맹견의 경우, 입마개 착용 필수- 배변봉투 지참 및 배변처리 필수"
+      },
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          36.37965805348714,
+          127.48562428801554
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=1907688&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/36/3547436_image2_1.jpg",
+        "title": "세븐틴 나나민박과 함께 충북 보은, 옥천, 대전 가볼만한곳_대청호오백리길 4구간_4-6",
+        "rightsType": "Type1",
+        "sourceSha256": "23d5f9818121c523bb711310660ed0922f55cfa49805b0f426f67eeb256f3c9a",
+        "assetSha256": "a7f59fd86b4cf7d8acbd5c7f412b650474a31e0fe568d54766e101f1f72492d2"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_2603800",
+      "contentId": "2603800",
+      "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2603800&langDiv=KOR",
+      "routeSource": "https://www.gocamping.or.kr/bsite/camp/info/read.do?c_no=2913&viewType=read05",
+      "coordinateSource": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2603800&langDiv=KOR",
+      "additionalSources": [],
+      "scope": "반려견 전용 트리독스 캠핑장 안에 마련된 산책로",
+      "conditions": {
+        "동반구분": "반려견 전용 트리독스 캠핑장 안에 마련된 산책로에서 반려견과 함께 걸을 수 있습니다.",
+        "동반가능동물": "예방접종을 마친 전 견종",
+        "동반시 필요사항": "목줄과 배변봉투를 준비하고 배설물은 바로 처리해 주세요. 맹견은 입마개를 착용해야 합니다.",
+        "동반 관련 상세정보": "캠핑·피크닉 이용객이 반려견과 함께 걸을 수 있는 시설 안 산책로입니다. 사유 시설이므로 방문 전에 운영자에게 예약과 당일 이용 가능 여부를 확인해 주세요."
+      },
+      "rawStructuredPet": {
+        "contId": "2603800",
+        "acmpyTypeCd": "전구역 동반가능",
+        "acmpyPsblCpam": "예방접종을 완료한 전 견종 동반 가능",
+        "acmpyNeedMtr": "목줄 착용",
+        "etcAcmpyInfo": "- 맹견의 경우, 입마개 착용 필수- 배변봉투 지참 및 배변처리 필수"
+      },
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          35.6504820091,
+          128.2300755203
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2603800&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/27/4168227_image2_1.jpg",
+        "title": "고령_트리독스반려견전용캠핑장 (2).jpg",
+        "rightsType": "Type3",
+        "sourceSha256": "26b3497d3f71cfa24dc4601c66201b569eadeb670fe97e8748655bcd5e295f47",
+        "assetSha256": "26b3497d3f71cfa24dc4601c66201b569eadeb670fe97e8748655bcd5e295f47"
+      }
+    },
+    {
+      "id": "walk_20261201_kto_2930674",
+      "contentId": "2930674",
+      "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2930674&langDiv=KOR",
+      "routeSource": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2930674&langDiv=KOR",
+      "coordinateSource": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2930674&langDiv=KOR",
+      "additionalSources": [],
+      "scope": "남해고속도로 부산방향 진주휴게소 반려견놀이터의 산책로",
+      "conditions": {
+        "동반구분": "남해고속도로 부산방향 진주휴게소 반려견놀이터의 산책로에서 반려견과 함께 걸을 수 있습니다.",
+        "동반가능동물": "전 견종 · 체고별 구역 구분",
+        "동반시 필요사항": "전용 공간으로 들어가거나 나올 때는 목줄을 착용해 주세요.",
+        "동반 관련 상세정보": "휴게소 안 반려견 전용 공간에서 걷는 짧은 구간입니다. 놀이터의 중소형견과 대형견 공간은 체고 40cm를 기준으로 구분됩니다."
+      },
+      "rawStructuredPet": {
+        "contId": "2930674",
+        "acmpyTypeCd": "전구역 동반가능",
+        "acmpyPsblCpam": "전 견종 동반 가능",
+        "acmpyNeedMtr": "목줄 착용",
+        "etcAcmpyInfo": "- 입퇴실시 목줄 필수- 중소형견 및 대형견은 체고 40cm를 기준으로 구분"
+      },
+      "coordinates": {
+        "kind": "source-location",
+        "point": [
+          35.1596926521,
+          128.1219839764
+        ]
+      },
+      "photo": {
+        "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2930674&langDiv=KOR",
+        "original": "https://tong.visitkorea.or.kr/cms/resource/11/3349411_image2_1.jpg",
+        "title": "진주휴게소반려견놀이터 (1)",
+        "rightsType": "Type3",
+        "sourceSha256": "8d19676b80b241dd69960b8e83813fe19060dbc6ade3182f7fd6222d31239492",
+        "assetSha256": "8d19676b80b241dd69960b8e83813fe19060dbc6ade3182f7fd6222d31239492"
+      }
+    }
+  ],
+  "holds": [
+    [
+      "여수 예술의 섬 장도",
+      "여수시의 반려동물 입장 불가 안내와 관광 데이터가 상충합니다."
+    ],
+    [
+      "원주 황장목숲길",
+      "국립공원 구역의 일반 반려견 탐방 허가를 확인하지 못했습니다."
+    ],
+    [
+      "영월 물무리골",
+      "장릉 문화유산 보호구역과의 출입 경계를 확정하지 못했습니다."
+    ],
+    [
+      "북한산 반려견 지정 구간",
+      "사용할 수 있는 사진이 해당 지정 구간 촬영분인지 특정하지 못했습니다."
+    ],
+    [
+      "철원 한탄강 은하수교",
+      "안고 이동하는 조건으로 안내되는 교량입니다."
+    ],
+    [
+      "양양 정암해변·평택 소풍정원·동해 한섬 바닷길·제주 송악산",
+      "기존 공개 코스의 다른 표기 또는 같은 구간입니다."
+    ]
+  ],
+  "candidateScreen": {
+    "nationalRecordsChecked": 621,
+    "nationalPetAndPhotoRecords": 138,
+    "gangwonPetTourRecordsChecked": 109
+  },
+  "osm": {
+    "download": "https://download.geofabrik.de/asia/south-korea.html",
+    "licence": "https://www.openstreetmap.org/copyright",
+    "extractSha256": "4e44c2315ea171b0c9041e9ea625865163fddaf9325d146884dd00ba9a17484d"
+  }
+}

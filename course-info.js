@@ -2,6 +2,9 @@
 (function(root){
   'use strict';
   const SOURCES = {
+    "home.ehyundai.com":"현대백화점",
+    "www.data.go.kr":"공공데이터포털",
+    "func.seoul.go.kr":"서울특별시",
     'gocamping.or.kr':'한국관광공사 고캠핑',
     'www.gocamping.or.kr':'한국관광공사 고캠핑',
     'gil.seoul.go.kr':'서울시',
@@ -11,6 +14,9 @@
     'durunubi.kr':'한국관광공사 두루누비',
     'korean.visitkorea.or.kr':'한국관광공사',
     'api.visitkorea.or.kr':'한국관광공사 공개 관광정보',
+    'conlab.visitkorea.or.kr':'한국관광공사 관광콘텐츠랩',
+    'www.herbnara.com':'허브나라농원',
+    'skyranch.co.kr':'대관령 하늘목장',
     'access.visitkorea.or.kr':'한국관광공사 열린관광',
     'botanicpark.seoul.go.kr':'서울식물원·푸른수목원',
     'www.insiseol.or.kr':'인천시설공단',

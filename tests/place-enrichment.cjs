@@ -8,9 +8,22 @@ const previousReview = require('../docs/place-enrichment-20261113/verification.j
 const nextReview = require('../docs/place-enrichment-followup-20261113/verification.json');
 const followup = {conditions:[...previousReview.conditions,...nextReview.conditions],holds:[...previousReview.holds,...nextReview.holds],photos:[...previousReview.photos,...nextReview.photos]};
 const followupSources=new Map(followup.conditions.map(row=>[row.id,row.source]));
+const decemberProof=require('../docs/expansion-20261201/proof.json');
+const decemberPhotos=new Map(decemberProof.photos.map(row=>[row.id,row]));
+const departmentBranches=decemberProof.facilities.filter(row=>row.branchCode&&row.source==='https://home.ehyundai.com/newPortal/VH/PE000000_V.do');
+const decemberPolicies=new Map();
+for(const row of decemberProof.facilities){
+ const source=row.operator||row.branchUrl||(row.gocamping&&row.source!==row.gocamping?row.source:null);
+ if(source)decemberPolicies.set(row.id,source);
+}
 test('all enriched identities are public records; photographs are intact with rights, origin and dimensions',()=>{
  let photos=0,pets=0;const ids=new Set();
- for(const r of records){assert(!ids.has(r.id));ids.add(r.id);assert.equal(Evidence.get(r).id,r.id);if(r.photo?.photoKind==='commons-photo'&&r.source===r.photo.source)verifySource(r.photo);else if(r.id==='kto_951e2041-3348-4244-b468-827205d00296')assert.equal(r.source,require('../docs/verified-walks-20261111/batch.json').facilityCorrection.source);else if(followupSources.has(r.id))assert.equal(r.source,followupSources.get(r.id));else assert.match(r.source,/^https:\/\/(api\.visitkorea\.or\.kr|gocamping\.or\.kr)\//);
+ for(const r of records){assert(!ids.has(r.id));ids.add(r.id);assert.equal(Evidence.get(r).id,r.id);
+  if(decemberPolicies.has(r.id)){
+   assert.equal(Evidence.policySource(r),decemberPolicies.get(r.id),r.id);
+   assert.equal(Evidence.policySource({...r,description:r.description+' 변경'}),null);
+  }
+  if(decemberPhotos.has(r.id)){const proof=decemberPhotos.get(r.id);assert.equal(r.source,proof.source);assert.equal(r.photo?.sha256,proof.photo.sha256);}else if(decemberPolicies.has(r.id)){assert(!r.photo,r.id);}else if(r.photo?.photoKind==='commons-photo'&&r.source===r.photo.source)verifySource(r.photo);else if(r.id==='kto_951e2041-3348-4244-b468-827205d00296')assert.equal(r.source,require('../docs/verified-walks-20261111/batch.json').facilityCorrection.source);else if(followupSources.has(r.id))assert.equal(r.source,followupSources.get(r.id));else assert.match(r.source,/^https:\/\/(api\.visitkorea\.or\.kr|gocamping\.or\.kr)\//);
   for(const change of [{name:r.name+' 다른 지점'},{address:r.address+' 다른 주소'},{lat:r.lat+0.01},{lng:r.lng+0.01},{lat:null}])assert.equal(Evidence.get({...r,...change}),null);
   if(r.pet){pets++;assert.equal(Evidence.conditions({...r,description:r.description+' 변경'}),null);const rows=Conditions.get(r).map(x=>x.value).join('\n');for(const key of ['acmpyTypeCd','acmpyPsblCpam','acmpyNeedMtr','etcAcmpyInfo','relaPosesFclty','relaAcdntRiskMtr','relaFrnshPrdlst','relaPurcPrdlst','relaRntlPrdlst']){const value=r.pet[key];if(value&&value.trim()&&!/<|&/.test(value))assert(rows.includes(value.trim()),r.name+' missing '+key);}}
   if(r.photo){photos++;const p=Photos.get(r);assert(p.noCrop);assert(p.width>=150&&p.height>=150);verifySource(p);assert(p.source&&p.author);verifyOriginal(p);const html=Photos.figure(r);assert.match(html,/object-fit:contain/);assert.match(html,/이용 조건/);assert(!html.includes('undefined'));}
@@ -18,10 +31,27 @@ test('all enriched identities are public records; photographs are intact with ri
  const added=require('../docs/expansion-20261111/batch.json');
  const newPhotos=require('../docs/expansion-20261112/proof.json').photos.length;
  const followupIds=new Set([...followup.conditions,...followup.photos].map(row=>row.id));
- assert.equal(records.length,coverage.records+added.photographedPlaces+newPhotos+followupIds.size);
- assert.equal(photos,coverage.photoPlaces+added.photographedPlaces+newPhotos+followup.photos.length);
- assert.equal(pets,coverage.petRecords+added.places.filter(row=>row.id.startsWith('kto_new_')).length+followup.conditions.length);
+ const decemberIds=new Set([...decemberPhotos.keys(),...decemberPolicies.keys()]);
+ for(const id of decemberIds)assert(ids.has(id),id);
+ assert.equal(records.length,coverage.records+added.photographedPlaces+newPhotos+followupIds.size+decemberIds.size);
+ assert.equal(photos,coverage.photoPlaces+added.photographedPlaces+newPhotos+followup.photos.length+decemberPhotos.size);
+ assert.equal(pets,coverage.petRecords+added.places.filter(row=>row.id.startsWith('kto_new_')).length+followup.conditions.length+departmentBranches.length);
  console.log({reviewed:coverage.publicFacilities,matched:records.length,photos,petRecords:pets,photoUnresolved:coverage.publicFacilities-photos});
+});
+test('each reviewed department store shows the carrier, size and assistance-dog rules for its own branch',()=>{
+ const batch=require('../docs/expansion-20261201/batch.json');
+ assert.equal(departmentBranches.length,14);
+ for(const branch of departmentBranches){
+  const place=batch.facilities.find(row=>row.id===branch.id);
+  assert.equal(Evidence.policySource(place),branch.branchUrl);
+  const rows=new Map(Conditions.get(place).map(row=>[row.label,row.value]));
+  assert.match(rows.get('허용 구역·제한'),/실내 쇼핑 공간.*식당과 카페.*퍼피워킹견은 모든 시설/);
+  assert.match(rows.get('견종·크기 조건'),/체고 60cm 또는 체중 20kg을 초과.*맹견/);
+  assert.match(rows.get('필수 준비물'),/예방접종과 동물등록.*덮개를 닫은.*유모차나 이동장/);
+  for(const label of ['견종·크기 조건','필수 준비물','실내·객실 출입','체중 기준'])assert(!rows.get(label)?.includes('미확인'),branch.id+' '+label);
+  assert.equal(Evidence.conditions({...place,name:place.name+' 다른 지점'}),null);
+  assert.equal(Evidence.conditions({...place,description:'변경된 원문'}),null);
+ }
 });
 test('current camping conditions remain bound to identity; conflicting guidance cannot become confirmed permission',()=>{
  const camps=records.filter(r=>r.camping);assert.equal(camps.length,968);assert.equal(records.filter(r=>r.caution).length,coverage.cautions);

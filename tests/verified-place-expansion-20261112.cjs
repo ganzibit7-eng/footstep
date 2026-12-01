@@ -3,6 +3,7 @@ const {createHash} = require('node:crypto');
 const {readFileSync} = require('node:fs');
 const test = require('node:test');
 const proof = require('../docs/expansion-20261112/proof.json');
+const nextBatch = require('../docs/expansion-20261201/batch.json');
 const counts = require('../data/public-counts.json');
 const held = require('../data/pet-access-review-holds-20261111.json');
 const registryHolds = require('../data/place-review-holds-20261107.json');
@@ -43,7 +44,8 @@ test('the verified additions have matching public details, search entries and si
       assert(row.proof.storeId && row.proof.coordinateAddress, row.id);
     }
   }
-  assert.equal(counts.facilities, proof.baseline + ids.size - laterHolds.size);
+  assert.equal(nextBatch.baseline.facilities, proof.baseline + ids.size - laterHolds.size);
+  assert.equal(counts.facilities, nextBatch.baseline.facilities + nextBatch.facilities.length);
 });
 
 test('new photographs remain attached to their verified place and unmodified', () => {

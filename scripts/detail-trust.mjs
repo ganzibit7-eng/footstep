@@ -1,6 +1,6 @@
 import Presentation from '../place-presentation.js';
 import {hasSpecificPetCondition} from './pet-highlights.mjs';
-const officialHosts=['data.go.kr','api.visitkorea.or.kr','korean.visitkorea.or.kr','gocamping.or.kr','localdata.go.kr','foodsafetykorea.go.kr','durunubi.kr','suwon.go.kr','seoul.go.kr','visitbusan.net'];
+const officialHosts=['conlab.visitkorea.or.kr','dangdangmap.net','home.ehyundai.com','data.go.kr','api.visitkorea.or.kr','korean.visitkorea.or.kr','gocamping.or.kr','localdata.go.kr','foodsafetykorea.go.kr','durunubi.kr','suwon.go.kr','seoul.go.kr','visitbusan.net'];
 export function officialSource(href){try{const u=new URL(href);return u.protocol==='https:'&&!u.username&&!u.password&&officialHosts.some(h=>u.hostname===h||u.hostname.endsWith('.'+h));}catch{return false;}}
 export function trustLabels(kind,rows=[],{links=[],dates=[],historical=false,now=Date.now(),conflict=false}={}){
  const labels=[];

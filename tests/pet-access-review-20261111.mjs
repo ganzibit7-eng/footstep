@@ -14,6 +14,7 @@ const latestWalks = require('../docs/walks-evidence-20261114/batch.json');
 const publicTrails = require('../docs/walks-public-trails-20261114/batch.json');
 const followupWalks = require('../docs/walks-followup-20261114/batch.json');
 const pedestrianWalks = require('../docs/walks-pedestrian-20261114/batch.json');
+const expansion = require('../docs/expansion-20261201/batch.json');
 const changedRoutes = new Map([reviewed,latestWalks,publicTrails,followupWalks,pedestrianWalks].flatMap(batch=>batch.updates.map(x=>[x.after.id,x.after])));
 const laterCourses = ['../docs/verified-walks-20261113/batch.json','../docs/municipal-walks-20261113/batch.json','../docs/regional-walks-20261113/batch.json','../docs/operator-walks-20261113/batch.json'].flatMap(file=>require(file).courses).map(c=>changedRoutes.get(c.id)||c).concat(reviewed.courses,latestWalks.courses,publicTrails.courses,followupWalks.courses,pedestrianWalks.courses);
 const previousReview = require('../docs/place-enrichment-20261113/verification.json');
@@ -44,8 +45,10 @@ test('every reviewed course and place is accounted for across publication and se
  }
  assert.deepEqual(review.courses,decisions.filter(r=>r.category==='course'&&r.status!=='keep').map(r=>r.id).sort());
  assert.deepEqual(review.facilities,decisions.filter(r=>r.category!=='course'&&r.status!=='keep').map(r=>r.id).sort());
- assert.equal(counts.courses,review.reviewed.courses-review.courses.length+laterCourses.length);
- assert.equal(counts.facilities,review.reviewed.facilities-review.facilities.length+laterPlaces.length-followup.holds.length);
+ assert.equal(expansion.baseline.courses,review.reviewed.courses-review.courses.length+laterCourses.length);
+ assert.equal(expansion.baseline.facilities,review.reviewed.facilities-review.facilities.length+laterPlaces.length-followup.holds.length);
+ assert.equal(counts.courses,expansion.baseline.courses+expansion.courses.length);
+ assert.equal(counts.facilities,expansion.baseline.facilities+expansion.facilities.length);
 });
 
 test('reviewed hotel conditions bind to their operator evidence and current display',()=>{

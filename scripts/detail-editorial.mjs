@@ -327,7 +327,7 @@ export function editorialDetail(html,{relatedIndex=sharedRelatedIndex}={}){
  const visiting=Presentation.visitRows([...rows(visit),...extractedVisit].filter(r=>!unknown(r.value))).filter((r,i,all)=>all.findIndex(x=>x.label===r.label&&x.value===r.value)===i),contact=pet.find(r=>/문의/.test(r.label));
  const petRows=pet.filter(r=>!/문의/.test(r.label));if(contact&&!visiting.some(r=>/문의|연락/.test(r.label)))visiting.unshift(contact);
  // Unavailable optional fields share one concise notice. No invented policies.
- const concepts={'체중·견종 기준':/견종|크기|체중/,'허용 구역':/허용 구역|허용구역|입장 가능|출입 가능|동반가능/,'목줄·이동장 조건':/준비물|목줄|이동장|리드줄/,'허용 객실·공용 공간':/객실|공용/,'허용 사이트·숙박 시설':/사이트|숙박/,'동반 마릿수':/마릿수|마리/,'추가요금':/요금|비용/,'출입 가능 구역':/구역/,'목줄·입마개 기준':/목줄|입마개/};
+ const concepts={"세부 출입 조건":/쇼핑 공간|실내|실외|야외|테라스|객실|입장 제한|출입 제한/,'체중·견종 기준':/견종|크기|체중/,'허용 구역':/허용 구역|허용구역|입장 가능|출입 가능|동반가능/,'목줄·이동장 조건':/준비물|목줄|이동장|리드줄/,'허용 객실·공용 공간':/객실|공용/,'허용 사이트·숙박 시설':/사이트|숙박/,'동반 마릿수':/마릿수|마리/,'추가요금':/요금|비용/,'출입 가능 구역':/구역/,'목줄·입마개 기준':/목줄|입마개/};
  const sizeUnknown=unknownLabels.some(label=>/견종|크기/.test(label));
  const knownText=petRows.map(r=>r.value).join(' ');
  const missing=[...new Set([...unknownLabels,...cfg.missing.filter(label=>!petRows.some(r=>(concepts[label]||/a^/).test(r.label+' '+r.value)))].map(label=>/견종|크기/.test(label)?'견종·체중 기준':/체중/.test(label)?(sizeUnknown?'견종·체중 기준':'세부 체중 기준'):/준비물|목줄·이동장/.test(label)?(/목줄|리드줄|이동장/.test(knownText)?'추가 준비물 기준':'목줄·이동장 조건'):label==='실내·객실 출입'?(/입장|출입|객실|민박/.test(knownText)?'세부 출입 기준':kind==='stay'?'허용 객실·공용 공간':label):label).filter(label=>kind!=='park'||label!=='실내·객실 출입'))];
