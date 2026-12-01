@@ -20,20 +20,20 @@ const operatorRecords = [{
     "lng": 129.081860093736,
     "description": "식품안전나라 반려동물 동반 가능 업소 현황에 등재된 일반음식점입니다. 세부 동반 조건은 방문 전 업소에 확인해 주세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-11-11",
     "source": "https://www.daangn.com/kr/local-profile/%EB%8F%99%EB%9E%98%EC%9D%B4%EC%B8%B5-b1r2kui2f7im/",
-    "checked": "2026-11-23",
+    "checked": "2026-12-01",
     "pet": {
       "acmpyTypeCd": "실내 홀과 야외 테라스(돔텐트) 동반 가능",
       "acmpyNeedMtr": "마킹하는 반려견은 매너벨트 필수. 매장 안에서는 전용의자·이동장·목줄 등 현장 안전수칙을 따라 주세요. 예약 시 반려견 동반 여부를 알려주세요."
     },
     "visitInfo": {
-      "source": "https://www.daangn.com/kr/local-profile/%EB%8F%99%EB%9E%98%EC%9D%B4%EC%B8%B5-b1r2kui2f7im/",
-      "sourceLabel": "매장 공개 운영 안내",
-      "checked": "2026-11-23",
+      "source": "https://m.place.naver.com/restaurant/1142664073/home",
+      "sourceLabel": "매장 네이버 플레이스 운영 안내",
+      "checked": "2026-12-01",
       "phone": "051-555-1270",
       "rows": [
         {
           "label": "상세 위치",
-          "value": "부산광역시 동래구 명륜로 145, 2층 (명륜동 564-9). 매장 안내 기준 1층 어바웃더슈트 쪽입니다."
+          "value": "부산광역시 동래구 명륜로 145, 2층 (산성식육점 위). 동래역 4번 출구에서 약 375m."
         },
         {
           "label": "문의처",
@@ -41,11 +41,11 @@ const operatorRecords = [{
         },
         {
           "label": "운영시간",
-          "value": "월~금 11:30~24:00, 브레이크타임 14:00~17:00\n토 17:00~24:00"
+          "value": "월~토 17:00~24:00 · 브레이크타임 없음 (2026년 12월 2일부터)"
         },
         {
           "label": "주문 마감",
-          "value": "평일 점심 13:30 · 월~토 저녁 23:00"
+          "value": "월~토 23:00"
         },
         {
           "label": "쉬는 날",
@@ -67,8 +67,8 @@ const operatorRecords = [{
       "petNotes": [],
       "links": [
         {
-          "label": "토요일 영업·테라스 안내",
-          "url": "https://www.tabling.co.kr/restaurant/11710"
+          "label": "매장 동반·주차 안내",
+          "url": "https://www.daangn.com/kr/local-profile/%EB%8F%99%EB%9E%98%EC%9D%B4%EC%B8%B5-b1r2kui2f7im/"
         },
         {
           "label": "식약처 반려동물 동반출입 음식점 이용 안내",
