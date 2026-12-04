@@ -1,6 +1,86 @@
 (function(){'use strict';
  const page=document.querySelector('[data-detail-template]');if(!page)return;
  const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const conditions=page.querySelector('#detail-conditions');
+ if(conditions&&['dining','stay','camping','park','retail','place'].includes(page.dataset?.detailKind)){
+  mountVisitNote(conditions);
+ }
+ function mountVisitNote(section){
+  const title=page.querySelector('.detail-heading h1')?.textContent.trim();
+  let permalink;
+  try{
+   permalink=new URL(document.querySelector('link[rel="canonical"]').href);
+   if(permalink.origin!=='https://balzaguk.com'||permalink.username||permalink.password||!/^\/places\/[^/]+\/$/.test(permalink.pathname))return;
+   permalink.search='';permalink.hash='';
+  }catch{return;}
+  if(!title)return;
+
+  const tools=document.createElement('div');
+  tools.className='detail-visit-note';
+  const copy=document.createElement('button');
+  copy.type='button';copy.className='detail-button';copy.textContent='방문 메모 복사';
+  const feedback=document.createElement('span');
+  feedback.setAttribute('role','status');
+  const manual=document.createElement('textarea');
+  manual.readOnly=true;manual.hidden=true;manual.rows=5;
+  manual.setAttribute('aria-label','직접 복사할 방문 메모');
+  tools.append(copy,feedback,manual);section.append(tools);
+
+  function visitNote(){
+   // Read only this place's rendered guidance, keeping complete lists and restrictions.
+   const text=node=>node?.innerText.trim().replace(/\n[ \t]*\n+/g,'\n')||'';
+   const lines=[title];
+   const address=text(page.querySelector('.detail-heading .detail-address'));
+   if(address)lines.push('주소 '+address);
+   const extra=text(page.querySelector('.detail-heading .detail-address-extra'));
+   if(extra)lines.push(extra);
+   const cautions=[...page.querySelectorAll('.detail-trust span,.detail-critical')].map(text);
+   const policy=[...section.children].filter(node=>node.tagName!=='H2'&&node!==tools).map(node=>{
+    if(node.tagName==='P'&&node.classList?.contains('detail-unconfirmed')&&node.children.length===2){
+     const [label,value]=node.children;
+     const suffix=' 항목은 미확인입니다.';
+     if(label.tagName==='STRONG'&&text(label)==='방문 전 문의'&&value.tagName==='SPAN'&&text(value).endsWith(suffix)){
+      const fields=text(value).slice(0,-suffix.length);
+      if(fields)return '별도 항목에서 확인되지 않은 정보\n'+fields;
+     }
+    }
+    return text(node);
+   });
+   const rules=[...new Set([...cautions,...policy].filter(Boolean))];
+   if(rules.length)lines.push('', '반려견 동반 안내', ...rules);
+   const visit=[];
+   for(const item of page.querySelectorAll('#detail-visit .detail-feature,#detail-visit .detail-guidance > li')){
+    const label=text(item.querySelector(':scope > span'));
+    if(/^(운영시간|영업시간|입실 시간|퇴실 시간|문의처|연락처|전화번호|대표 전화|문의 전화|전화|문의)$/.test(label))visit.push(text(item));
+   }
+   if(visit.length)lines.push('', ...new Set(visit));
+   const dates=[...page.querySelectorAll('#detail-sources .detail-proof-dates > div')].map(row=>[text(row.querySelector('dt')),text(row.querySelector('dd'))].filter(Boolean).join(' ')).filter(Boolean);
+   lines.push('', '자료 확인'+(dates.length?' · '+dates.join(' / '):''), '방문일의 출입·운영 여부는 업체나 관리기관에 확인해 주세요.');
+   const sources=new Set();
+   for(const link of page.querySelectorAll('#detail-sources .detail-source-links a')){
+    try{
+     // Some historical records contain an agency name where a source URL is expected.
+     const url=new URL(link.getAttribute('href'));
+     if(['http:','https:'].includes(url.protocol)&&!url.username&&!url.password&&url.origin!==permalink.origin)sources.add(url.href);
+    }catch{}
+   }
+   for(const url of sources)lines.push(url);
+   lines.push('발자국 상세 안내 '+permalink.href);
+   return lines.join('\n');
+  }
+  copy.addEventListener('click',()=>action(copy,async()=>{
+   const note=visitNote();
+   try{
+    if(!window.isSecureContext||!navigator.clipboard?.writeText)throw Error();
+    await navigator.clipboard.writeText(note);
+    manual.hidden=true;feedback.textContent='방문 메모를 복사했어요.';
+   }catch{
+    manual.value=note;manual.hidden=false;
+    feedback.textContent='아래 메모를 선택해 복사해 주세요.';
+    manual.focus();manual.select();
+   }
+  }));
+ }
  const status=page.querySelector('[data-detail-status]');
  const message=(value,error=false)=>{status.textContent=value;status.dataset.state=error?'error':'success';};
  async function action(button,work){if(button.disabled)return;button.disabled=true;button.setAttribute('aria-busy','true');try{await work();}finally{button.disabled=false;button.removeAttribute('aria-busy');}}

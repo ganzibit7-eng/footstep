@@ -1,10 +1,11 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import path from 'node:path';
+import {SEARCH_VERSION} from './publish-control-polish.mjs';
 
 function compactFilters(html){
- if(html.includes('id="find-place"')&&!html.includes('/discovery-search.css?'))html=html.replace('</head>','<link rel="stylesheet" href="/discovery-search.css?v=20261105-course-filters"></head>');
- html=html.replace(/\/discovery-search\.css\?v=[\w-]+/g,'/discovery-search.css?v=20261105-course-filters');
+ if(html.includes('id="find-place"')&&!html.includes('/discovery-search.css?'))html=html.replace('</head>','<link rel="stylesheet" href="/discovery-search.css?v='+SEARCH_VERSION+'"></head>');
+ html=html.replace(/\/discovery-search\.css\?v=[\w-]+/g,'/discovery-search.css?v='+SEARCH_VERSION);
  if(html.includes('id="place-sort"')&&!html.includes('value="relevance"'))html=html.replace('<option value="photos">사진 있는 곳 먼저</option>','<option value="photos">사진 있는 곳 먼저</option><option value="relevance">검색어 관련성</option>');
  if(html.includes('id="find-place"')&&!html.includes('id="place-search-scope"'))html=html.replace('<ul id="place-results">','<p id="place-search-scope" class="directory-scope">이 화면은 산책코스·동반장소·편의시설 자료를 검색합니다. 동물병원·미용 등은 <a href="/pet-care/">전문업소 찾기</a>에서 검색하세요.</p><ul id="place-results">');
 
@@ -26,6 +27,14 @@ function compactFilters(html){
  if(html.includes('data-directory-layout'))html=html.replace(/<script data-directory-layout>[\s\S]*?<\/script>/,firstPaint);
  else if(html.includes('id="place-filter-options"'))html=html.replace(/(<details id="place-filter-options"[\s\S]*?<\/details>)/,'$1'+firstPaint);
  if(!html.includes('id="place-active-filters"'))html=html.replace('<ul id="place-results">','<p id="place-active-filters" class="directory-active-filters"></p><ul id="place-results">');
+ if(html.includes('id="place-active-filters"')){
+  if(!html.includes('id="place-share-search"')){
+   const share='<div class="directory-search-share" hidden><button id="place-share-search" type="button">검색 조건 공유</button><span id="place-share-status" role="status"></span><input id="place-share-address" type="url" readonly hidden aria-label="공유할 검색 주소"></div>';
+   html=html.replace(/(<p id="place-active-filters"[^>]*><\/p>)/,'$1'+share);
+  }
+  if(!html.includes('/share-link.js?'))html=html.replace('<script src="/place-search.js?', '<script src="/share-link.js?v=20261016-growth"></script><script src="/place-search.js?');
+  html=html.replace(/\/place-search\.js\?v=[\w-]+/g,'/place-search.js?v='+SEARCH_VERSION);
+ }
  return html.replaceAll('<summary>지역·장소 종류 ','<summary>탐색 조건 ').replaceAll('/place-search.js?v=20261024-polish','/place-search.js?v=20261024-third').replaceAll('/readability.css?v=20261024-polish','/readability.css?v=20261024-third-layout');
 }
 

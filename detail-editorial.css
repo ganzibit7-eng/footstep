@@ -430,3 +430,6 @@ body.editorial-detail{margin:0;background:#faf8f1;color:#243c32;font-family:syst
 @media(max-width:360px){
   .editorial-detail .detail-proof-dates{grid-template-columns:1fr}
 }
+.editorial-detail .detail-visit-note{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-block-start:16px}
+.editorial-detail .detail-visit-note [role=status]{font-size:.9rem}
+.editorial-detail .detail-visit-note textarea{box-sizing:border-box;width:100%;padding:10px;font:inherit;font-size:1rem;line-height:1.55;resize:vertical}

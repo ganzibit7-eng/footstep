@@ -7,6 +7,7 @@ import {createRequire} from 'node:module';
 import {CONTROL_VERSION} from './publish-control-polish.mjs';
 import {trustLabels,trustHTML} from './detail-trust.mjs';
 import {detailReliability,cardReliability} from './detail-reliability.mjs';
+import {officialCourseFile} from './course-download.mjs';
 const placePhotos=createRequire(import.meta.url)('../place-photos.js');
 const Presentation=createRequire(import.meta.url)('../place-presentation.js');
 const Media=createRequire(import.meta.url)('../card-media.js');
@@ -17,6 +18,7 @@ export const DETAIL_SCRIPT_VERSION='20261110-return';
 export const detailScriptVersion=html=>html.includes('data-pedestrian-review="1"')?'20261113-pedestrian':html.includes('id="detail-route-data"')?'20261110-return':DETAIL_SCRIPT_VERSION;
 export const detailScriptAsset=html=>html.includes('id="detail-route-data"')?'route-experience.js?v='+detailScriptVersion(html):'detail-editorial.js?v='+DETAIL_SCRIPT_VERSION;
 export function routeAssets(html){
+ html=officialCourseFile(html);
  if(!html.includes('id="detail-route-data"'))return html;
  html=routeClarity(html);
  html=html.replace(/\/route-experience\.css\?v=[\w-]+/g,'/route-experience.css?v=20261106-route-tiles');

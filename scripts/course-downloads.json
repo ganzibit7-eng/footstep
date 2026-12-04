@@ -1,0 +1,275 @@
+{
+  "checked": "2026-12-04",
+  "routes": {
+    "c342": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000003305",
+      "geometrySha256": "09c8ee4c8243f69596087a8b6b27e06012918270af7c7c2b546baf121955623a",
+      "fileSha256": "3773d82204c5fa73070b310a5ddd9ef2167180e96d111e5bbab688314a83a7a9",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2025/07/e9df247cbbb54944998e855ee1de6c08.gpx&downloadName=%EC%97%AC%EA%B0%95%EA%B8%B8_1%EC%BD%94%EC%8A%A4_%EC%98%9B%EB%82%98%EB%A3%A8%ED%84%B0%EA%B8%B8.gpx&course_id=T_CRS_MNG0000003305"
+    },
+    "c343": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000005238",
+      "geometrySha256": "874bcbfc478dd84d6607e34e4f4bbc783f7878c71029c35809aa26738f29dd18",
+      "fileSha256": "5ffbe123abd42c0f04a705831349bbdcd711fe2d5be72c2e02c83e0dbe8d2ba4",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2025/07/e9f1f6247b0048b988f4ac17c3a01d6b.gpx&downloadName=%EC%97%AC%EA%B0%95%EA%B8%B8_3%EC%BD%94%EC%8A%A4_%EB%B0%94%EC%9C%84%EB%8A%AA%EA%B5%AC%EB%B9%84%EA%B8%B8.gpx&course_id=T_CRS_MNG0000005238"
+    },
+    "c344": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000005401",
+      "geometrySha256": "c0581127b90a7fc508514ba6ba70a7f6a248f6f84ee7cc2e0d2b96be1f5e34ea",
+      "fileSha256": "b3fbe4d37e6a987e2c8d620d0628f9da82474c882a09976e31ddb35d27195d2c",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2025/07/bd0847db71aa4fb79b1655ae0255b77e.gpx&downloadName=%EC%97%AC%EA%B0%95%EA%B8%B8_6%EC%BD%94%EC%8A%A4_%EC%99%95%ED%84%B0%EC%8C%80%EA%B8%B8.gpx&course_id=T_CRS_MNG0000005401"
+    },
+    "c345": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000005404",
+      "geometrySha256": "a4f658d333362d7b3ef25932a4b8a99caa2ce0953e7507441eb4ca99893450be",
+      "fileSha256": "4cc962886a39660ad0fbce93a17ccdebd621946e9329446c0de6cb79be4ed9b5",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2025/07/97ae369801fd4722aa3edfc067c160fd.gpx&downloadName=%EC%97%AC%EA%B0%95%EA%B8%B8_9%EC%BD%94%EC%8A%A4_%EB%84%88%EB%A5%B8%EB%93%A4%EA%B8%B8.gpx&course_id=T_CRS_MNG0000005404"
+    },
+    "c347": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000005722",
+      "geometrySha256": "2c43456a203b5c093e1ffe14b16fc8e57e9fcc9c550d3fa1ef301451e997c006",
+      "fileSha256": "b8cadbccde0d9a4aca252a1b1d0b3b895f8cb0a17fc5322ce51f55f430763899",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/course/summap/T_CRS_MNG0000005722.gpx&downloadName=%EC%97%AC%EA%B0%95%EA%B8%B8_3-1%EC%BD%94%EC%8A%A4_%28%EA%B0%95%EC%B2%9C%EC%84%AC%EA%B8%B8%29.gpx&course_id=T_CRS_MNG0000005722"
+    },
+    "c350": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004971",
+      "geometrySha256": "46bae8fe2d2d148f408625623cee657f09530205bcb43e8d05e2bd19d5515760",
+      "fileSha256": "95f47f902caa746872dadf8e8feb48c686cbca8e3742d534d8824ed8d9baeb76",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2020/09/f3a1f7de8c12493d9310c2b1b5fab362.gpx&downloadName=%ED%98%B8%EB%AF%B8%EB%B0%98%EB%8F%84_%ED%95%B4%EC%95%88%EB%91%98%EB%A0%88%EA%B8%B8_4%EC%BD%94%EC%8A%A4_%ED%98%B8%EB%AF%B8%EA%B8%B8.gpx&course_id=T_CRS_MNG0000004971"
+    },
+    "c351": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004972",
+      "geometrySha256": "9f1fea48ca70087b24e0d9ff540edb0f088457022f6325fb2b3647bc22be65e4",
+      "fileSha256": "6526c5601e9e37a1bcaea7e9d798277c69efeac0e28acc5d80aea0b3716870b6",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2020/09/941da2080128448ea00c4f7d5b98d896.gpx&downloadName=%ED%98%B8%EB%AF%B8%EB%B0%98%EB%8F%84_%ED%95%B4%EC%95%88%EB%91%98%EB%A0%88%EA%B8%B8_3%EC%BD%94%EC%8A%A4_%EA%B5%AC%EB%A3%A1%EC%86%8C%EA%B8%B8.gpx&course_id=T_CRS_MNG0000004972"
+    },
+    "c352": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004973",
+      "geometrySha256": "ac36c28a69662abb17e930b2e86d6dc8bebea0d90f8d112355a088f01cba85aa",
+      "fileSha256": "c0f31a52865b14441e72b4bbb8e2ba6e1d52d07afd98769dd0fbabe993f1c8ec",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2020/09/221796c65cfa4395aaeca74b9ed81447.gpx&downloadName=%ED%98%B8%EB%AF%B8%EB%B0%98%EB%8F%84_%ED%95%B4%EC%95%88%EB%91%98%EB%A0%88%EA%B8%B8_2%EC%BD%94%EC%8A%A4_%EC%84%A0%EB%B0%94%EC%9A%B0%EA%B8%B8.gpx&course_id=T_CRS_MNG0000004973"
+    },
+    "c353": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004974",
+      "geometrySha256": "82856923f85270c7d0b20a949deeb8e619310808fb821073acb8ff10c03ea6e4",
+      "fileSha256": "77b4b94b3672eabb3b3d8a4ce12745aacfc054a3838f8254868d51542973c5d5",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2018/06/560047a0425b44d1bf0e28c6155524a0.gpx&downloadName=%ED%98%B8%EB%AF%B8%EB%B0%98%EB%8F%84_%ED%95%B4%EC%95%88%EB%91%98%EB%A0%88%EA%B8%B8_1%EC%BD%94%EC%8A%A4_%EC%97%B0%EC%98%A4%EB%9E%91%EC%84%B8%EC%98%A4%EB%85%80%EA%B8%B8.gpx&course_id=T_CRS_MNG0000004974"
+    },
+    "c354": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004901",
+      "geometrySha256": "7999ad7892030f88690fe64eba7976c4d4063bcd44a2ad7214c5f29fdc81c001",
+      "fileSha256": "04fe16c6801ec61782e2e3faa59717cfe0869acc159b8b24e01649d8810af428",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2020/09/3222b3cd7ef54a58b4b19fd07167b66b.gpx&downloadName=%EA%B0%84%EC%A0%88%EA%B3%B6%EC%86%8C%EB%A7%9D%EA%B8%B8_5%EC%BD%94%EC%8A%A4_%ED%96%89%EB%B3%B5%EC%9D%98%EA%B8%B8.gpx&course_id=T_CRS_MNG0000004901"
+    },
+    "c355": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004904",
+      "geometrySha256": "a51d6f6a4ce283ecf65ee145f5e55f7e32e4f9efff7dde514f116fe06eb56f80",
+      "fileSha256": "eff9152a182415a862706657bfa4754fe17e6c4a26a7ea0936e8e399cf018461",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2020/09/199a9d9042ad40d1bb08b0eeaae60a6c.gpx&downloadName=%EA%B0%84%EC%A0%88%EA%B3%B6%EC%86%8C%EB%A7%9D%EA%B8%B8_1%EC%BD%94%EC%8A%A4_%EC%97%B0%EC%9D%B8%EC%9D%98%EA%B8%B8.gpx&course_id=T_CRS_MNG0000004904"
+    },
+    "c356": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004905",
+      "geometrySha256": "414ac18f4d1206dd0c82fbacb52bdaf8b9465859d3b88b43d598964003771e66",
+      "fileSha256": "f1baa49dee8f5aa8ffeb89ffb274c8724b5bf41fae3b055db7196235bb6c4a1d",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2021/04/846d2a2c514844a38c7034744d167d0d.gpx&downloadName=%EA%B0%84%EC%A0%88%EA%B3%B6%EC%86%8C%EB%A7%9D%EA%B8%B8_2%EC%BD%94%EC%8A%A4_%EB%82%AD%EB%A7%8C%EC%9D%98%EA%B8%B8.gpx&course_id=T_CRS_MNG0000004905"
+    },
+    "c357": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004906",
+      "geometrySha256": "562051f99008a58254c58ccee83f3c5d295905b8256b9299f9d615071d86fadb",
+      "fileSha256": "27e8e0c835af82781fe5d4eccaa50a5430bd0647ac013ef9b10e171bc01783f6",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2021/04/836cffecf717439c9addeb74d6bf4089.gpx&downloadName=%EA%B0%84%EC%A0%88%EA%B3%B6%EC%86%8C%EB%A7%9D%EA%B8%B8_3%EC%BD%94%EC%8A%A4_%EC%86%8C%EB%A7%9D%EC%9D%98%EA%B8%B8.gpx&course_id=T_CRS_MNG0000004906"
+    },
+    "c358": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004907",
+      "geometrySha256": "2d8eefc262124e00fffe6d70a21df29fe5651fff7dcdd55286e4affb0e859719",
+      "fileSha256": "abf61e656d4b853b411b3810fe1632de05532cca9228aefa8a20eea1d05137cf",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2021/04/c50493e6442b456da95738377047716b.gpx&downloadName=%EA%B0%84%EC%A0%88%EA%B3%B6%EC%86%8C%EB%A7%9D%EA%B8%B8_4%EC%BD%94%EC%8A%A4_%EC%82%AC%EB%9E%91%EC%9D%98%EA%B8%B8.gpx&course_id=T_CRS_MNG0000004907"
+    },
+    "c359": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000001168",
+      "geometrySha256": "3ec09df430b068edc1c37461ef90a65990c5f6225703f449f0e0a56c2b5d95c8",
+      "fileSha256": "747db2d0d98ab92b895fc3ebb526c4d6e3bfcdd5a9d7c1a1e8760ea7dd335128",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/manual/2018gpx/405_01_PartGPX_GPX_01.gpx&downloadName=%EC%9C%A0%EB%8B%AC%EC%82%B0%EB%91%98%EB%A0%88%EA%B8%B8.gpx&course_id=T_CRS_MNG0000001168"
+    },
+    "c360": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000005241",
+      "geometrySha256": "028331ec29ea2d37bccee6dac592fb9a73f8bced914a36e14f16eb850d691225",
+      "fileSha256": "0f263339eb603166857a60fb3138c194549b562b35e12431630d93c7f16584df",
+      "difference": "nonstandard-segments"
+    },
+    "c361": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000001203",
+      "geometrySha256": "74b52b217089c15abaa4dd5653e9b8cf63a94b07c19f3599aabfe3df502b09b1",
+      "fileSha256": "435363801bbad353f63be434e8ce3b4a09ebe270cce7ef2f58a403689adaa8a7",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2020/07/4ebc6bc80bbb4c3aba9bcde85415f262.gpx&downloadName=%EC%9D%B8%EC%B2%9C%EB%91%98%EB%A0%88%EA%B8%B8_1%EC%BD%94%EC%8A%A4_%EA%B3%84%EC%96%91%EC%82%B0.gpx&course_id=T_CRS_MNG0000001203"
+    },
+    "c362": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000002259",
+      "geometrySha256": "5a1fb101f4389c6cf14c3725278ba671477a7707b87a407ff55aa3b0d0e46232",
+      "fileSha256": "eb64782a16d6757d45a0add1f3053f8ea4878762c585fea4ca0071f1d09cd417",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/manual/2018gpx/239_01_PartGPX_GPX_01.gpx&downloadName=%EC%82%B0%EC%A0%95%ED%98%B8%EC%88%98_%EB%91%98%EB%A0%88%EA%B8%B8.gpx&course_id=T_CRS_MNG0000002259"
+    },
+    "c363": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000003444",
+      "geometrySha256": "e99633e9489195521871db6339d6c942572a895bf4fcaf6ffb9eef4442d8c7a3",
+      "fileSha256": "c660dd00744814d96606a5eeb842d149cddcd292ee52ff261c703be442a7dabe",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/manual/2018gpx/243_01_PartGPX_GPX_01.gpx&downloadName=%EC%B2%AD%EA%B3%84%ED%98%B8%EC%88%98_%EC%82%B0%EC%B1%85%EB%A1%9C.gpx&course_id=T_CRS_MNG0000003444"
+    },
+    "c364": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000005504",
+      "geometrySha256": "40133d8b0faddcdae573b8d98a6dadf86371d2aec9578bbcfa8da90fffc9caf7",
+      "fileSha256": "dd706617f06bec33ed69923185349a465d3b4af2eab8bea596dd3174315c2b40",
+      "difference": "nonstandard-segments"
+    },
+    "c365": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004255",
+      "geometrySha256": "98900eabb10eac63a152e04e749638beebdddb1f47693dedc13c324a2d123cf4",
+      "fileSha256": "aa51960326e1a573436bbe49fa13e7eab22e0d149ba9fe479f7aec5815671247",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2018/02/3fd6ef47218c4c3582deb6186b4187ba.gpx&downloadName=%EC%84%B8%EC%A2%85%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_C%EC%BD%94%EC%8A%A4.gpx&course_id=T_CRS_MNG0000004255"
+    },
+    "c366": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000001024",
+      "geometrySha256": "a4d58e467b3fbd415a6b9b182aab12d6929a33b1182147b54906da0f653b41d1",
+      "fileSha256": "e676e959ebfb7d29b2bb41f3cea4ab2ddde5ef1f0f3a69bc0dd9de274eb866b2",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2020/06/5807bab106ce45f0b9812f398383f7c5.gpx&downloadName=%EC%95%9E%EC%82%B0%EC%9E%90%EB%9D%BD%EA%B8%B8.gpx&course_id=T_CRS_MNG0000001024"
+    },
+    "c367": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004379",
+      "geometrySha256": "91b4d0a1f7ce3ec6a93c6a11f0f27daea9849b33eadf983fa9393408f593c3f3",
+      "fileSha256": "b131c7c0bcdc95b2c868d751bf017d1e468baeaf9fa01b9faca1ab476f28a1d0",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/manual/2018gpx/121_02_PartGPX_GPX_01.gpx&downloadName=%EB%82%99%EB%8F%99%EA%B0%95_%ED%95%98%EA%B5%AC_%EC%83%9D%ED%83%9C%EA%B8%B8_2%EC%BD%94%EC%8A%A4_%EC%82%BC%EB%9D%BD_%EB%AC%BC%EC%96%B5%EC%83%88%EA%B8%B8.gpx&course_id=T_CRS_MNG0000004379"
+    },
+    "c368": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004380",
+      "geometrySha256": "68fbdd1774835aa65f747fb4fb605359a92f5e787910df8febe18a28a16ddf6c",
+      "fileSha256": "2f7d4cc9a6797639dda2f91bcfd4c2445416b4fc080aadc70cbe2738e000f488",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2018/02/603207a4a7964d2b8aea45d9085679c5.gpx&downloadName=%EB%82%99%EB%8F%99%EA%B0%95_%ED%95%98%EA%B5%AC_%EC%83%9D%ED%83%9C%EA%B8%B8_1%EC%BD%94%EC%8A%A4_%EC%82%BC%EB%9D%BD_%EB%A7%B9%EA%BD%81%EC%9D%B4%EA%B8%B8.gpx&course_id=T_CRS_MNG0000004380"
+    },
+    "c389": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000003635",
+      "geometrySha256": "14346fc11a4c36449b89bdd42274a95027c612ffc4d4baad76cf0e7e5547b6aa",
+      "fileSha256": "0ab8554b5ae60a457ec116ce271b224e48f07faf9f423d976f2d12fa018d97ac",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2018/02/c3c4140d048147ed94e5d13b8f367141.gpx&downloadName=%EA%B0%90%EC%95%85%EC%82%B0_%EB%AC%BC%EB%A7%9E%EC%9D%B4%EA%B8%B8_1%EC%BD%94%EC%8A%A4_%EB%AC%BC_%EB%A7%9E%EC%9C%BC%EB%9F%AC_%EA%B0%80%EB%8A%94_%EA%B8%B8.gpx&course_id=T_CRS_MNG0000003635"
+    },
+    "c390": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000003636",
+      "geometrySha256": "df43ab17add41753cc290a0001c32e77bd4f8b7f56d870a4d728bbc30e2e4396",
+      "fileSha256": "c90bcd3a24c3d5550f557c4bb22bdd95cb0e047e332d1fc4a18c21c69e668fc0",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2018/02/20724a2bd82d44a8861be0e49c27f335.gpx&downloadName=%EA%B0%90%EC%95%85%EC%82%B0_%EB%AC%BC%EB%A7%9E%EC%9D%B4%EA%B8%B8_2%EC%BD%94%EC%8A%A4_%EA%B3%A0%ED%96%89%EC%9D%98_%EB%91%98%EB%A0%88%EA%B8%B8.gpx&course_id=T_CRS_MNG0000003636"
+    },
+    "c391": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000003637",
+      "geometrySha256": "6764048ab7670ba77b47a24c6bb6cff699efe501daa311025e77a4a08d998ac6",
+      "fileSha256": "3c8feab1756e8ce9264f418c3fb2d7d9be6bd91088019e89129abe6c943dfe75",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2018/02/7f17d90c86e44e6e847e13616691c1e3.gpx&downloadName=%EA%B0%90%EC%95%85%EC%82%B0_%EB%AC%BC%EB%A7%9E%EC%9D%B4%EA%B8%B8_3%EC%BD%94%EC%8A%A4_%EC%A0%84%EB%A7%9D%EB%8C%80_%EA%B0%80%EB%8A%94%EA%B8%B8.gpx&course_id=T_CRS_MNG0000003637"
+    },
+    "c392": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000003638",
+      "geometrySha256": "5bd36e2035d8818f2e2511859c431617fa1a4587d18de05e59304f99b568c4b2",
+      "fileSha256": "e3146f5f4ab3ec454f8c0335f50a2e26b255facc8177079719493006fbc3fc15",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2018/02/6de3e159da194e7fa6baab302fafa499.gpx&downloadName=%EA%B0%90%EC%95%85%EC%82%B0_%EB%AC%BC%EB%A7%9E%EC%9D%B4%EA%B8%B8_4%EC%BD%94%EC%8A%A4_%EC%8B%AC%EC%8B%A0%EB%8F%84%EB%9F%89_%ED%95%98%EB%8A%94_%EA%B8%B8.gpx&course_id=T_CRS_MNG0000003638"
+    },
+    "c393": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004915",
+      "geometrySha256": "db9ebaed8433534d6a6db7c151e2b7fa4e75b6c199a88ba7bdd46e82bc4b1ca4",
+      "fileSha256": "27857c97b9e27e6fac647355b0b471926600250033000fcf9bf9813c9f2603c1",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2018/08/d1b50b66e4284cb4aa0711e7f8064f70.gpx&downloadName=%EC%95%84%EC%82%B0_%EC%9D%80%ED%96%89%EB%82%98%EB%AC%B4%EA%B8%B8_%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%EC%9D%98_%EA%B1%B0%EB%A6%AC.gpx&course_id=T_CRS_MNG0000004915"
+    },
+    "c418": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000002738",
+      "geometrySha256": "22b58b75da37fa16e729808db494449f7ea6e7e64393c40164ac279d79c256ab",
+      "fileSha256": "0b95b307620ebb356871ba7047840591d00a7da986b029f23881005342e136d9",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/manual/2018gpx/484_01_PartGPX_GPX_01.gpx&downloadName=%ED%8C%8C%EB%8F%84%EC%86%8C%EB%A6%AC%EA%B8%B8.gpx&course_id=T_CRS_MNG0000002738"
+    },
+    "c419": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000003579",
+      "geometrySha256": "90e62d1071c6aadec051b415e1ef7c5a7e2306fa7f5c7458ed8af154b811d6c7",
+      "fileSha256": "3b85163a1a02fd7e5d2caff876c29e87839b86949f069d4ca0b0ebcafd04b6cd",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2020/05/bca5046414e448b1bf9a9ea99b6c30af.gpx&downloadName=%EC%84%9C%EC%9A%B8%ED%95%9C%EC%96%91%EB%8F%84%EC%84%B1_6%EC%BD%94%EC%8A%A4_%EC%9D%B8%EC%99%95%EC%82%B0%EA%B5%AC%EA%B0%84.gpx&course_id=T_CRS_MNG0000003579"
+    },
+    "c420": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000003616",
+      "geometrySha256": "14d31ac7f1a6c95a64c16fb067447c322c09b220f6d57f2a9c916da19975464a",
+      "fileSha256": "6dfce597461deb2da34c3d18acc0396cc3ca00ff127887afa8f266b1edaea46d",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2018/02/d9f75145345641a7806020dac209dfec.gpx&downloadName=%EB%AC%B8%EC%88%98%EC%82%B0_%EB%93%B1%EC%82%B0%EB%A1%9C_1%EC%BD%94%EC%8A%A4.gpx&course_id=T_CRS_MNG0000003616"
+    },
+    "c421": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000003617",
+      "geometrySha256": "b4e0968013fc1aed173ae07121143f325d111f8f06d1237e62991a4a75235f52",
+      "fileSha256": "3a5c02721d1cee1f0e13b21b20735591e4bfd5192aea9c2677e9b6bfb7fee038",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2018/02/800482e0341944b896abfc568e62e83b.gpx&downloadName=%EB%AC%B8%EC%88%98%EC%82%B0_%EB%93%B1%EC%82%B0%EB%A1%9C_2%EC%BD%94%EC%8A%A4.gpx&course_id=T_CRS_MNG0000003617"
+    },
+    "c422": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000003618",
+      "geometrySha256": "721486f8d135bfd93aab4ba7bcabbdec59e3e989aab7d46333f8b803527c1564",
+      "fileSha256": "5456430bb64bba82fd84b28d2133dd2e92e549163ebcaea138c1ca3b032c594f",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2018/02/dbf9494756ce4081affbb8c979a2cb7f.gpx&downloadName=%EB%AC%B8%EC%88%98%EC%82%B0_%EB%93%B1%EC%82%B0%EB%A1%9C_3%EC%BD%94%EC%8A%A4.gpx&course_id=T_CRS_MNG0000003618"
+    },
+    "c423": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000003645",
+      "geometrySha256": "667b40ca326864f33b04bda0d8ff6e74c9b13daff05bea075d1223642e870ee9",
+      "fileSha256": "309967cfcfd1ab6de6738150845dc2adc39c01bcc19f50afad39c4136ff73f92",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2018/02/2e6153ddd33f4e1e9f3c48317eb274f8.gpx&downloadName=%EB%B0%80%EC%96%91%EC%95%84%EB%A6%AC%EB%9E%91%EA%B8%B8_%EC%B6%94%ED%99%94%EC%82%B0%EC%84%B1%EA%B8%B8.gpx&course_id=T_CRS_MNG0000003645"
+    },
+    "c424": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004017",
+      "geometrySha256": "48a965f87a7f044d9819f8d1ba34e1383e2ef12c4d683e84aa37e428d1962c4e",
+      "fileSha256": "852dd4383b436f4b686c048443b7d16ef8dd15a5b231147d6c65ec345f335666",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2020/07/6c4297f8f5754e49bb7c4baff9dd1ae3.gpx&downloadName=%EC%9D%B4%EC%82%AC%EB%B6%80%EA%B8%B8.gpx&course_id=T_CRS_MNG0000004017"
+    },
+    "c425": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000004652",
+      "geometrySha256": "c3aa3ff097dcfda6211db79b04d091b515564bea0427b7c43c0fd86e8096c735",
+      "fileSha256": "3b1cbefd51e542091e00e3fa27a803e71447dbc6c995a88ed7850d488a1ddf2f",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2018/07/394ea540d11341328a58641cc65abaa6.gpx&downloadName=%EB%B0%94%EC%9A%B0%EA%B8%B8_17%EC%BD%94%EC%8A%A4_%EC%95%88%EB%B0%98%EB%8D%B0%EA%B8%B0_%EC%9A%B4%EC%9C%A0%EA%B8%B8.gpx&course_id=T_CRS_MNG0000004652"
+    },
+    "c426": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000005402",
+      "geometrySha256": "7e8391899aa0cb69af4faf8f1760c732d83d7b94407a656bd3389aa3793945a6",
+      "fileSha256": "671849e678c7e8df12e36c80f198a8fbfac202fce65612bac078ec1380d52ca8",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2025/07/9ec905690758448daaa40ede855d8ffd.gpx&downloadName=%EC%97%AC%EA%B0%95%EA%B8%B8_7%EC%BD%94%EC%8A%A4_%EB%B6%80%EC%B2%98%EC%9A%B8%EC%8A%B5%EC%A7%80%EA%B8%B8.gpx&course_id=T_CRS_MNG0000005402"
+    },
+    "c427": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000005403",
+      "geometrySha256": "9088ae5a15e631fada47a8406f552e831a6c6b27a7b34d54949d5061017d6051",
+      "fileSha256": "e008123dcd9297bbc21ab98b118010617a96de170dc33c324cf934a364985f95",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2025/07/f3bfa7d1c9a34ed7962abf1aee7aadf9.gpx&downloadName=%EC%97%AC%EA%B0%95%EA%B8%B8_8%EC%BD%94%EC%8A%A4_%ED%8C%8C%EC%82%AC%EC%84%B1%EA%B8%B8.gpx&course_id=T_CRS_MNG0000005403"
+    },
+    "c428": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000005405",
+      "geometrySha256": "40e08e70aaf5c3720705b4e7a37d05f1672f3ab739b17b27b968339bf524c9b9",
+      "fileSha256": "e41fd8f9e3c5c1d3d0304710d75d1346abf6193b957d79d8692dc58888d3a01d",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2025/07/997b529103004d00a57667154f169239.gpx&downloadName=%EC%97%AC%EA%B0%95%EA%B8%B8_10%EC%BD%94%EC%8A%A4_%EC%B2%9C%EB%85%84%EB%8F%84%EC%9E%90%EA%B8%B8.gpx&course_id=T_CRS_MNG0000005405"
+    },
+    "c429": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000005445",
+      "geometrySha256": "a363429b1f5ed7b3200c30f7bf48d8213ab1ce40c31ef34a95bc26f5cbcd7138",
+      "fileSha256": "fb3fee767e75194a5febf660710e55cdb5b07d590f51df010d3023b5c086e375",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2021/03/66cd33dce8a1464b9743219cc2cd3549.gpx&downloadName=%EA%B3%A8%EB%AA%A9%EA%B8%B8%ED%83%90%EB%B0%A9%EC%BD%94%EC%8A%A4_%EC%9D%B8%EC%99%95%EC%82%B0%EC%9E%90%EB%9D%BD%EC%98%88%EC%88%A0%EA%B0%80%EA%B8%B8.gpx&course_id=T_CRS_MNG0000005445"
+    },
+    "c430": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000001527",
+      "geometrySha256": "f3d53ec64c94ea5e88e6e5192d121031a975ad88c421a832c758002ccf6b3bec",
+      "fileSha256": "e8562b6f767f774c07efdee700a215a2642ae03646b06d306e7850b9e718b376",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2020/06/ec58a03edc624acbafa5ea0c00b78a08.gpx&downloadName=%ED%95%B4%EC%95%88%EB%88%84%EB%A6%AC%EA%B8%B8_%EB%8B%AD%EB%A8%B8%EB%A5%B4%ED%95%B4%EC%95%88%EA%B8%B8.gpx&course_id=T_CRS_MNG0000001527"
+    },
+    "c431": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000003302",
+      "geometrySha256": "66117d895de4a2d8311e5322c2d96fe02e381ad43467d6398c805faed434bf0d",
+      "fileSha256": "0c671343c30a1baee37fdb5a6c505796de587f9d8149f803f17d6802b107a070",
+      "difference": "structure"
+    },
+    "c432": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000003737",
+      "geometrySha256": "a3a36d01e308defaa4ab245962616cf3b06ce819a096a7a7957cb010a702f02d",
+      "fileSha256": "86917a276eef962401fe092e3b0e292fdc22a5a9ee9313f8be5139ba20ca6230",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2020/07/85e36b1cb54c404897c365fc8c5c35a2.gpx&downloadName=%EC%9D%B8%EC%B2%9C%EB%91%98%EB%A0%88%EA%B8%B8_13%EC%BD%94%EC%8A%A4_%EC%9B%94%EB%AF%B8%EC%82%B0.gpx&course_id=T_CRS_MNG0000003737"
+    },
+    "c433": {
+      "source": "https://www.durunubi.kr/course-detail-view.do?crs_idx=T_CRS_MNG0000002761",
+      "geometrySha256": "fca08370f73129dd8c9979834d055c31b40ddcae597b5fcc1b03334c91da48b9",
+      "fileSha256": "a98aa21b3067541292651191a310f2fbcb4a5f66987f1df8f6679753ca161233",
+      "download": "https://www.durunubi.kr/download?filePath=/data/koreamobility/file/2021/04/d5ced0f32b83496f85a7e62a014dfa45.gpx&downloadName=%EB%B3%B4%EB%AC%B8%ED%98%B8%EB%B0%98%EA%B8%B8.gpx&course_id=T_CRS_MNG0000002761"
+    }
+  }
+}

@@ -25,6 +25,13 @@ function directory(mobile=false,setup={}){
  nodes['place-sort'].value='photos';
  const history={state:{preserve:'yes'},replaceState(state,_,url){this.state=state;this.url=url;}};
  const window={location:{href:'https://balzaguk.com/discover.html?kind=facilities&category='+encodeURIComponent('식당카페'),search:'?kind=facilities&category='+encodeURIComponent('식당카페')},history};
+ if(setup.share){
+  const group=new Node();group.hidden=true;
+  for(const id of ['place-share-search','place-share-status','place-share-address']){nodes[id]=new Node();group.append(nodes[id]);}
+  nodes['place-share-address'].select=function(){this.selected=true;};
+  nodes['place-pet-known']=new Node();
+  window.PawShare={send:setup.share};
+ }
  window.matchMedia=()=>({matches:mobile});window.CardMedia=require('../card-media.js');
  window.events={};window.addEventListener=(name,fn)=>{window.events[name]=fn;};window.requestAnimationFrame=fn=>fn();window.scrollTo=value=>{window.restored=value.top;};
  window.performance={getEntriesByType:()=>[{type:setup.back?'back_forward':'navigate'}]};window.sessionStorage={getItem:()=>JSON.stringify({url:window.location.href,y:1234}),setItem:(_,value)=>{window.saved=value;}};
@@ -42,6 +49,30 @@ test('directory more preserves existing cards and photos, focuses next result, a
 });
 
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
+test('directory shares only applied public criteria, reopening the same results without paging or unrelated URL data',async()=>{
+ let link;const {nodes,history}=directory(false,{search:'?kind=facilities&category=식당카페&region=서울&pet=known&sort=name&shown=40&utm_source=test&account=private#section',share:async data=>{link=new URL(data.url);return {state:'copied'};}});
+ const button=nodes['place-share-search'];assert.equal(button.parentElement.hidden,false);
+ nodes['place-query'].value='아직 제출하지 않은 메모';await button.listeners.click();
+ assert.deepEqual(Object.fromEntries(link.searchParams),{kind:'facilities',region:'서울',category:'식당카페',pet:'known',sort:'name'});
+ assert.equal(link.pathname,'/discover.html');assert.equal(link.hash,'');assert.match(nodes['place-share-status'].textContent,/복사/);
+ assert.equal(new URL(history.url,'https://balzaguk.com').searchParams.get('shown'),'40');
+ const reopened=directory(true,{search:link.search,share:async()=>({state:'cancelled'})});
+ assert.equal(reopened.nodes['place-category'].value,'식당카페');assert.equal(reopened.nodes['place-pet-known'].checked,true);
+ assert.equal(reopened.nodes['place-sort'].value,'name');assert.equal(reopened.nodes['place-count'].textContent,nodes['place-count'].textContent);
+ nodes['place-clear'].click();assert.equal(button.parentElement.hidden,true);assert.equal(nodes['place-share-status'].textContent,'');
+});
+test('directory shares the submitted query across a slow first response, and supports manual copy',async()=>{
+ let finish;const {nodes}=directory(true,{remote:true,empty:true,share:async d=>({state:'manual',url:d.url}),fetch:(rows)=>new Promise(r=>{finish=()=>r({ok:true,json:async()=>rows});})});
+ nodes['place-query'].value='카페';nodes['place-search'].listeners.submit({preventDefault(){}});await settle();
+ nodes['place-query'].value='제출 전';finish();await settle();
+ assert.match(nodes['place-count'].textContent,/45곳/);nodes['place-more'].click();
+ await nodes['place-share-search'].listeners.click();const input=nodes['place-share-address'];
+ assert.equal(input.hidden,false);assert.equal(input.selected,true);assert.equal(new URL(input.value).searchParams.get('q'),'카페');
+ assert.equal(new URL(input.value).searchParams.has('shown'),false);
+ nodes['place-query'].value='';nodes['place-kind'].value='courses';nodes['place-duration'].value='30';nodes['place-difficulty'].value='쉬움';nodes['place-kind'].listeners.change();
+ assert.equal(input.hidden,true);await nodes['place-share-search'].listeners.click();
+ assert.deepEqual(Object.fromEntries(new URL(input.value).searchParams),{kind:'courses',duration:'30',difficulty:'쉬움'});
+});
 test('deferred directory does not request data before intent and keeps the latest filter during one shared load',async()=>{
  let calls=0,resolve;const {nodes,data}=directory(true,{remote:true,empty:true,fetch:rows=>{calls++;return new Promise(r=>{resolve=()=>r({ok:true,json:async()=>rows});});}});
  assert.equal(calls,0);assert.equal(nodes['place-results'].children.length,0);

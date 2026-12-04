@@ -128,10 +128,34 @@
   // Collapse only on first mobile entry. Later searches never close a user's open controls.
   if(options&&root.matchMedia?.('(max-width:600px)').matches)options.open=false;
   function state(){return {q:query.value.trim().slice(0,100),kind:kind.value,region:region.value,category:type.value,...(pet?.checked?{pet:'known'}:{}),...(duration?.value?{duration:duration.value}:{}),...(difficulty?.value?{difficulty:difficulty.value}:{})};}
+  var applied={},shareButton=document.getElementById('place-share-search'),shareStatus=document.getElementById('place-share-status'),shareField=document.getElementById('place-share-address'),shareUrl='';
+  function writeConditions(url){
+    for(var key of ['q','kind','region','category','pet','duration','difficulty','sort']){
+      if(applied[key])url.searchParams.set(key,applied[key]);else url.searchParams.delete(key);
+    }
+    return url;
+  }
+  function updateShare(active){
+    if(!shareButton||!root.PawShare)return;
+    var next=active?writeConditions(new URL('/discover.html',root.location.href)).href:'';
+    if(next!==shareUrl){shareStatus.textContent='';shareField.hidden=true;shareField.value='';}
+    shareUrl=next;
+    shareButton.parentElement.hidden=!active;
+  }
+  shareButton?.addEventListener('click',async function(){
+    if(!shareUrl||shareButton.disabled)return;
+    var url=shareUrl;
+    shareButton.disabled=true;
+    try{
+      var result=await root.PawShare.send({url:url,title:'발자국 · 산책코스와 동반 장소 검색'});
+      if(url!==shareUrl)return;
+      shareField.hidden=result.state!=='manual';
+      shareStatus.textContent=result.state==='copied'?'검색 조건 링크를 복사했어요.':result.state==='manual'?'아래 주소를 복사해 주세요.':'';
+      if(result.state==='manual'){shareField.value=url;shareField.focus();shareField.select();}
+    }finally{shareButton.disabled=false;}
+  });
   function remember(){
-    var url=new URL(root.location.href),value=state();
-    ['q','kind','region','category','pet','duration','difficulty'].forEach(function(key){if(value[key])url.searchParams.set(key,value[key]);else url.searchParams.delete(key);});
-    if(sort&&(value.q||sort.value!=='photos'))url.searchParams.set('sort',sort.value);else url.searchParams.delete('sort');
+    var url=writeConditions(new URL(root.location.href));
     if(limit>20)url.searchParams.set('shown',String(limit));else url.searchParams.delete('shown');
     root.history.replaceState(root.history.state,'',url.pathname+url.search+url.hash);
   }
@@ -166,7 +190,7 @@
     more.hidden=limit>=matches.length;
     if(!matches.length){var empty=document.createElement('li'),heading=document.createElement('strong'),help=document.createElement('p'),reset=document.createElement('button');empty.className='directory-empty';heading.textContent='조건에 맞는 곳을 찾지 못했어요';help.textContent=kind.value==='courses'?'검색어·지역·시간·난이도 중 필요한 조건만 바꿔 보세요. 미확인 시간·난이도는 조건 일치로 처리하지 않습니다.':'지역이나 업종을 바꾸거나, 장소 이름을 짧게 입력해 보세요.';reset.type='button';reset.textContent='검색 조건 초기화';reset.onclick=function(){document.getElementById('place-clear').click();};var actions=document.createElement('div');actions.className='directory-empty-actions';
       function relax(label,clear){var b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',function(){clear();search(false);});actions.append(b);}
-      var current=state();if(current.q)relax('검색어만 지우기',function(){query.value='';});if(current.region)relax('지역만 전체로',function(){region.value='';});if(current.pet)relax('동반 조건 자료 필터 해제',function(){pet.checked=false;});
+      var current=applied;if(current.q)relax('검색어만 지우기',function(){query.value='';});if(current.region)relax('지역만 전체로',function(){region.value='';});if(current.pet)relax('동반 조건 자료 필터 해제',function(){pet.checked=false;});
       if(current.duration)relax('시간 조건만 해제',function(){duration.value='';});if(current.difficulty)relax('난이도만 전체로',function(){difficulty.value='';});
       actions.append(reset);empty.append(heading,help,actions);list.append(empty);}
     if(append){var next=list.children[start]?.querySelector('.directory-name');if(next){next.focus({preventScroll:true});next.scrollIntoView({block:'nearest',behavior:'instant'});}}
@@ -186,6 +210,8 @@
     if(type.disabled&&sort?.value==='conditions')sort.value='photos';
     var value=state();var relevantOption=sort?.querySelector('option[value="relevance"]');if(relevantOption)relevantOption.disabled=!value.q;if(!value.q&&sort?.value==='relevance'){sort.value='photos';sortChosen=false;}if(!sortChosen&&sort)sort.value=value.q?'relevance':'photos';if(!preserve)limit=20;
     var selected=[value.q?'“'+value.q+'”':'',value.region,value.category?type.options[type.selectedIndex].textContent:value.kind?kind.options[kind.selectedIndex].textContent:'',value.pet?'세부 동반 조건 있음':'',durations[value.duration],value.difficulty].filter(Boolean);
+    applied={...value,sort:sort&&(value.q||sort.value!=='photos')?sort.value:''};
+    updateShare(selected.length>0);
     if(selection)selection.textContent=[value.region,value.category?type.options[type.selectedIndex].textContent:value.kind?kind.options[kind.selectedIndex].textContent:'',durations[value.duration],value.difficulty].filter(Boolean).join(' · ')||'전체';
     summary.replaceChildren();
     function chip(label,clear){var b=document.createElement('button');b.type='button';b.className='directory-filter-chip';b.textContent=label+' ×';b.setAttribute('aria-label',label+' 조건 해제');b.addEventListener('click',function(){clear();search(false);query.focus({preventScroll:true});});summary.append(b);}
@@ -201,15 +227,21 @@
     if(!value.q&&!value.kind&&!value.region&&!value.category&&!value.pet){document.documentElement?.removeAttribute('data-directory-requested');matches=[];list.setAttribute('aria-busy','false');list.replaceChildren();count.textContent='지역·업종을 선택하거나 장소 이름을 입력하세요.';more.hidden=true;remember();return;}
     document.documentElement?.setAttribute('data-directory-requested','');
     remember();
-    data=source.peek(value);
-    if(!data){
-      list.setAttribute('aria-busy','true');list.replaceChildren();more.hidden=true;count.textContent='등록된 장소·코스 정보를 불러오고 있어요.';
-      source.load(value).then(function(rows){data=rows;if(current===ticket){list.setAttribute('aria-busy','false');search(true);}}).catch(function(){
-        if(current!==ticket)return;list.setAttribute('aria-busy','false');count.textContent='장소 정보를 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.';
-        var empty=document.createElement('li'),heading=document.createElement('strong'),help=document.createElement('p'),retry=document.createElement('button');empty.className='directory-empty';heading.textContent='잠시 연결이 원활하지 않아요';help.textContent='검색 조건은 유지됩니다. 다시 불러오거나 아래 지역별 안내를 이용해 주세요.';retry.type='button';retry.textContent='다시 불러오기';retry.onclick=function(){search(true);};empty.append(heading,help,retry);list.replaceChildren(empty);
-      });return;
+    function showMatches(rows){
+      if(current!==ticket)return;
+      list.setAttribute('aria-busy','false');
+      matches=ordered(filter(rows,value),sort?.value,value.q);collectionEntry(value);render();
     }
-    matches=ordered(filter(data,value),sort?.value,value.q);collectionEntry(value);render();remember();
+    function requestMatches(){
+      if(current!==ticket)return;
+      list.setAttribute('aria-busy','true');list.replaceChildren();more.hidden=true;count.textContent='등록된 장소·코스 정보를 불러오고 있어요.';
+      source.load(value).then(showMatches).catch(function(){
+        if(current!==ticket)return;list.setAttribute('aria-busy','false');count.textContent='장소 정보를 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.';
+        var empty=document.createElement('li'),heading=document.createElement('strong'),help=document.createElement('p'),retry=document.createElement('button');empty.className='directory-empty';heading.textContent='잠시 연결이 원활하지 않아요';help.textContent='검색 조건은 유지됩니다. 다시 불러오거나 아래 지역별 안내를 이용해 주세요.';retry.type='button';retry.textContent='다시 불러오기';retry.onclick=requestMatches;empty.append(heading,help,retry);list.replaceChildren(empty);
+      });
+    }
+    data=source.peek(value);
+    if(data)showMatches(data);else requestMatches();
   }
   form.addEventListener('submit',function(event){event.preventDefault();search(false);});
   kind.addEventListener('change',function(){search(false);});region.addEventListener('change',function(){search(false);});
