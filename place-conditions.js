@@ -6,8 +6,8 @@
     // A middle dot inside a Korean phrase (e.g. 이동장·유모차) belongs to the value.
     const parts=description.split(/\s+·\s+|\s*·\s*(?=[가-힣A-Za-z][^·:：\n]{0,24}[:：])/);
     const field=labels=>{for(const part of parts){for(const label of labels){const match=part.match(new RegExp('^'+label+'\\s*[:：]\\s*(.+)$'));if(match)return match[1].trim();}}return '미확인 · 방문 전 문의';};
-    let scope=description.split(/\s*·\s*(?:동반가능동물|동반 가능 동물|동반시 필요사항|동반 시 필요사항|구비시설|문의|공식안내|사고 대비사항)\s*[:：]/)[0].trim();
-    if(!/동반|반려|출입|입장/.test(scope))scope='미확인 · 허용 구역은 방문 전 문의';
+    let scope=description.split(/\s*·\s*(?:위치|운영|시설|자료 기준|동반가능동물|동반 가능 동물|동반시 필요사항|동반 시 필요사항|구비시설|문의|공식안내|사고 대비사항)\s*[:：]/)[0].trim();
+    if(!/동반|반려|출입|입장|소형견|중형견|대형견/.test(scope))scope='미확인 · 허용 구역은 방문 전 문의';
     const data=evidence||root.PlaceEvidence;
     const verified=data?.conditions(place),current=data?.camping?.(place),caution=data?.caution?.(place),visit=data?.visit?.(place);
     const clean=v=>String(v||'').replace(/<br\s*\/?\s*>/gi,'\n').replace(/<[^>]*>/g,' ').replaceAll('&nbsp;',' ').replaceAll('&amp;','&').trim();
@@ -29,7 +29,7 @@
     const extra=[['세부 출입 조건',detail],['반려동물 이용 안내',clean(verified?.petTursmInfo)],['구비시설',clean(verified?.relaPosesFclty)||field(['구비시설'])],['사고 대비사항',clean(verified?.relaAcdntRiskMtr)||field(['사고 대비사항'])],['비치 품목',clean(verified?.relaFrnshPrdlst)||field(['비치 품목'])],['구매 품목',clean(verified?.relaPurcPrdlst)||field(['구매 품목'])],['대여 품목',clean(verified?.relaRntlPrdlst)||field(['렌탈 품목','대여 품목'])]];
     for(const [label,value] of extra)if(value&&!value.startsWith('미확인')&&!rows.some(row=>value!=='없음'&&(row.value===value||label==='세부 출입 조건'&&row.value.includes(value))))rows.push({label,value});
     if(!rows.some(row=>/체중|몸무게|kg|㎏|킬로그램/i.test(row.value)))rows.push({label:'체중 기준',value:'미확인 · 방문 전 문의'});
-    if(!rows.some(row=>/실내|실외|테라스|객실|숙소|내부/.test(row.value)))rows.push({label:'실내·객실 출입',value:'미확인 · 방문 전 문의'});
+    if(!rows.some(row=>/실내|실외|야외|테라스|객실|숙소|내부/.test(row.value)))rows.push({label:'실내·객실 출입',value:'미확인 · 방문 전 문의'});
     return rows;
   }
   function panel(place){const data=evidence||root.PlaceEvidence,caution=data?.caution?.(place),notes=data?.notes?.(place);return '<section aria-label="반려견 동반 조건" style="margin:14px 0;padding:14px;border:1px solid #ddd3c4;border-radius:12px;background:#fffaf3"><h3 style="margin:0 0 10px;font-size:15px">반려견 동반 조건</h3>'+(caution?'<p role="note" style="padding:12px;background:#fff0db;border-left:3px solid #a64622;font-weight:700">'+escape(caution.summary)+'</p>':'')+'<dl style="margin:0">'+get(place).map(row=>'<div style="margin:8px 0"><dt style="font-weight:700;font-size:12px">'+escape(row.label)+'</dt><dd style="margin:3px 0 0;font-size:13px;line-height:1.65;overflow-wrap:anywhere">'+escape(row.value)+'</dd></div>').join('')+'</dl><p style="font-size:12px;margin:10px 0 0">'+escape(freshness(place))+'<br>자료 확인일은 운영정책 갱신일과 다릅니다. 현장 운영·요금·예약 여부는 방문 전 확인해 주세요.</p>'+(source(place)?'<p style="font-size:12px"><a href="'+escape(source(place))+'" target="_blank" rel="noopener noreferrer">이번에 대조한 공식 동반 자료 ↗</a></p>':'')+(caution&&caution.source!==source(place)?'<p style="font-size:12px"><a href="'+escape(caution.source)+'" target="_blank" rel="noopener noreferrer">서로 다른 안내가 있는 공식 자료 ↗</a></p>':'')+(notes?'<details class="place-official-notes"><summary>공식 소개의 동반 안내 더 보기</summary><p style="white-space:pre-line">'+escape(notes.excerpt)+'</p><p><a href="'+escape(notes.source)+'" target="_blank" rel="noopener noreferrer">공식 관광 소개 ↗</a> · 자료 대조 '+escape(notes.checked)+(notes.written&&/^\d{4}-\d{2}-\d{2}$/.test(notes.written)?' · 원문 수정 '+escape(notes.written):'')+'</p><p>소개 자료의 안내이며 당일 운영·허용 범위를 보장하지 않습니다. 다른 안내와 다르면 운영기관에 확인해 주세요.</p></details>':'')+reportLink(place)+'</section>'+listingPanel(place)+culturePanel(place)+visitPanel(place);}
@@ -67,7 +67,7 @@
     if(intro&&/^\d{4}-\d{2}-\d{2}$/.test(intro.checked)&&Number.isFinite(introTime)&&new Date(introTime+9*3600000).toISOString().slice(0,10)===intro.checked&&introTime<=now)return intro.checked+' 공식 소개 대조 · 세부 허용 구역은 안내문·운영기관 확인';
     const source=description.match(/공식안내:\s*(https?:\/\/[^\s·]+)/)?.[1];
     const value=description.match(/확인일:\s*(\d{4}-\d{2}-\d{2})/)?.[1];
-    let trusted=false;try{const url=new URL(source);trusted=url.protocol==='https:'&&!url.username&&!url.password&&['conlab.visitkorea.or.kr','func.seoul.go.kr','www.data.go.kr','dangdangmap.net','home.ehyundai.com','gocamping.or.kr','www.gocamping.or.kr','gil.seoul.go.kr','www.foodsafetykorea.go.kr','korean.visitseoul.net','www.durunubi.kr','durunubi.kr','korean.visitkorea.or.kr','sjfmc.or.kr','www.suwon.go.kr','www.visitbusan.net','visitbusan.net','fpcs.co.kr','www.utopmarina.com','booking.oakwoodpremier.co.kr'].includes(url.hostname);}catch{}
+    let trusted=false;try{const url=new URL(source);trusted=url.protocol==='https:'&&!url.username&&!url.password&&['animal.gg.go.kr','www.visitjeju.net','www.starfield.co.kr','conlab.visitkorea.or.kr','func.seoul.go.kr','www.data.go.kr','dangdangmap.net','home.ehyundai.com','gocamping.or.kr','www.gocamping.or.kr','gil.seoul.go.kr','www.foodsafetykorea.go.kr','korean.visitseoul.net','www.durunubi.kr','durunubi.kr','korean.visitkorea.or.kr','sjfmc.or.kr','www.suwon.go.kr','www.visitbusan.net','visitbusan.net','fpcs.co.kr','www.utopmarina.com','booking.oakwoodpremier.co.kr'].includes(url.hostname);}catch{}
     if(!trusted||!value)return '자료 확인일 미확인 · 방문 전 문의';
     const time=Date.parse(value+'T00:00:00Z');
     if(!Number.isFinite(time)||new Date(time).toISOString().slice(0,10)!==value||time>now)return '자료 확인일 미확인 · 방문 전 문의';

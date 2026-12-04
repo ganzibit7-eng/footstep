@@ -1,4 +1,4 @@
-import { test } from 'node:test';
+import { describe,test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -11,9 +11,10 @@ const read = path => bytes(path).toString('utf8');
 const json = path => JSON.parse(read(path));
 const sha = data => createHash('sha256').update(data).digest('hex');
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll("'",'&#39;');
-const batch = json('docs/expansion-20261201/batch.json');
-const proof = json('docs/expansion-20261201/proof.json');
-const walks = json('docs/verified-course-expansion-20261201/batch.json');
+for(const release of ['20261201','20261204']) describe('검증된 코스와 장소 '+release,()=>{
+const batch = json('docs/expansion-'+release+'/batch.json');
+const proof = json('docs/expansion-'+release+'/proof.json');
+const walks = json('docs/verified-course-expansion-'+release+'/batch.json');
 const info = require('../course-info.js');
 const courseAccess = require('../course-pet-access.js');
 const coursePhotos = require('../course-photos.js');
@@ -52,7 +53,7 @@ function detail(row,kind) {
 }
 
 test('release is a one-to-one expansion of the verified course and facility manifests', () => {
-  const counts = json('data/public-counts.json');
+  const counts = release==='20261201'?json('docs/expansion-20261204/batch.json').baseline:json('data/public-counts.json');
   assert.equal(proof.checked,batch.date);
   assert.equal(walks.checked,batch.date);
   assert.equal(walks.publicBefore,batch.baseline.courses);
@@ -186,4 +187,6 @@ test('venue detail and search keep each policy and licensed photograph bound to 
     }catch(error){failures.push(row.id+' ('+row.name+'): '+error.message);}
   }
   assert.deepEqual(failures,[]);
+});
+
 });

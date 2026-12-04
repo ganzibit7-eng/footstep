@@ -8,12 +8,13 @@ const previousReview = require('../docs/place-enrichment-20261113/verification.j
 const nextReview = require('../docs/place-enrichment-followup-20261113/verification.json');
 const followup = {conditions:[...previousReview.conditions,...nextReview.conditions],holds:[...previousReview.holds,...nextReview.holds],photos:[...previousReview.photos,...nextReview.photos]};
 const followupSources=new Map(followup.conditions.map(row=>[row.id,row.source]));
-const decemberProof=require('../docs/expansion-20261201/proof.json');
+const batches=['20261201','20261204'].map(date=>require('../docs/expansion-'+date+'/proof.json'));
+const decemberProof={photos:batches.flatMap(x=>x.photos),facilities:batches.flatMap(x=>x.facilities)};
 const decemberPhotos=new Map(decemberProof.photos.map(row=>[row.id,row]));
 const departmentBranches=decemberProof.facilities.filter(row=>row.branchCode&&row.source==='https://home.ehyundai.com/newPortal/VH/PE000000_V.do');
 const decemberPolicies=new Map();
 for(const row of decemberProof.facilities){
- const source=row.operator||row.branchUrl||(row.gocamping&&row.source!==row.gocamping?row.source:null);
+ const source=row.operator||row.policyUrl||row.branchUrl||(row.gocamping&&row.source!==row.gocamping?row.source:null);
  if(source)decemberPolicies.set(row.id,source);
 }
 test('all enriched identities are public records; photographs are intact with rights, origin and dimensions',()=>{

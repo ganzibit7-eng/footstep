@@ -15,7 +15,7 @@ test('new and revised walks follow exact consecutive public path nodes',()=>{
  assert.equal(batch.publicBefore,prior.publicAfter);
  assert.equal(batch.publicAfter,batch.publicBefore+batch.courses.length);
  assert.equal(batch.publicAfter,next.baseline.courses);
- assert.equal(require('../data/public-counts.json').courses,next.baseline.courses+next.courses.length);
+ assert.equal(require('../docs/expansion-20261204/batch.json').baseline.courses,next.baseline.courses+next.courses.length);
  const reviewed=[...batch.updates.map(x=>x.after.id.split('_').at(-1)),...Object.keys(batch.holds)];
  assert.deepEqual(reviewed.sort(),Object.keys(prior.holds).sort());
  for(const row of [...batch.courses,...batch.updates.map(x=>x.after)]){

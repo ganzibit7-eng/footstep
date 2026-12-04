@@ -2,6 +2,8 @@
 (function(root){
   'use strict';
   const SOURCES = {
+    'www.starfield.co.kr':'스타필드',
+    'animal.gg.go.kr':'경기도 동물보호복지플랫폼',
     "home.ehyundai.com":"현대백화점",
     "www.data.go.kr":"공공데이터포털",
     "func.seoul.go.kr":"서울특별시",
@@ -28,6 +30,7 @@
     'hdmc.hcf.or.kr':'화성특례시 관광 안내',
     'gyeongju.go.kr':'경주시 문화관광',
     'www.ulsan.go.kr':'울산광역시 관광 안내',
+    'www.usc.go.kr':'의성군 의성펫월드',
     'www.dforest.co.kr':'강아지숲',
     'gnews.gg.go.kr':'경기도',
     'sports.seoul.go.kr':'서울시 체육포털',

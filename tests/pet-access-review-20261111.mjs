@@ -47,8 +47,8 @@ test('every reviewed course and place is accounted for across publication and se
  assert.deepEqual(review.facilities,decisions.filter(r=>r.category!=='course'&&r.status!=='keep').map(r=>r.id).sort());
  assert.equal(expansion.baseline.courses,review.reviewed.courses-review.courses.length+laterCourses.length);
  assert.equal(expansion.baseline.facilities,review.reviewed.facilities-review.facilities.length+laterPlaces.length-followup.holds.length);
- assert.equal(counts.courses,expansion.baseline.courses+expansion.courses.length);
- assert.equal(counts.facilities,expansion.baseline.facilities+expansion.facilities.length);
+ assert.equal(require('../docs/expansion-20261204/batch.json').baseline.courses,expansion.baseline.courses+expansion.courses.length);
+ assert.equal(require('../docs/expansion-20261204/batch.json').baseline.facilities,expansion.baseline.facilities+expansion.facilities.length);
 });
 
 test('reviewed hotel conditions bind to their operator evidence and current display',()=>{

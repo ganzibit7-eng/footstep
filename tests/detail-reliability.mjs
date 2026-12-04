@@ -56,7 +56,7 @@ test('home content and all search records stay intact after approved home remova
   'place-photos.js':'20261113-venue-followup',
   'place-conditions.js':'20261111-pet-audit',
  };
- let homeBeforeAudit=h.replace('course-pet-access.js?v=20261201-precision','course-pet-access.js?v=20261201-expansion');
+ let homeBeforeAudit=h.replaceAll('20261204-expansion','20261201-expansion').replace('course-pet-access.js?v=20261201-precision','course-pet-access.js?v=20261201-expansion');
  for(const [file,version] of Object.entries(precedingCacheVersions)){
   homeBeforeAudit=homeBeforeAudit.replaceAll(file+'?v=20261201-expansion',file+'?v='+version);
  }
@@ -81,7 +81,7 @@ test('home content and all search records stay intact after approved home remova
  const baseline=applyPublicCounts(homeBeforeAudit,{courses:412,facilities:3281,places:20978,checked:'2026-11-07'});
  const versions={'course-photos.js':'20261029-dates2','course-expansion-20261017.js':'20261020-nationwide-b','course-pet-access.js':'20261020-nationwide-b','course-addresses.js':'20261020-nationwide-b','place-photos.js':'20261026-context9'};
  const previousIds=new Set(['docs/expansion-20261111/batch.json','docs/verified-walks-20261111/batch.json','docs/verified-walks-20261113/batch.json','docs/municipal-walks-20261113/batch.json','docs/regional-walks-20261113/batch.json','docs/operator-walks-20261113/batch.json','docs/walks-route-review-20261113/batch.json','docs/walks-evidence-20261114/batch.json','docs/walks-public-trails-20261114/batch.json','docs/walks-followup-20261114/batch.json','docs/walks-pedestrian-20261114/batch.json'].flatMap(file=>JSON.parse(fs.readFileSync(file,'utf8')).courses.map(c=>c.id)));
- for(const course of readJSON('docs/expansion-20261201/batch.json').courses)previousIds.add(course.id);
+ for(const date of ['20261201','20261204'])for(const course of readJSON('docs/expansion-'+date+'/batch.json').courses)previousIds.add(course.id);
  const priorContent=baseline.replace(/window\.PawCoursePages=Object\.freeze\((\[[^\n]*?\])\);/,(_,data)=>'window.PawCoursePages=Object.freeze('+JSON.stringify(JSON.parse(data).filter(id=>!previousIds.has(id)))+');').replace(/<!--home-count-method:start-->[\s\S]*?<!--home-count-method:end-->/,part=>part.replaceAll('21,918','20,978').replaceAll('4,221','3,281').replace(/(기준일 )\d{4}-\d{2}-\d{2}/,'$1'+'2026-11-07'));
  const baseAssets=priorContent.replace(/course-info\.js\?v=202611(?:11-walk-access|13-(?:municipal|regional|operator)-walks|13-walk-route-review|14-(?:walks-evidence|public-trails|walks-followup|walks-pedestrian))/g,'course-info.js?v=20261020-nationwide-b').replace(/(course-photos\.js|course-expansion-20261017\.js|course-pet-access\.js|course-addresses\.js|place-photos\.js)\?v=202611(?:11-(?:expansion|walk-access)|13-(?:verified-walks|municipal-walks|regional-walks|operator-walks|walk-route-review)|14-(?:walks-evidence|public-trails|walks-followup|walks-pedestrian))/g,(_,file)=>file+'?v='+versions[file]);
  // The proposal form shares index.html with home. Account for its corrected

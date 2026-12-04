@@ -15,7 +15,7 @@ test('public count release matches the remaining directory and combined place to
  const nextBatch=require('../docs/expansion-20261201/batch.json');
  assert.equal(data.filter(p=>p.kind==='facilities').length,counts.facilities);
  assert.equal(nextBatch.baseline.facilities,4168-firstHolds-currentReview.facilities.length+additions-followupHolds.length);
- assert.equal(counts.facilities,nextBatch.baseline.facilities+nextBatch.facilities.length);
+ assert.equal(require('../docs/expansion-20261204/batch.json').baseline.facilities,nextBatch.baseline.facilities+nextBatch.facilities.length);
  assert.equal(counts.places,combined.facilities+combined.professionalPlaces-combined.overlap);
  assert(fs.readFileSync('pet-life/index.html','utf8').includes(counts.places.toLocaleString('ko-KR')));assert(fs.readFileSync('index.html','utf8').includes('>'+counts.places.toLocaleString('ko-KR')+'곳</span>'));
 });

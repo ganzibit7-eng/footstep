@@ -45,7 +45,7 @@ test('the verified additions have matching public details, search entries and si
     }
   }
   assert.equal(nextBatch.baseline.facilities, proof.baseline + ids.size - laterHolds.size);
-  assert.equal(counts.facilities, nextBatch.baseline.facilities + nextBatch.facilities.length);
+  assert.equal(require('../docs/expansion-20261204/batch.json').baseline.facilities, nextBatch.baseline.facilities + nextBatch.facilities.length);
 });
 
 test('new photographs remain attached to their verified place and unmodified', () => {

@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../..');const courses=JSON.parse(fs.readFileSync(path.join(root,'course-photos.js'),'utf8').match(/const records = (\[[\s\S]*?\]);/)[1]);
 const clean=v=>String(v||'').replace(/<[^>]*>/g,' ').replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"').replace(/\s+/g,' ').trim();
-const decemberPhotos=new Map(require('../../docs/expansion-20261201/proof.json').photos.map(row=>[row.photo.src,row]));
+const decemberPhotos=new Map(['20261201','20261204'].flatMap(date=>require('../../docs/expansion-'+date+'/proof.json').photos).map(row=>[row.photo.src,row]));
 module.exports=function verifySource(p){
  assert(!['Type2','Type4'].includes(p.rightsType));
  if(decemberPhotos.has(p.src)){
