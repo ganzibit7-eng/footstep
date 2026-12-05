@@ -4,7 +4,9 @@ for(const s of ['김도윤','010-2130-5797','contact@balzaguk.com','만 14세','
 assert(!privacy.includes('항목별 보관 기한과 자동 파기 주기는 아직 확정되지'));assert(!privacy.includes('법적 운영 주체·보호책임자 정보, 아동 정보 처리 절차는 추가 확정'));
 assert(html.includes('만 14세 이상'));assert.equal((terms.match(/id="terms-operator"/g)||[]).length,0);assert(terms.includes('/privacy/'));
 assert(/window.location.assign\('\/'\+page\+'\/'\)/.test(html));
-const active=html.slice(html.indexOf('  async function upsertActiveWalker('),html.indexOf('  async function clearActiveWalker('));
-const ctx={myDeviceId:'test-owner',navigator:{onLine:true},document:{getElementById:id=>({checked:ctx.selection[id]})},selection:{'walk-location-agree':true,'walk-presence-agree':false},Date,lastHeartbeatAt:0,nearestCourseWithin:()=> 'test-course',console:{error(){}},writes:[],sb:{from:()=>({upsert:async rows=>{ctx.writes.push(rows[0]);return {error:null};}})}};
-vm.createContext(ctx);vm.runInContext(active,ctx);
-(async()=>{await ctx.upsertActiveWalker(37.1,127.1);assert.equal(ctx.writes.length,0);ctx.selection['walk-presence-agree']=true;await ctx.upsertActiveWalker(37.1,127.1);assert.equal(ctx.writes.length,1);assert.equal(ctx.writes[0].lat,null);assert.equal(ctx.writes[0].lng,null);assert.equal(ctx.writes[0].course_id,'test-course');console.log('PASS policy content, canonical routes, age guidance, optional presence and coordinate minimization (mock DB).');})().catch(e=>{console.error(e);process.exitCode=1;});
+assert(!/navigator\s*\.\s*geolocation|getCurrentPosition\s*\(|watchPosition\s*\(/.test(html),'No device location requests');
+assert(!/from\(['"]active_walkers['"]\)\s*\.upsert|rpc\(['"]public_active_walker_counts/.test(html),'No live presence writes or counts');
+assert(privacy.includes('새 기기 위치·경로는 요청하거나 수집하지 않습니다'));
+assert(terms.includes('기기의 현재 위치를 요청하는 기능은 종료했습니다'));
+assert(fs.readFileSync('location/index.html','utf8').includes('기능 종료 이전의 처리 및 신고 의무 여부'));
+console.log('PASS policy content, canonical routes, age guidance, no new personal location collection.');
