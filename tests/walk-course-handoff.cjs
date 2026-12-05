@@ -9,13 +9,13 @@ const ctx={courseDataAvailable:true,courseDataState:"ready",walkReferenceCourseI
  escapeHtml:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
  allCourses:()=>courses,isHidden:(_,id)=>hidden.has(id),walkInProgress:()=>running,walkStarting:false,
  closeModal(){ctx.activeCourseId=null;},showPage(page){pages.push(page);ctx.renderWalkReference();},openCourseDetail:id=>opened.push(id),toast:s=>messages.push(s),
- startWalk:()=>gpsStarts++,document:{getElementById:element,querySelectorAll:()=>[]}};
+ startWalk:()=>gpsStarts++,document:{getElementById:element,querySelectorAll:()=>[],querySelector:()=>element('walk-prep-summary')}};
 vm.createContext(ctx);
 ctx.CourseInfo=require('../course-info.js');
 vm.runInContext(fs.readFileSync('course-routes.js','utf8'),ctx);
 vm.runInContext(html.slice(html.indexOf('  function courseArrivalPoint(c){'),html.indexOf('  function courseArrivalHTML(c){')),ctx);
 vm.runInContext(html.slice(html.indexOf('  const compareCourseIds=new Set();'),html.indexOf('  function updateCollectionHints()')),ctx);
-vm.runInContext(html.slice(html.indexOf('  let walkReferenceCourseId=restoredCourseSelection.reference;'),html.indexOf("  document.getElementById('walk-start-btn').addEventListener")),ctx);
+vm.runInContext(html.slice(html.indexOf('  let walkReferenceCourseId=restoredCourseSelection.reference;'),html.indexOf('  // ===== 페이지 전환')),ctx);
 const first=courses.find(c=>c.id==='c388'),second=courses.find(c=>c.id==='c133');assert.ok(first&&second);
 ctx.prepareCourseWalk(first.id);
 assert.equal(pages.at(-1),'walk');assert.equal(element('walk-reference-name').textContent,first.name);
@@ -41,14 +41,14 @@ const original={...second};second.path=[];ctx.renderWalkReference();assert.match
 Object.assign(second,original);
 const unsafe={...first,id:'unsafe',name:'<img src=x onerror=alert(1)>',lat:null,lng:''};courses.push(unsafe);ctx.prepareCourseWalk(unsafe.id);
 assert.ok(!element('walk-reference-info').innerHTML.includes('<img'));assert.equal(element('walk-reference-directions').hidden,true);
-element('walk-reference-clear').listeners.click();assert.equal(element('walk-reference').hidden,true);assert.equal(element('walk-start-btn').focused,true);assert.equal(gpsStarts,0);
+element('walk-reference-clear').listeners.click();assert.equal(element('walk-reference').hidden,true);assert.equal(element('walk-prep-summary').focused,true);assert.equal(gpsStarts,0);
 ctx.toggleCourseComparison(first.id);assert.ok(element('course-compare').innerHTML.includes('data-compare-prepare="'+first.id+'"'));
 console.log('PASS: comparison/detail preparation, verified conditions and source, unknowns after route edits, recording/position-request guard, hidden courses, safe links, clear focus and no automatic GPS.');
 
 let stored=JSON.stringify({compare:[first.id,second.id,first.id,42,'missing'],reference:first.id});
 const storage={getItem:()=>stored,setItem:(_,value)=>{stored=value;}};
 const compareSource=html.slice(html.indexOf('  const compareCourseIds=new Set();'),html.indexOf('  function updateCollectionHints()'));
-const referenceSource=html.slice(html.indexOf('  let walkReferenceCourseId=restoredCourseSelection.reference;'),html.indexOf("  document.getElementById('walk-start-btn').addEventListener"));
+const referenceSource=html.slice(html.indexOf('  let walkReferenceCourseId=restoredCourseSelection.reference;'),html.indexOf('  // ===== 페이지 전환'));
 function reload(sessionStorage=storage){
  const fresh={...ctx,sessionStorage,courseDataAvailable:false,courseDataState:'loading'};
  fresh.showPage=()=>fresh.renderWalkReference();vm.createContext(fresh);

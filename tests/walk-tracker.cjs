@@ -27,39 +27,19 @@ assert.equal(result.durationSec,84);assert.equal(result.pausedSec,60);
 assert.equal(result.steps,Math.round(result.distanceKm*1000/0.7));
 assert.equal(t.stats(245000).durationSec,84);
 
-// Exercise the real page handlers with fake GPS/DB; no real location or user records.
+// Retired tracker cannot be invoked by the published page; legacy pure math tests stay.
 const html=fs.readFileSync(require.resolve('../index.html'),'utf8');
-const section=html.slice(html.indexOf('  // ===== GPS 산책 기록 ====='),html.indexOf('  let walksRenderVersion=0,walksLimit=10;'));
-let now=100000,callback,errback,permissionError=null,inserted,failed=true;
-const storage=new Map();
-const elements=new Map();
-function element(id){if(!elements.has(id))elements.set(id,{textContent:'',style:{},checked:['walk-screen-on','walk-location-agree','walk-cloud-agree'].includes(id),value:'70',disabled:false,checkValidity:()=>true,reportValidity(){},setAttribute(){},removeAttribute(){},addEventListener(){},focus(){}});return elements.get(id);}
-const layer=()=>({addTo(){return this;},setLatLngs(){},setLatLng(){},getBounds(){return [];}});
-const context={WalkTracker:{Tracker},console,Date:class extends Date{static now(){return now;}},
-  document:{getElementById:element,addEventListener(){},visibilityState:'visible'},window:{addEventListener(){}},
-  localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},confirm:()=>true,
-  navigator:{onLine:true,geolocation:{getCurrentPosition(fn,err){if(permissionError)err(permissionError);else fn(fix(now));},watchPosition(fn,err){callback=fn;errback=err;return 1;},clearWatch(){}}},
-  L:{polyline:layer,marker:layer},setInterval:()=>1,clearInterval(){},
-  sb:{from(){return {insert:async rows=>{inserted=rows[0];return failed?{error:{message:'offline'}}:{error:null};},delete(){return {eq:async()=>({})};}};}},
-  walkMap:{removeLayer(){},setView(){},panTo(){},fitBounds(){}},
-  walkLiveLine:null,walkMarker:null,walkWatchId:null,walkPath:[],walkSession:null,walkWakeLock:null,walkWakePending:false,walkTimerInterval:null,lastSavedWalk:null,
-  myDeviceId:null,myNickname:'테스트',pathPointIcon(){},toast(){},loadMyWalks(){},awardPoints:async()=>{},openNickModal(){},allCourses:()=>[]};
-vm.createContext(context);vm.runInContext(section,context);
-element('walk-location-agree').checked=false;context.startWalk();assert.equal(callback,undefined,'no GPS request before location consent');element('walk-location-agree').checked=true;context.startWalk();callback(fix(now));now+=10000;callback(fix(now,37.0001));
-context.pauseWalk();now+=60000;assert.equal(context.walkSession.stats(now).durationSec,10);
-context.pauseWalk();now+=1000;callback(fix(now,37.001));now+=10000;callback(fix(now,37.0011));
-context.stopWalk();assert.equal(context.lastSavedWalk.parts.length,2);
-(async()=>{
-  element('walk-cloud-agree').checked=false;await context.saveWalkToDB();assert.equal(inserted,undefined,'no server upload without cloud consent');element('walk-cloud-agree').checked=true;await context.saveWalkToDB();assert.ok(context.lastSavedWalk,'failed save keeps unsaved record');
-  assert.equal(inserted.estimated_steps,context.lastSavedWalk.steps);assert.equal(inserted.path_segments.length,2);
-  assert.equal(inserted.paused_sec,60);failed=false;await context.saveWalkToDB();
-  assert.equal(context.lastSavedWalk,null);assert.equal(element('walk-idle-panel').style.display,'');
-  permissionError={code:1};context.startWalk();assert.equal(context.walkSession,null,'denied GPS must not start timer');assert.match(element('walk-local-status').textContent,/사이트 설정/);
-  permissionError=null;context.startWalk();now+=10000;callback(fix(now,37.0001));context.stopWalk();context.navigator.onLine=false;await context.saveWalkToDB();assert.ok(storage.size,'offline save retains device draft');context.resetWalkPanels();now+=3600000;context.recoverWalkDraft();assert.ok(context.lastSavedWalk);assert.equal(context.lastSavedWalk.durationSec,10,'closed period must not count');
-  console.log('Walk tracking: jitter, jumps, stale fixes, pauses, GPS gaps, metrics, save failures and permission denial passed.');
-})().catch(e=>{console.error(e);process.exitCode=1;});
-
-
+assert(!/navigator\s*\.\s*geolocation|getCurrentPosition\s*\(|watchPosition\s*\(/.test(html));
+assert(!/from\(['"]walks['"]\)\s*\.insert|from\(['"]active_walkers['"]\)\s*\.upsert/.test(html));
+assert(!html.includes('id="walk-start-btn"'));assert(!html.includes('id="walk-recover-btn"'));
+assert(!/<script[^>]*src="[^"]*walk-tracker\.js/.test(html));
+const section=html.slice(html.indexOf("  const WALK_DRAFT_KEY="),html.indexOf("  let walksRenderVersion="));
+const storage=new Map([['balzaguk.walk.draft.v1','legacy draft']]);const button={hidden:false,addEventListener(name,fn){this[name]=fn;}};
+const context={document:{getElementById:()=>button},localStorage:{getItem:k=>storage.get(k)??null,removeItem:k=>storage.delete(k)},confirm:()=>true,toast(){}};
+vm.runInNewContext(section,context);
+assert.equal(context.walkInProgress(),false);assert.equal(button.hidden,false);assert.equal(storage.size,1,'do not silently delete old draft');button.click();assert.equal(storage.size,0);assert.equal(button.hidden,true);
+assert(!fs.readFileSync('sw.js','utf8').includes('walk-tracker.js?v='));
+console.log('PASS retired GPS controls and writes; user-directed draft removal.');
 const active=new Tracker();active.start(1000);active.add(fix(1000),1000);active.add(fix(11000,37.0001),11000);
 const recovered=Tracker.restore(JSON.parse(JSON.stringify(active.snapshot(12000))),1000000);
 assert.equal(recovered.state,'paused');assert.equal(recovered.stats(1000000).durationSec,11);const priorDistance=recovered.distanceM;

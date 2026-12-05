@@ -42,6 +42,7 @@ test('home content and all search records stay intact after approved home remova
  const normalize=h=>h.replaceAll('\r\n','\n').replace(/experience\.css\?v=[\w-]+/g,'experience.css?v=approved-header').replace('/place-photos.js?v=20261201-dongnae','/place-photos.js?v=20261113-venue-followup').replace(/admin-loader\.js\?v=[\w-]+/g,'admin-loader.js?v=approved-inbox').replace(/\n*<link rel="stylesheet" href="\/correction-request\.css\?v=[\w-]+">\n*/g,'\n').replace(/<script defer src="\/correction-request\.js\?v=[\w-]+"><\/script>/g,'').replace(/<button type="button" id="course-correction-open"[^>]*>정보 정정 요청<\/button>/g,'').replace(/    \/\/ Content correction entry \(detail only\)\.[\s\S]*?    \/\/ End content correction entry\.\n/,'').replace(/  async function openNotifications\(\)\{[\s\S]*?(?=  async function shareCourse)/,'').replace(/^  let accountExportGeneration = 0;\n/m,'').replace(/^    if\(\(session\?\.user\?\.id \|\| null\)!==myDeviceId\)accountExportGeneration\+\+;\n/m,'').replace(/^    accountExportGeneration\+\+;\n/m,'').replace(/  async function exportMyData\(\)\{[\s\S]*?(?=  document.getElementById\('export-data-btn'\).addEventListener)/,'');
  // Baseline includes the approved monetization removal and home-stay photo changes. Export/session guards remain excluded.
  // Export behavior and real session invalidation are covered by private-export.cjs.
+ // User-approved GPS retirement is included in this baseline; other home and search protections remain.
  // A hash keeps this protection valid in Actions' shallow checkout as well.
  const publishedHome=normalize(fs.readFileSync('index.html','utf8'));
  const h=publishedHome.replace(/(    const address=course\?CourseAddresses.get\(item\)[\s\S]*?)(?=  function pawIcon\()/,mapResultBeforeRouteReview).replace(/    const routeRecord=CourseRoutes.get\(c\);[\s\S]*?(?=    document.getElementById\('modal-address'\))/,detailLabelBeforeRouteReview).replace(/    \/\/ Route mini-map:[\s\S]*?(?=    const currentRouteMap = routeMap;)/,detailMapBeforeRouteReview);
@@ -89,7 +90,7 @@ test('home content and all search records stay intact after approved home remova
  const proposalIcon='M4 19 9 5l5 14M6 14h6M17 5v14M17 12l4-4m-4 4 4 4';
  assert.ok(baseAssets.includes(proposalIcon));
  const beforeProposalIcon=baseAssets.replace(proposalIcon,'M4 19 9 5l5 14M6 14h6M17 5v14m0-7 4-4m-4 4 4');
- assert.equal(createHash('sha256').update(beforeProposalIcon).digest('hex'),'2bb7e7209c563fcde804dd2a26f5b13be060dda140d2b6baf74d9585fe68273e','home content must stay unchanged');
+ assert.equal(createHash('sha256').update(beforeProposalIcon).digest('hex'),'cb4b5a6d3abf576be1978946f3f1f260aeb128d7572308f0f98e9471af2c39ed','home content must stay unchanged');
  // Publication may move the existing favicon after the new stylesheet. Its adjacent
  // whitespace is not a visual home change; every other byte remains protected.
  assert.equal(normalize(searchHead(fs.readFileSync('index.html','utf8'))),publishedHome);
