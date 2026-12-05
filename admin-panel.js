@@ -1061,21 +1061,19 @@ function create(context){
     try{
       const todayStart = adminDayStart();
       const iso = todayStart.toISOString();
-      const [newCourses, newBins, newFacilities, newReviews, newWalks] = await Promise.all([
+      const [newCourses, newBins, newFacilities, newReviews] = await Promise.all([
         sb.from('courses').select('id', { count:'exact', head:true }).gte('created_at', iso),
         sb.from('bins').select('id', { count:'exact', head:true }).gte('created_at', iso),
         sb.from('facilities').select('id', { count:'exact', head:true }).gte('created_at', iso),
         sb.from('reviews').select('id', { count:'exact', head:true }).gte('created_at', iso),
-        sb.from('walks').select('id', { count:'exact', head:true }).gte('created_at', iso),
       ]);
       if(!current())return false;
-      for(const result of [newCourses,newBins,newFacilities,newReviews,newWalks]){if(result.error||!Number.isSafeInteger(result.count)||result.count<0)throw result.error||new Error('invalid_count');}
+      for(const result of [newCourses,newBins,newFacilities,newReviews]){if(result.error||!Number.isSafeInteger(result.count)||result.count<0)throw result.error||new Error('invalid_count');}
       const stats = [
                                 { num: newCourses.count||0, label:'오늘 새 코스' },
         { num: newBins.count||0, label:'오늘 새 배변함' },
         { num: newFacilities.count||0, label:'오늘 새 시설' },
         { num: newReviews.count||0, label:'오늘 새 리뷰' },
-        { num: newWalks.count||0, label:'오늘 산책기록' },
       ];
       el.innerHTML = stats.map(s=>`<div class="stat-card"><div class="num">${s.num}</div><div class="label">${s.label}</div></div>`).join('');
       markAdminSection('admin-today-stats','ready');return true;

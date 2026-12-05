@@ -4,7 +4,7 @@ test('critical hero assets are discoverable before blocking libraries; map keeps
  assert(h.indexOf('as="font"')<h.indexOf('supabase-js@'));
  assert(head.includes('imagesrcset="/assets/hero-park-preview/mobile-480.webp 480w'));
  assert(head.includes('media="(min-width:881px)"'));
- const libs=['leaflet/1.9.4/leaflet.min.js','leaflet.markercluster.js','/professional-map.js?','/map-services.js?','dapi.kakao.com/v2/maps/sdk.js','/walk-calendar.js?','/weather-widget.js?','/map-explorer.js?'];
+ const libs=['leaflet/1.9.4/leaflet.min.js','leaflet.markercluster.js','/professional-map.js?','/map-services.js?','dapi.kakao.com/v2/maps/sdk.js','/weather-widget.js?','/map-explorer.js?'];
  let prior=h.indexOf('id="hero-side-wrap"');
  for(const name of libs){assert(!head.includes('<script src="'+name));const pos=h.indexOf(name);assert(pos>prior,name+' must follow first screen and previous dependency');prior=pos;}
  assert(prior<h.indexOf('const sb = window.supabase.createClient'));

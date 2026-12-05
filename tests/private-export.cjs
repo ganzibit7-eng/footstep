@@ -11,13 +11,13 @@ function fixture(){
   sb:{auth:{getUser:()=>new Promise(resolve=>authPending.push(resolve))},from:table=>({select:()=>({eq:(key,owner)=>{queries.push({table,key,owner});return new Promise(resolve=>pending.push(resolve));}})})}};
  vm.createContext(ctx);vm.runInContext(source,ctx);
  const auth=async(id='A')=>{assert(authPending.length,'auth lookup pending');authPending.shift()({data:{user:id?{id}:null},error:null});await new Promise(setImmediate);};
- const rows=async(overrides={})=>{assert.equal(pending.length,6);pending.splice(0).forEach((resolve,i)=>resolve(overrides[i]||{data:[{owner_id:'A',fixture:true}],error:null}));await new Promise(setImmediate);};
+ const rows=async(overrides={})=>{assert.equal(pending.length,5);pending.splice(0).forEach((resolve,i)=>resolve(overrides[i]||{data:[{owner_id:'A',fixture:true}],error:null}));await new Promise(setImmediate);};
  return {ctx,button,queries,downloads,messages,authPending,auth,rows,get blobs(){return blobs},get revoked(){return revoked}};
 }
 test('export is bound to verified initiating account and one profile snapshot',async()=>{
- const f=fixture(),done=f.ctx.exportMyData();await f.auth();assert.equal(f.queries.length,6);assert(f.queries.every(q=>q.owner==='A'&&q.key==='owner_id'));
+ const f=fixture(),done=f.ctx.exportMyData();await f.auth();assert.equal(f.queries.length,5);assert(f.queries.every(q=>q.owner==='A'&&q.key==='owner_id'));
  f.ctx.myNickname='changed while waiting';await f.rows();await f.auth();await done;
- assert.equal(f.downloads.length,1);assert.equal(f.downloads[0].프로필.닉네임,'A-profile');assert.equal(f.downloads[0].내_산책기록[0].owner_id,'A');assert.equal(f.revoked,1);assert(!f.button.disabled);
+ assert.equal(f.downloads.length,1);assert.equal(f.downloads[0].프로필.닉네임,'A-profile');assert.equal(f.downloads[0].내가_등록한_코스[0].owner_id,'A');assert.ok(!('내_산책기록' in f.downloads[0]));assert.equal(f.revoked,1);assert(!f.button.disabled);
 });
 for(const transition of ['switch','logout','return-to-same-account','logout-request'])test('pending export is discarded on '+transition,async()=>{
  const f=fixture(),done=f.ctx.exportMyData();await f.auth();

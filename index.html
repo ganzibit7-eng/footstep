@@ -26,7 +26,7 @@ window.PawCoursePages=Object.freeze(["c133","c159","c172","c223","c224","c225","
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://balzaguk.com/balzaguk-og-20261024.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="발자국 · 반려견 산책 코스·동반 장소·산책 기록">
+<meta property="og:image:alt" content="발자국 · 반려견 산책 코스·동반 장소·산책 준비">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="발자국 | 강아지 산책로·애견동반 장소 찾기">
 <meta name="twitter:description" content="발자국에서 강아지 산책로를 지역·거리·난이도로 찾고 비교해 보세요. 애견동반 카페·식당·숙소와 출발 위치, 자료에 안내된 동반 조건을 살펴보고 산책을 기록할 수 있습니다.">
@@ -1646,7 +1646,6 @@ html[data-theme="dark"] #nearby-section .collection-grid button,html[data-theme=
 <style>#member-summary button{font-weight:650}</style>
 <link rel="stylesheet" href="/experience.css?v=20261106-header">
 
-<link rel="stylesheet" href="/mong-calendar.css?v=20261009-results">
 <link rel="stylesheet" href="course-comfort.css?v=20261010-env">
 <style>.course-detail-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.course-detail-actions>*{flex:1;min-width:140px;margin:0!important;min-height:48px;text-align:center}.course-detail-actions .submit-btn{width:auto}#list-env-filter{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}</style>
 <style>.explore-relax{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.explore-relax p{width:100%}.explore-relax button{min-height:44px}.mong-match-info{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:8px 0}.mong-match-info p{font:12px/1.7 system-ui,sans-serif;margin:4px 0;overflow-wrap:anywhere}</style>
@@ -1697,7 +1696,7 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#map" data-page-nav="map">지도</a>
       <a href="#list" data-page-nav="list">산책코스</a>
-      <a href="#walk" data-page-nav="walk">산책 기록</a>
+      <a href="#walk" data-page-nav="walk">산책 준비</a>
       <a href="#register" data-page-nav="register">코스 제안</a>
       <a href="#etiquette" data-page-nav="etiquette">펫티켓</a>
     </nav>
@@ -1744,7 +1743,7 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
   <div class="wrap hero-inner">
     <div class="hero-copy" id="hero-style-0" style="display:none;">
       <p id="hero-greeting-unused" style="display:none;"></p>
-      <span class="eyebrow">📍 내 주변 강아지 산책코스</span>
+      <span class="eyebrow">📍 지역별 강아지 산책코스</span>
       <h2 class="hero-variant-title">강아지 산책할 곳,<br><em>어디가 좋을까요?</em></h2>
       <p class="lead">우리 동네 산책길부터 전국 반려견 동반 장소까지, 필요한 정보를 발자국에서 한눈에 찾아보세요.</p>
 
@@ -1795,11 +1794,11 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
       </div>
       <div style="display:flex; gap:12px; padding:14px 0; border-top:1px solid var(--line);">
         <span style="font-size:22px;">📍</span>
-        <div><b style="font-family:'Noto Sans KR',system-ui,sans-serif; font-size:15px;">GPS 산책 기록</b><div style="font-size:13.5px; color:var(--muted-text);">화면을 켜두고 거리와 시간을 기록해요</div></div>
+        <div><b style="font-family:'Noto Sans KR',system-ui,sans-serif; font-size:15px;">산책 준비</b><div style="font-size:13.5px; color:var(--muted-text);">코스의 출발점과 방문 전에 필요한 조건을 확인해요</div></div>
       </div>
       <div style="display:flex; gap:12px; padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
         <span style="font-size:22px;">🪙</span>
-        <div><b style="font-family:'Noto Sans KR',system-ui,sans-serif; font-size:15px;">포인트 적립</b><div style="font-size:13.5px; color:var(--muted-text);">걷고 리뷰를 남기며 활동 포인트 적립</div></div>
+        <div><b style="font-family:'Noto Sans KR',system-ui,sans-serif; font-size:15px;">포인트 적립</b><div style="font-size:13.5px; color:var(--muted-text);">리뷰와 사진을 남기며 활동 포인트 적립</div></div>
       </div>
       <a class="btn-primary" href="#map" data-page-nav="map" style="display:inline-block; margin-top:22px;">무료로 시작하기</a>
     </div>
@@ -1863,7 +1862,7 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
 
 <section id="home-dining" class="home-scene home-place-scene" aria-labelledby="home-dining-title"><div class="home-place-heading"><span class="home-place-kicker">02 · 함께 먹고 쉬는 곳</span><h2 class="home-chapter-title" id="home-dining-title">산책 후, 식당과 카페</h2><p>맛있는 한 끼와 커피 한 잔. 함께 들어갈 수 있는 곳을 찾아보세요.</p></div><div class="home-place-toolbar"><p>옆으로 넘겨 살펴보세요</p><div><span data-place-position aria-live="polite" aria-atomic="true">1 / 10</span><button type="button" data-place-prev aria-label="이전 식당·카페" aria-controls="home-dining-rail" disabled>←</button><button type="button" data-place-next aria-label="다음 식당·카페" aria-controls="home-dining-rail">→</button></div></div><div id="home-dining-rail" class="home-place-rail" tabindex="0" role="region" aria-label="산책 후, 식당과 카페, 좌우로 넘겨보세요"><article class="home-place-card" data-place-id="kto_8b74c9af-7c35-4d1f-bb3b-902d64680de7"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-2834224-425181e76a03.jpg" width="940" height="626" loading="lazy" decoding="async" alt="뻘다방 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">인천 선재도 · 바다 앞 카페</p><h3>뻘다방</h3><p class="home-place-condition">동반 안내 있음 · 견종·체중 기준은 문의</p><a class="home-place-detail" href="/places/kto_8b74c9af-7c35-4d1f-bb3b-902d64680de7/" aria-label="뻘다방 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2834224&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="pub1788410835188_11_p7rain"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-2807380-d246eae5d268.jpg" width="940" height="627" loading="lazy" decoding="async" alt="감자밭 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">춘천 · 정원 곁 베이커리</p><h3>감자밭</h3><p class="home-place-condition">10kg 미만 · 1층·야외 정원 · 리드줄</p><a class="home-place-detail" href="/places/pub1788410835188_11_p7rain/" aria-label="감자밭 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2807380&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_98af05fe-90f1-44ec-8505-65eea292533f"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-2603467-230808569a6d.jpg" width="700" height="467" loading="lazy" decoding="async" alt="헤세의 정원 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">양주 · 식사와 정원</p><h3>헤세의 정원</h3><p class="home-place-condition">맹견 제외 · 야외 테라스 동반식사 · 목줄</p><a class="home-place-detail" href="/places/kto_98af05fe-90f1-44ec-8505-65eea292533f/" aria-label="헤세의 정원 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2603467&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_efa86aec-4ad6-424c-9355-d0199a4a742b"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-2676217.jpg" width="940" height="625" loading="lazy" decoding="async" alt="유기농카페 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">춘천 · 정원에서 쉬어가는 카페</p><h3>유기농카페</h3><p class="home-place-condition">야외 테이블만 · 실내 불가 · 리드줄·매너벨트·배변봉투</p><a class="home-place-detail" href="/places/kto_efa86aec-4ad6-424c-9355-d0199a4a742b/" aria-label="유기농카페 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2676217&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_56f46738-4ec7-471c-8487-bf868590589b"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-3041652.jpg" width="940" height="626" loading="lazy" decoding="async" alt="카페우디 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">바다를 바라보며 쉬어가는 카페</p><h3>카페우디</h3><p class="home-place-condition">동반 안내 있음 · 견종·체중·허용 구역 문의</p><a class="home-place-detail" href="/places/kto_56f46738-4ec7-471c-8487-bf868590589b/" aria-label="카페우디 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=3041652&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_7eda4e75-71eb-483b-ac38-b4ff06b9b975"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-2862743.jpg" width="940" height="626" loading="lazy" decoding="async" alt="허밍카페 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">불빛과 정원이 있는 카페</p><h3>허밍카페</h3><p class="home-place-condition">동반 안내 있음 · 견종·체중·허용 구역 문의</p><a class="home-place-detail" href="/places/kto_7eda4e75-71eb-483b-ac38-b4ff06b9b975/" aria-label="허밍카페 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2862743&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_eb4c6758-1d6b-499c-92e4-db808acfbb57"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-2938669.jpg" width="940" height="627" loading="lazy" decoding="async" alt="맥파이앤타이거 성수티룸 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">서울 성수 · 차 한 잔의 여유</p><h3>맥파이앤타이거 성수티룸</h3><p class="home-place-condition">케이지 사용 시 동반 · 배변봉투 지참</p><a class="home-place-detail" href="/places/kto_eb4c6758-1d6b-499c-92e4-db808acfbb57/" aria-label="맥파이앤타이거 성수티룸 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2938669&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_55d517e4-29a5-4104-8a44-a141edaff3dc"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-3083766-19758be63784.jpg" width="940" height="626" loading="lazy" decoding="async" alt="가평카페109 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">가평 · 테라스에서 쉬어가기</p><h3>가평카페109</h3><p class="home-place-condition">야외 테라스만 · 목줄·배변봉투 지참</p><a class="home-place-detail" href="/places/kto_55d517e4-29a5-4104-8a44-a141edaff3dc/" aria-label="가평카페109 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=3083766&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_6e26b575-62be-4a2c-8b48-16fea609b159"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-2558052-8505b326b3c2.jpg" width="940" height="626" loading="lazy" decoding="async" alt="고목 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">춘천 남이섬 · 여행 중 한 끼</p><h3>고목</h3><p class="home-place-condition">실내에서 안고 이동 · 고객 식기·유아의자 사용 불가</p><a class="home-place-detail" href="/places/kto_6e26b575-62be-4a2c-8b48-16fea609b159/" aria-label="고목 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2558052&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_253958bc-3317-49e4-a88f-bf593992ca5c"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-2923607.jpg" width="940" height="627" loading="lazy" decoding="async" alt="카페 항해 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">여수 · 여행길에 쉬어가는 카페</p><h3>카페 항해</h3><p class="home-place-condition">목줄·배변봉투 지참 · 견종·체중·허용 구역 문의</p><a class="home-place-detail" href="/places/kto_253958bc-3317-49e4-a88f-bf593992ca5c/" aria-label="카페 항해 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2923607&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card home-place-end" data-place-end=""><p class="home-place-end-eyebrow">다음 장소를 발견하는 즐거움</p><div class="home-place-end-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v8a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V5Z"/><path d="M16 6h2a3 3 0 1 1 0 6h-2M3 21h16M7 1v1m5-1v1"/></svg></div><h3>취향에 맞는<br>다음 카페를 찾아요</h3><p>지역과 반려견 동반 조건을 살펴보고,<br>함께 가고 싶은 곳을 골라보세요.</p><a class="home-place-end-link" href="/discover.html?kind=facilities&amp;category=%EC%8B%9D%EB%8B%B9%EC%B9%B4%ED%8E%98#find-place">식당·카페 더 보기 <span aria-hidden="true"></span></a></article></div><p class="home-place-method">발자국에서 사진과 동반 조건을 먼저 살펴보세요. 후기·영업 정보는 상세 화면의 네이버 링크에서 추가로 확인할 수 있어요.</p></section>
 <section id="home-stays" class="home-scene home-place-scene" aria-labelledby="home-stays-title"><div class="home-place-heading"><span class="home-place-kicker">03 · 함께 머무는 곳</span><h2 class="home-chapter-title" id="home-stays-title">여행의 밤도 함께</h2><p>반려견과 함께 머물 수 있는 숙소 10곳의 사진과 동반 조건을 살펴보세요.</p></div><div class="home-place-toolbar"><p>옆으로 넘겨 살펴보세요</p><div><span data-place-position aria-live="polite" aria-atomic="true">1 / 10</span><button type="button" data-place-prev aria-label="이전 숙소" aria-controls="home-stays-rail" disabled>←</button><button type="button" data-place-next aria-label="다음 숙소" aria-controls="home-stays-rail">→</button></div></div><div id="home-stays-rail" class="home-place-rail" tabindex="0" role="region" aria-label="여행의 밤도 함께, 좌우로 넘겨보세요"><article class="home-place-card" data-place-id="kto_new_20261020_397938"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="/assets/place-supplement/kto-397938-5bb0dce13608.jpg" width="940" height="627" loading="lazy" decoding="async" alt="정온펜션 정원의 야외 시설 참고사진"></div><div class="home-place-body"><p class="home-place-caption">경기 광주 · 숲과 정원 가까이</p><h3>정온펜션</h3><p class="home-place-condition">반려견 동반 지정 객실 · 반려견 추가요금 별도</p><a class="home-place-detail" href="/places/kto_new_20261020_397938/" aria-label="정온펜션 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 사진에 나온 공간의 이용 가능 여부는 숙소에 확인해 주세요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=397938&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_d870eab1-417f-47ca-90d7-d38e42453039"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-2823571.jpg" width="940" height="627" loading="lazy" decoding="async" alt="여수 유탑 마리나 호텔&amp;리조트 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">여수 · 바다를 바라보는 여행</p><h3>여수 유탑 마리나 호텔&amp;리조트</h3><p class="home-place-condition">10kg 미만 · 최대 2마리 · 6층 지정 객실</p><a class="home-place-detail" href="/places/kto_d870eab1-417f-47ca-90d7-d38e42453039/" aria-label="여수 유탑 마리나 호텔&amp;리조트 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2823571&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_6d6aceb6-cad7-4287-9252-a2ac5156b5f4"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-2603352-f9f8af0dcd1d.jpg" width="700" height="467" loading="lazy" decoding="async" alt="세인트존스 호텔 객실 참고사진"></div><div class="home-place-body"><p class="home-place-caption">강릉 · 해변 곁에서 쉬어가기</p><h3>세인트존스 호텔</h3><p class="home-place-condition">전 견종 안내 · 목줄 · 펫 객실 사전 확인</p><a class="home-place-detail" href="/places/kto_6d6aceb6-cad7-4287-9252-a2ac5156b5f4/" aria-label="세인트존스 호텔 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 사진에 나온 공간의 이용 가능 여부는 숙소에 확인해 주세요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2603352&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_a7f4e124-29b8-4c4e-a67b-ddb1747d3bb6"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-136085-af9fef91f330.jpg" width="940" height="627" loading="lazy" decoding="async" alt="오션투유리조트 객실 참고사진"></div><div class="home-place-body"><p class="home-place-caption">고성 · 바다 앞 리조트</p><h3>오션투유리조트 속초설악비치 호텔앤콘도</h3><p class="home-place-condition">맹견 제외 7kg 이하 · 최대 2마리 · 목줄·이동장</p><a class="home-place-detail" href="/places/kto_a7f4e124-29b8-4c4e-a67b-ddb1747d3bb6/" aria-label="오션투유리조트 속초설악비치 호텔앤콘도 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 사진에 나온 공간의 이용 가능 여부는 숙소에 확인해 주세요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=136085&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_320ca5c6-3d39-4d1f-9866-64d6c82b6db3"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-2913675.jpg" width="940" height="626" loading="lazy" decoding="async" alt="소노펫클럽앤리조트 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">홍천 · 반려견과 떠나는 리조트</p><h3>소노펫클럽앤리조트</h3><p class="home-place-condition">45kg 이하 · 접종 확인증 · 펫 객실만 · 견종 제한 문의</p><a class="home-place-detail" href="/places/kto_320ca5c6-3d39-4d1f-9866-64d6c82b6db3/" aria-label="소노펫클럽앤리조트 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2913675&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_60e4e2c6-54c1-427e-9575-871ae8c8a740"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-3354917.jpg" width="940" height="627" loading="lazy" decoding="async" alt="키녹 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">경주 · 함께 머무는 펫 호텔</p><h3>키녹</h3><p class="home-place-condition">45kg 이하 · 맹견 등 일부 견종 제한 · 접종·등록 확인</p><a class="home-place-detail" href="/places/kto_60e4e2c6-54c1-427e-9575-871ae8c8a740/" aria-label="키녹 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=3354917&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_7604c6c8-dec7-41ca-aea6-623eb77ed164"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-2721496.jpg" width="940" height="627" loading="lazy" decoding="async" alt="더위크앤리조트 (THE WEEK &amp; RESORT) 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">인천 영종도 · 바다 곁 휴식</p><h3>더위크앤리조트 (THE WEEK &amp; RESORT)</h3><p class="home-place-condition">접종 완료 20kg 이하 · 더테라스스위트 객실만</p><a class="home-place-detail" href="/places/kto_7604c6c8-dec7-41ca-aea6-623eb77ed164/" aria-label="더위크앤리조트 (THE WEEK &amp; RESORT) 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2721496&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_new_20261020b_136642"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="/assets/place-supplement/kto-136642-291ecd9c7541.jpg" width="940" height="626" loading="lazy" decoding="async" alt="켄싱턴리조트 충주 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">충주 · 반려견과 함께 쉬는 리조트</p><h3>켄싱턴리조트 충주</h3><p class="home-place-condition">동반 안내 있음 · 체중·마릿수·펫 객실 문의</p><a class="home-place-detail" href="/places/kto_new_20261020b_136642/" aria-label="켄싱턴리조트 충주 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=136642&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_bd104b4e-ca33-4751-8d6f-6b9534a3e6b2"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-2007951.jpg" width="940" height="626" loading="lazy" decoding="async" alt="오크우드 프리미어 인천 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">인천 송도 · 도시의 야경과 함께</p><h3>오크우드 프리미어 인천</h3><p class="home-place-condition">펫 스테이 패키지 · 체중·마릿수 예약 전 문의</p><a class="home-place-detail" href="/places/kto_bd104b4e-ca33-4751-8d6f-6b9534a3e6b2/" aria-label="오크우드 프리미어 인천 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2007951&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card" data-place-id="kto_082dfa14-8e57-49ab-9327-a5d0659dfe23"><div class="home-place-photo"><img referrerpolicy="no-referrer" src="https://balzaguk-place-photos.balzaguk-photo-delivery.workers.dev/assets/place-photos/kto-2603252.jpg" width="940" height="627" loading="lazy" decoding="async" alt="프레이저 플레이스 센트럴 서울 공식 관광자료 제공 사진"></div><div class="home-place-body"><p class="home-place-caption">서울 · 도심에서 편안하게 머무는 밤</p><h3>프레이저 플레이스 센트럴 서울</h3><p class="home-place-condition">12kg 미만 · 광견병 예방접종증명서 필수</p><a class="home-place-detail" href="/places/kto_082dfa14-8e57-49ab-9327-a5d0659dfe23/" aria-label="프레이저 플레이스 센트럴 서울 발자국 상세 정보 보기">장소 자세히 보기 <span aria-hidden="true"></span></a><details class="home-place-source"><summary>사진·자료 출처</summary><p>사진: 한국관광공사 · 촬영자·촬영 시기 미상. 제공 원본과 전체 비율을 유지했어요. 현재 모습·허용 구역과 다를 수 있어요. <a href="https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2603252&amp;langDiv=KOR" target="_blank" rel="noopener noreferrer">공식 자료</a> · <a href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener noreferrer">사진 이용 조건</a></p></details></div></article><article class="home-place-card home-place-end" data-place-end=""><p class="home-place-end-eyebrow">다음 장소를 발견하는 즐거움</p><div class="home-place-end-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4h12v17M16 9h4v12M2 21h20M8 8h4m-4 4h4m-4 4h4"/></svg></div><h3>우리의 여행에 맞는<br>다음 숙소를 찾아요</h3><p>지역과 반려견 동반 조건을 살펴보고,<br>함께 가고 싶은 곳을 골라보세요.</p><a class="home-place-end-link" href="/discover.html?kind=facilities&amp;category=%EC%88%99%EC%86%8C#find-place">숙소 더 보기 <span aria-hidden="true"></span></a></article></div><p class="home-place-method">발자국에서 사진과 동반 조건을 먼저 살펴보세요. 후기·영업 정보는 상세 화면의 네이버 링크에서 추가로 확인할 수 있어요.</p></section>
-    <section class="join-benefits" data-guest-join hidden aria-labelledby="join-benefits-title"><div><span class="join-eyebrow">첫 가입 100P</span><h2 id="join-benefits-title">좋아하는 길을 모아보세요.</h2><p>찜한 코스와 산책 기록을 한 계정에 저장하고 다음 방문에 다시 찾아보세요.</p></div><div class="join-benefits-action"><button type="button" data-open-join class="submit-btn">무료 가입하고 산책길 저장하기</button></div></section>
+    <section class="join-benefits" data-guest-join hidden aria-labelledby="join-benefits-title"><div><span class="join-eyebrow">첫 가입 100P</span><h2 id="join-benefits-title">좋아하는 길을 모아보세요.</h2><p>찜한 코스를 한 계정에 저장하고 다음 방문에 다시 찾아보세요.</p></div><div class="join-benefits-action"><button type="button" data-open-join class="submit-btn">무료 가입하고 산책길 저장하기</button></div></section>
 
 
 
@@ -1924,10 +1923,10 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     <div id="home-gps-preview" class="home-gps-preview reveal-on-scroll">
       <div class="home-gps-preview-icon">🐾</div>
       <div class="home-gps-preview-body">
-        <b id="home-gps-preview-title">오늘 산책, 아직이시죠?</b>
-        <p id="home-gps-preview-desc">위치 권한을 허용하고 발자국 화면을 켜둔 채 걸으면 시간과 거리를 기록해요.</p>
+        <b id="home-gps-preview-title">산책 전 준비물을 확인해요</b>
+        <p id="home-gps-preview-desc">목줄과 배변봉투를 챙기고, 걷고 싶은 코스의 출발점을 살펴보세요.</p>
       </div>
-      <a href="#walk" data-page-nav="walk" class="btn-primary" style="white-space:nowrap;">산책 시작하기</a>
+      <a href="#walk" data-page-nav="walk" class="btn-primary" style="white-space:nowrap;">산책 준비하기</a>
     </div>
 
     <div class="home-register-banner reveal-on-scroll">
@@ -1986,9 +1985,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
         <aside id="map-explorer-panel" aria-label="현재 지도 영역의 검색 결과" hidden><div class="map-explorer-head"><strong id="map-explorer-count" role="status" aria-live="polite">장소를 살펴보세요</strong><button type="button" id="map-explorer-close" aria-label="지도 결과 목록 접기">×</button></div><p class="map-explorer-help">지도 중심에서 가까운 순 · 직선거리 기준</p><ul id="map-explorer-list"></ul><button type="button" id="map-explorer-more" hidden>결과 더 보기</button></aside>
         <aside id="map-explorer-selection" aria-label="선택한 장소 정보" hidden><button type="button" id="map-selection-expand" aria-label="장소 정보 펼치기·접기" aria-expanded="false"><span></span><small>위로 펼쳐 자세히 보기</small></button><div class="map-selection-head"><strong id="map-selection-title"></strong><button type="button" id="map-selection-close" aria-label="선택한 장소 닫기">×</button></div><div id="map-selection-body"></div></aside>
         <div id="map"></div><aside id="map-course-peek" class="map-course-peek" hidden aria-label="선택한 산책 코스"></aside>
-        <button type="button" id="locate-me-btn" class="locate-btn" aria-label="현재 위치로 이동" title="현재 위치로 이동">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm8.94 3H23v2h-2.06A9.005 9.005 0 0113 20.94V23h-2v-2.06A9.005 9.005 0 013.06 13H1v-2h2.06A9.005 9.005 0 0111 3.06V1h2v2.06A9.005 9.005 0 0120.94 11zM12 5a7 7 0 100 14 7 7 0 000-14z"/></svg>
-        </button>
       </div>
       <details id="professional-region-lists" hidden></details>
       <details class="map-legend-details"><summary>지도 표시와 이용 안내</summary><div class="map-legend">
@@ -2009,7 +2005,7 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
         </div>
         <a href="#list" class="section-more" data-page-nav="list">전체 보기 →</a>
       </div>
-      <p id="map-recommend-note" style="font-size:13px;line-height:1.7;color:var(--muted-text);" aria-live="polite">지도 중심 주변 · 현재 위치 기준이 아닙니다.</p><div class="grid" id="map-recommend-grid"></div>
+      <p id="map-recommend-note" style="font-size:13px;line-height:1.7;color:var(--muted-text);" aria-live="polite">지도 중심 기준</p><div class="grid" id="map-recommend-grid"></div>
     </div>
   </div>
 </section>
@@ -2074,76 +2070,14 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
 </section>
 
 <div class="wrap" id="data-load-notice" role="status" hidden style="margin:12px auto;padding:14px;border:1px solid var(--line);border-radius:12px;"><span>일부 정보를 불러오지 못했어요. 이전 표시 정보가 남아 있을 수 있어요.</span> <button type="button" class="pin-btn" id="data-load-retry">다시 불러오기</button></div>
-<section id="walk-section" class="app-page" data-page-section="walk" style="background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+<section id="walk-section" class="app-page" data-page-section="walk" style="background:var(--paper)">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <h2>산책 기록하기</h2>
-        <p>오늘 걸은 시간과 거리, 이동 경로를 기록하세요. 마친 산책은 내 기록에 저장할 수 있어요.</p>
-      </div>
-    </div>
-
-
-
-    <div class="register-panel">
-      <div class="form-card">
-        <div role="region" id="walk-reference" class="walk-plan-box" aria-labelledby="walk-reference-title" hidden><h3 id="walk-reference-title" tabindex="-1">이번 산책 참고 코스</h3><strong id="walk-reference-name"></strong><p id="walk-reference-summary"></p><details id="walk-reference-details"><summary>계단·경사·동반 조건 확인</summary><div id="walk-reference-info"></div></details><div class="walk-reference-actions"><button type="button" class="pin-btn" id="walk-reference-open">코스 다시 보기</button><a class="pin-btn" id="walk-reference-directions" target="_blank" rel="noopener" hidden>출발점 길찾기 ↗</a><button type="button" class="pin-btn" id="walk-reference-clear">선택 해제</button></div><p>선택한 코스는 참고 정보예요. GPS 기록은 시작 버튼을 누른 뒤 실제 이동 경로로 남아요.</p></div><aside class="walk-record-notice" id="walk-record-notice" aria-label="산책 기록 이용 안내"><strong>산책 기록 중에는 발자국 화면을 켜두세요.</strong><p>화면 잠금·다른 앱 전환 시 GPS 기록이 끊길 수 있어요.</p><details><summary>GPS 기록·오프라인 이용 안내</summary><p>화면을 끄거나 다른 앱으로 전환하면 GPS 수신이 중단되어 거리·속도·예상 걸음 수가 누락될 수 있어요. 시간만 계속 표시될 수 있으며, 수신하지 못한 구간은 복원되지 않아요.</p><p>인터넷만 끊긴 경우에는 이 화면이 켜져 있고 GPS가 수신되면 기기에 기록할 수 있어요. 연결 후 직접 내 기록에 저장해 주세요.</p></details></aside><fieldset id="walk-location-consent" class="walk-consent-card"><legend>GPS 기록 동의</legend><div class="walk-consent-option"><label><input type="checkbox" id="walk-location-agree"><span>GPS 위치·경로를 이 기기에서 산책 기록에 이용하는 데 동의합니다.</span></label><p>좌표·시간을 거리와 경로 계산에 이용하며, 저장 전 초안은 이 기기에 남아요. 동의하지 않아도 코스 열람은 가능해요. <a href="/location/" target="_blank" rel="noopener">위치정보 이용 안내</a></p></div></fieldset><div id="walk-idle-panel">
-          <p id="walk-local-status" role="status" aria-live="polite">GPS 기록에 동의한 뒤 시작해 주세요.</p>
-          <button type="button" class="submit-btn" id="walk-start-btn" aria-describedby="walk-record-notice">산책 기록 시작</button>
-          <button type="button" class="submit-btn" id="walk-recover-btn" hidden>↻ 기기에 남은 기록 복구</button>
-          <button type="button" id="walk-draft-discard-btn" hidden>기기 기록 삭제</button>
-          <p class="walk-start-note">시작 시 브라우저에서 위치 권한을 요청해요. 허용하면 기록을 시작합니다.</p>
-          <details class="walk-prep"><summary>출발 전, 산책 준비 <span id="walk-prep-count">0 / 5</span></summary><p>이번 산책을 위한 확인 목록이에요. 체크하지 않아도 기록을 시작할 수 있어요.</p><div id="walk-prep-items"><label for="walk-prep-0"><input type="checkbox" id="walk-prep-0"><span>목줄·하네스와 인식표</span></label><label for="walk-prep-1"><input type="checkbox" id="walk-prep-1"><span>배변봉투</span></label><label for="walk-prep-2"><input type="checkbox" id="walk-prep-2"><span>마실 물과 휴대용 그릇</span></label><label for="walk-prep-3"><input type="checkbox" id="walk-prep-3"><span>날씨·기온·노면 확인</span></label><label for="walk-prep-4"><input type="checkbox" id="walk-prep-4"><span>휴대폰 배터리와 위치 설정</span></label></div><button type="button" class="pin-btn" id="walk-prep-reset">다음 산책을 위해 초기화</button></details>
-          <details class="walk-options" id="walk-options"><summary>기록 설정 <span>배터리 · 보폭 · 화면</span></summary>
-
-          <label style="display:flex; align-items:center; gap:8px; margin:0 0 16px; font-size:13.5px; font-weight:600; color:var(--pine-deep); cursor:pointer;">
-            <input type="checkbox" id="battery-saver-toggle" style="width:16px; height:16px;">
-            🔋 배터리 절약 모드 (위치 정확도는 낮아져요)
-          </label>
-          <div class="walk-settings"><label for="walk-stride">보호자의 한 걸음 보폭 <input type="number" id="walk-stride" value="70" min="30" max="120" step="1" inputmode="numeric"> cm</label><p>예상 걸음 수 = GPS 이동 거리 ÷ 보폭. 기본값 70cm는 계산용이며 실제 걸음 수나 강아지 걸음 수가 아니에요.</p><label><input type="checkbox" id="walk-screen-on" checked> 기록 중 화면 켜두기</label><p>화면 잠금·다른 앱 전환 시 GPS 기록이 끊길 수 있어요. 이 화면을 켜두면 더 안정적이에요.</p></div>
-          </details>
-        </div>
-        <details class="walk-options" id="walk-presence-options"><summary>산책 인원 집계 <span>선택 · 기록 중에도 변경 가능</span></summary><div class="walk-consent-option"><label><input type="checkbox" id="walk-presence-agree"><span>주변 코스 산책 인원 집계에 참여합니다. (선택)</span></label><p>선택하면 계정 ID·인근 코스 ID·갱신 시각만 서버로 보내요. 원본 좌표는 보내지 않으며, 갱신이 끊긴 정보는 5분 후 삭제 대상이 됩니다.</p></div></details>
-        <div id="walk-active-panel" style="display:none;"><p id="walk-gps-status" role="status" aria-live="polite" class="walk-gps-status">GPS 수신을 기다리고 있어요.</p>
-          <div class="walk-metrics">
-            <div><strong id="walk-time">00:00</strong><span>기록 시간</span></div>
-            <div><strong id="walk-dist">0.00</strong><span>이동 거리 · km</span></div>
-            <div><strong id="walk-steps">0</strong><span>예상 걸음 수 · 보</span></div>
-            <div><strong id="walk-pace">–</strong><span>평균 페이스 · /km</span></div>
-            <div><strong id="walk-speed">0.0</strong><span>평균 속도 · km/h</span></div>
-            <div><strong id="walk-rest">00:00</strong><span>일시정지 시간</span></div>
-          </div>
-          <p id="walk-step-note" class="walk-metric-note"></p>
-          <p id="walk-screen-status" class="walk-metric-note" role="status"></p>
-          <div class="walk-controls"><button type="button" class="pin-btn" id="walk-pause-btn">Ⅱ 일시정지</button><button type="button" class="submit-btn" id="walk-stop-btn" style="background:var(--pine-deep);">■ 산책 종료</button></div>
-        </div>
-        <div id="walk-done-panel" style="display:none;">
-          <p style="font-size:14px; color:#5B5645; margin:0 0 4px;">수고하셨어요! 이번 산책 기록이에요.</p>
-          <div class="walk-metrics walk-result">
-            <div><strong id="walk-done-time">00:00</strong><span>기록 시간</span></div><div><strong id="walk-done-dist">0.00</strong><span>거리 · km</span></div><div><strong id="walk-done-steps">0</strong><span>예상 걸음 수 · 보</span></div><div><strong id="walk-done-pace">–</strong><span>평균 페이스 · /km</span></div>
-          </div><p id="walk-done-note" class="walk-metric-note"></p>
-          <label class="walk-start-note"><input type="checkbox" id="walk-cloud-agree"> 내 GPS 경로·거리·시간을 계정에 연결하여 서버에 저장하는 데 동의합니다.</label><p class="walk-start-note">삭제·탈퇴 전까지 내 기록 제공에 보관하며 운영 관리자는 문의·장애 처리 시 접근할 수 있어요. 동의하지 않으면 기기 기록만 이용해요. <a href="/privacy/#privacy-item-4" target="_blank" rel="noopener">저장·삭제 안내</a></p><button type="button" class="submit-btn" id="walk-save-btn">💾 내 기록에 저장</button>
-          <button type="button" class="walk-share-button" id="walk-share-card-btn">🖼️ 산책 결과 카드 만들기</button><p class="walk-share-note">강아지 정보와 경로 좌표는 이미지에 넣지 않아요.</p>
-          <button type="button" class="pin-btn" id="walk-to-course-btn" style="margin-top:10px;">🐾 이 경로를 산책 코스로 제안하기</button>
-          <button type="button" class="pin-btn" id="walk-discard-btn" style="margin-top:10px; color:#A79E7E;">기록 버리고 다시 시작</button>
-        </div>
-    <section id="mood-card" class="walk-journal" aria-labelledby="walk-journal-title" style="display:none;">
-      <div class="walk-journal-head"><h3 id="walk-journal-title">오늘의 산책 기록</h3><span id="streak-badge" class="walk-journal-streak" style="display:none;"></span></div>
-      <p id="mood-message" class="walk-journal-message"></p>
-      <p id="mood-detail" class="walk-journal-detail"></p>
-      <dl id="today-walk-metrics" class="walk-journal-metrics" hidden><div><dt>기록 시간</dt><dd><strong id="today-walk-minutes">—</strong><span>분</span></dd></div><div><dt>이동 거리</dt><dd><strong id="today-walk-distance">—</strong><span>km</span></dd></div><div><dt>저장한 산책</dt><dd><strong id="today-walk-count">—</strong><span>회</span></dd></div></dl>
-      <div class="walk-journal-week"><span class="walk-journal-week-label">최근 7일 · 이동 거리</span><div id="week-strip" class="walk-week-strip"></div><p id="week-summary" class="walk-journal-week-summary"></p></div>
-    </section>
-        <div id="my-walks-wrap" style="margin-top:24px; border-top:1px solid var(--line); padding-top:18px;">
-          <h4 style="font-family:'Noto Sans KR',system-ui,sans-serif; font-size:18px; color:var(--pine-deep); margin-bottom:10px;">내 산책 기록</h4>
-          <section id="walk-calendar" class="walk-calendar" aria-label="내 산책 달력"></section><button type="button" class="pin-btn" id="my-walks-refresh">기록 새로고침</button><div id="my-walks-list"><p class="empty-review">로그인하고 닉네임을 설정하면 저장한 산책을 여기에서 볼 수 있어요.</p></div>
-        </div>
-      </div>
-      <div class="mini-map-wrap">
-        <div class="ui-map-heading"><h3>기록 지도</h3><span>GPS 수신 후 경로 표시</span></div>
-        <div id="walk-map" style="height:360px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow);"></div>
-        <div class="mini-map-note">GPS 정확도는 기기·환경에 따라 오차가 있을 수 있어요. 실외에서 더 정확해요.</div>
-      </div>
+    <div class="section-head"><div><h2 id="walk-preparation-heading" tabindex="-1">산책 준비</h2><p>선택한 코스의 출발점과 반려견 동반 조건을 확인하세요.</p></div></div>
+    <div class="form-card">
+<div role="region" id="walk-reference" class="walk-plan-box" aria-labelledby="walk-reference-title" hidden><h3 id="walk-reference-title" tabindex="-1">이번 산책 참고 코스</h3><strong id="walk-reference-name"></strong><p id="walk-reference-summary"></p><details id="walk-reference-details"><summary>계단·경사·동반 조건 확인</summary><div id="walk-reference-info"></div></details><div class="walk-reference-actions"><button type="button" class="pin-btn" id="walk-reference-open">코스 다시 보기</button><a class="pin-btn" id="walk-reference-directions" target="_blank" rel="noopener" hidden>출발점 길찾기 ↗</a><button type="button" class="pin-btn" id="walk-reference-clear">선택 해제</button></div><p>코스의 출발 위치와 이용 조건을 확인하고 출발하세요.</p></div>
+<details class="walk-prep"><summary>출발 전, 산책 준비 <span id="walk-prep-count">0 / 5</span></summary><p>출발하기 전에 준비물을 점검해 보세요.</p><div id="walk-prep-items"><label for="walk-prep-0"><input type="checkbox" id="walk-prep-0"><span>목줄·하네스와 인식표</span></label><label for="walk-prep-1"><input type="checkbox" id="walk-prep-1"><span>배변봉투</span></label><label for="walk-prep-2"><input type="checkbox" id="walk-prep-2"><span>마실 물과 휴대용 그릇</span></label><label for="walk-prep-3"><input type="checkbox" id="walk-prep-3"><span>날씨·기온·노면 확인</span></label><label for="walk-prep-4"><input type="checkbox" id="walk-prep-4"><span>휴대폰 배터리</span></label></div><button type="button" class="pin-btn" id="walk-prep-reset">다음 산책을 위해 초기화</button></details>
+      <p class="walk-start-note">GPS 산책 기록 서비스가 종료되었습니다. 이전 기록에 관한 요청은 <a href="/privacy/#privacy-item-4">개인정보처리방침</a>에서 확인할 수 있어요.</p>
+      <a class="pin-btn" href="/dog-walks/">산책코스 찾기</a>
     </div>
   </div>
 </section>
@@ -2266,7 +2200,7 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
   <div class="wrap">
     <strong class="footer-brand"><img src="/icon-192.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span>발자국</span></strong>
     <p class="footer-tagline">우리 아이와 걷는 모든 순간, 발자국과 함께.</p>
-    <p class="footer-description">산책길을 찾고, 함께 쉴 곳을 발견하고, 오늘의 걸음을 기록하세요.</p>
+    <p class="footer-description">산책길을 찾고, 함께 쉴 곳을 발견해 다음 산책을 준비하세요.</p>
     <nav class="footer-links" aria-label="사이트 이용 안내">
       <a href="/terms/">이용약관</a>
       <a href="/privacy/">개인정보처리방침</a>
@@ -2334,8 +2268,8 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     <div class="modal-body">
       <div class="auth-intro"><span class="auth-brand-mark" aria-hidden="true">🐾</span><span class="auth-welcome">발자국에 오신 걸 환영해요</span>
       <h3 id="login-modal-title">로그인</h3>
-      <p id="login-modal-description">산책 기록을 이어가세요.</p></div>
-      <div class="auth-benefits" aria-label="무료 가입 혜택"><span>♡ 코스 찜</span><span>↗ 산책 기록</span><span>🐕 강아지 프로필</span></div>
+      <p id="login-modal-description">찜한 장소와 코스를 다시 찾아보세요.</p></div>
+      <div class="auth-benefits" aria-label="무료 가입 혜택"><span>♡ 코스 찜</span><span>↗ 리뷰·사진 공유</span><span>🐕 강아지 프로필</span></div>
       <div class="auth-bonus"><span aria-hidden="true">✦</span> 첫 가입 축하 포인트 <strong>100P</strong></div>
       <div class="auth-consent-group" role="group" aria-label="필수 이용 확인">
         <label class="auth-consent" id="auth-consent-label"><input type="checkbox" id="terms-agree-checkbox" aria-describedby="auth-feedback"><span>만 14세 이상 · <a href="/terms/" target="_blank" rel="noopener noreferrer">이용약관</a> 동의 <em>(필수)</em></span></label>
@@ -2369,8 +2303,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
         <div class="my-profile-heading"><span class="my-profile-eyebrow">우리 아이의 산책 노트</span><div id="my-dog-name-big" style="font-family:'Noto Sans KR',system-ui,sans-serif; font-size:20px; color:var(--paper);">우리 아이</div>
         <div id="my-dog-sub-big" style="font-size:12.5px; color:rgba(251,248,241,.7); margin-top:2px;">강아지 정보를 등록해보세요</div></div>
         <div class="my-profile-stats" style="display:flex; justify-content:center; gap:22px; margin-top:16px; padding-top:14px; border-top:1px solid rgba(251,248,241,.2);">
-          <div><div id="my-stat-walks" style="font-family:'Noto Sans KR',system-ui,sans-serif; font-size:18px; color:var(--gold);">0</div><div style="font-size:10.5px; color:rgba(251,248,241,.65);">이번 달 산책</div></div>
-          <div><div id="my-stat-dist" style="font-family:'Noto Sans KR',system-ui,sans-serif; font-size:18px; color:var(--gold);">0</div><div style="font-size:10.5px; color:rgba(251,248,241,.65);">이번 달 거리(km)</div></div>
           <div><div id="my-stat-fav" style="font-family:'Noto Sans KR',system-ui,sans-serif; font-size:18px; color:var(--gold);">0</div><div style="font-size:10.5px; color:rgba(251,248,241,.65);">찜한 코스</div></div>
         </div>
       </div>
@@ -2478,9 +2410,9 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     <button type="button" class="modal-close" id="welcome-popup-close" aria-label="가입 안내 닫기">×</button>
     <div class="modal-body">
       <div class="welcome-brand"><img src="/assets/mong-front-v2.webp" width="48" height="48" alt="" decoding="async"><span>발자국 회원</span><small>무료</small></div>
-      <h2 id="welcome-popup-title">좋아하는 산책길을<br>내 기록으로 남겨요.</h2>
-      <p id="welcome-popup-description">코스 찜부터 산책 기록 저장까지,<br>회원 기능을 무료로 이용하세요.</p>
-      <ul class="welcome-benefits"><li><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg><span>다시 가고 싶은 코스 찜하기</span></li><li><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 18c3 0 2-12 7-12s3 12 7 12"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></svg><span>나의 산책 기록을 계정에 보관</span></li><li><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>다녀온 경험을 리뷰와 사진으로 공유</span></li></ul>
+      <h2 id="welcome-popup-title">좋아하는 산책길을<br>다음 산책을 준비해요.</h2>
+      <p id="welcome-popup-description">코스 찜부터 리뷰 작성까지,<br>회원 기능을 무료로 이용하세요.</p>
+      <ul class="welcome-benefits"><li><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg><span>다시 가고 싶은 코스 찜하기</span></li><li><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 18c3 0 2-12 7-12s3 12 7 12"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></svg><span>반려견 프로필 만들기</span></li><li><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>다녀온 경험을 리뷰와 사진으로 공유</span></li></ul>
       <button type="button" class="submit-btn" id="welcome-popup-cta">무료로 시작하기 <span aria-hidden="true">→</span></button>
       <button type="button" class="pin-btn" id="welcome-popup-later">계속 둘러보기</button>
     </div>
@@ -2493,11 +2425,10 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
 <script src="/professional-map.js?v=20261023-explorer"></script>
 <script src="/map-services.js?v=20261020"></script>
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=70f6582eb185c9353f39a366aa0c793f&libraries=services&autoload=false"></script>
-<script src="/walk-calendar.js?v=20261009-detail"></script>
 <script src="/weather-widget.js?v=20261017-simple"></script>
 <script src="/map-explorer.js?v=20261024-tools"></script>
 <script src="share-link.js?v=20261016-growth"></script>
-<script src="admin-loader.js?v=20261129-lifetime2"></script>
+<script src="admin-loader.js?v=20261206-location-retirement"></script>
 
 <script src="traffic.js?v=20261101-measurement" data-manual></script>
 <script src="course-photos.js?v=20261204-expansion"></script>
@@ -2521,7 +2452,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
 <script src="course-comfort.js?v=20261010-senior"></script>
 <script src="course-addresses.js?v=20261204-expansion"></script>
 
-<script src="walk-tracker.js?v=20261005-offline"></script>
 
 <script src="security-monitor.js?v=20261018-signal-filter"></script>
 <script>
@@ -2602,7 +2532,7 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
   }
   function persistFavorites(){try{localStorage.setItem(favoriteStorageKey(myDeviceId),JSON.stringify([...favoriteIds]));}catch(e){}}
   function refreshFavoriteViews(){
-    updateDetailFavorite();renderGrid();loadNearbyRecommendations();renderHomeGpsPreview();renderPopularCourses();
+    updateDetailFavorite();renderGrid();loadNearbyRecommendations();renderPopularCourses();
     const peek=document.getElementById('map-course-peek'),button=peek?.querySelector('[data-peek-save]');
     if(button){const saved=favoriteIds.has(peek.dataset.courseId);button.textContent=saved?'♥ 찜 해제':'♡ 찜하기';button.setAttribute('aria-pressed',String(saved));}
   }
@@ -2661,14 +2591,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
   let map, miniMap, routeMap, courseLayer, binLayer, facilityLayer;
   let poiLayer;                 // 동물병원/애견용품점 마커 레이어
   const activePoiCategories = new Set();
-  let walkMap, walkLiveLine, walkMarker;
-  let walkWatchId = null;
-  let walkPath = [];            // [[lat,lng], ...]
-  let walkSession = null;
-  let walkWakeLock = null;
-  let walkWakePending = false;
-  let walkTimerInterval = null;
-  let lastSavedWalk = null;     // { path, distanceKm, durationSec }
   let currentType = 'course';
   let pendingLatLng = null;
   let pinMarker = null;
@@ -2886,19 +2808,17 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
         closeNickModal();
         toast(!myDogName
           ? `"${myNickname}" 님으로 로그인됐어요 🐾 · MY에서 우리 강아지 프로필을 등록해보세요`
-          : `"${myNickname}" 님으로 로그인됐어요 🐾 · 찜과 산책 기록이 계정에 저장돼요`);
+          : `"${myNickname}" 님으로 로그인됐어요 🐾 · 찜한 코스가 계정에 저장돼요`);
         checkFirstLoginBonus();
         syncProfileTable();
         loadMyBadgeState();
         syncFavoritesFromServer();
         checkNotifications();
-        loadMyWalks();
         loadAdminSet();
         renderAll();
       }
       if(event === 'SIGNED_OUT'){
         toast('로그아웃됐어요');
-        loadMyWalks();
         renderAll();
       }
       },0);
@@ -3074,7 +2994,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
       toast(`"${text}" 지역으로 설정됐어요 📍`);
       renderHeroGreeting();
       loadNearbyRecommendations();
-      renderHomeGpsPreview();
       renderPopularCourses();
     }catch(e){ if(owner!==myDeviceId)return;console.error(e); toast('지역 저장에 실패했어요'); }
   }
@@ -3110,7 +3029,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
       loadMyPoints();
       renderGrid();
       loadNearbyRecommendations();
-      renderHomeGpsPreview();
       renderPopularCourses();
       const c = allCourses().find(x=>x.id===courseId);
       if(c) renderBoostUI(c);
@@ -3215,18 +3133,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
       ? `${myDogBreed || '견종 미등록'}${myDogAge ? ' · '+myDogAge+'살' : ''}`
       : '강아지 정보를 등록해보세요';
     document.getElementById('my-stat-fav').textContent = favoriteIds.size;
-    document.getElementById('my-stat-walks').textContent = '–';
-    document.getElementById('my-stat-dist').textContent = '–';
-    if(myDeviceId){
-      const monthStart = new Date(); monthStart.setDate(1); monthStart.setHours(0,0,0,0);
-      sb.from('walks').select('distance_km, created_at').eq('owner_id', myDeviceId).gte('created_at', monthStart.toISOString())
-        .then(({ data, error })=>{
-          if(error || !data) return;
-          document.getElementById('my-stat-walks').textContent = data.length;
-          const totalKm = data.reduce((s,w)=>s+Number(w.distance_km||0), 0);
-          document.getElementById('my-stat-dist').textContent = totalKm.toFixed(1);
-        });
-    }
     const adminBtn = document.getElementById('my-admin-btn');
     if(adminBtn) adminBtn.style.display = isAdminUser(myDeviceId) ? '' : 'none';
     loadMyPoints();
@@ -3423,7 +3329,7 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
   }
 
   // ===== 포인트(발자국 포인트) 시스템 =====
-  const DAILY_POINT_CAPS = { '코스 등록':5, '배변봉투함 등록':5, '리뷰 작성':10, '산책 기록 저장':5, '사진 등록':10 };
+  const DAILY_POINT_CAPS = { '코스 등록':5, '배변봉투함 등록':5, '리뷰 작성':10, '사진 등록':10 };
   async function todayCount(ownerId, reason){
     try{
       const todayStart = adminDayStart();
@@ -3801,7 +3707,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
       });
       const avg = avgRating(c.id);
       const isMine = c.ownerId && c.ownerId === myDeviceId;
-      const walkerCount = activeWalkerCounts[c.id] || 0;
       const isBoosted = courseBoosts[c.id] && new Date(courseBoosts[c.id]) > new Date();
       const isFav = favoriteIds.has(c.id);
       const km = mongDistanceKm(c.distance);
@@ -3821,7 +3726,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
           <h3>${containerEl.closest('#nearby-section')?`<button type="button" class="course-title-link" data-course-open="${escapeHtml(c.id)}" aria-label="${escapeHtml(c.name)} 자세히 보기"><span>${escapeHtml(CourseInfo.cardTitle(c).title)}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>`:escapeHtml(CourseInfo.cardTitle(c).title)}</h3>${needsPetCheck(c)?'<p class="course-pet-check">반려견 동반 확인 필요 · 경로 자료만 확인</p>':''}
           ${CourseInfo.cardTitle(c).partial ? `<span class="tag-pill course-extent">${escapeHtml(CourseInfo.cardTitle(c).extent)} · 전체 코스 아님</span>` : ''}
           ${isBoosted ? `<span class="tag-pill" style="background:#F3E3C4; color:#8A5F14; align-self:flex-start;">🌟 홍보중인 코스</span>` : ''}
-          ${walkerCount > 0 ? `<span class="tag-pill" style="background:#DCEBD6; color:#33612F; align-self:flex-start;">🐕 지금 ${walkerCount}마리 산책 중</span>` : ''}
           <div class="row" style="gap:10px;">
             <div class="course-metrics"><span class="course-metric"><small>코스 거리</small><strong>${escapeHtml(c.distance||'정보 없음')}</strong></span>${estMin ? `<span class="course-metric"><small>${walkTime.official?'공식 안내 시간':'평지 예상 시간'}</small><strong>${walkTime.official?'':'약 '}${estMin}분</strong></span>` : ''}</div>
             ${avg ? `<span class="card-rating" aria-label="평점 ${avg}, 리뷰 ${reviewsFor(c.id).length}개">★ ${avg}<small>리뷰 ${reviewsFor(c.id).length}</small></span>` : '<span class="card-rating card-rating-empty">첫 리뷰를 기다려요</span>'}
@@ -4079,29 +3983,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     wrap.style.display = '';
     renderCourseCards(document.getElementById('recent-added-grid'), list);
   }
-  async function renderHomeGpsPreview(){
-    const titleEl = document.getElementById('home-gps-preview-title');
-    const descEl = document.getElementById('home-gps-preview-desc');
-    if(!titleEl || !descEl) return;
-    if(!myDeviceId || navigator.onLine===false) return; // 로그인 전엔 기본 문구 그대로
-    try{
-      const todayStart = adminDayStart();
-      const { data, error } = await sb.from('walks').select('distance_km, duration_sec')
-        .eq('owner_id', myDeviceId).gte('created_at', todayStart.toISOString());
-      if(error || !data || !data.length) return; // 오늘 기록 없으면 기본 문구 유지
-      const totalKm = data.reduce((s,w)=>s+Number(w.distance_km||0), 0);
-      const totalSec = data.reduce((s,w)=>s+Number(w.duration_sec||0), 0);
-      titleEl.textContent = `오늘 ${totalKm.toFixed(2)}km 걸었어요 🐾`;
-      if(totalKm > 0 && totalSec > 0){
-        const paceSecPerKm = totalSec / totalKm;
-        const paceMin = Math.floor(paceSecPerKm / 60);
-        const paceSec = Math.round(paceSecPerKm % 60);
-        descEl.textContent = `${formatDuration(totalSec)} · 평균 ${paceMin}'${String(paceSec).padStart(2,'0')}"/km · 이번 산책도 기록해두세요.`;
-      } else {
-        descEl.textContent = '이번 산책도 기록해두세요.';
-      }
-    }catch(e){ console.error(e); }
-  }
   function renderPopularCourses(){
     const el = document.getElementById('popular-grid');
     if(!el) return;
@@ -4232,7 +4113,7 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
       .sort((a,b)=>a.distance-b.distance).slice(0,3);
     renderCourseCards(host,nearby.map(x=>x.course));
     document.getElementById('map-recommend-note').textContent=nearby.length
-      ? '지도 중심 주변 · 현재 위치 기준이 아닙니다. 가장 가까운 코스까지 직선거리 '+(nearby[0].distance/1000).toFixed(1)+'km · 실제 이동 거리와 달라요.'
+      ? '지도 중심 기준 가장 가까운 코스까지 직선거리 '+(nearby[0].distance/1000).toFixed(1)+'km · 실제 이동 거리와 달라요.'
       : '이 지역에서 추천할 코스를 아직 찾지 못했어요.';
   }
 
@@ -4387,7 +4268,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     renderGrid();
     renderWalkReference();
     loadNearbyRecommendations();
-      renderHomeGpsPreview();
       renderPopularCourses();
     renderRecentlyViewed();
     renderRecentlyAdded();
@@ -4395,7 +4275,7 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
   }
 
   const OSM_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-  let mainTileLayer, miniTileLayer, walkTileLayer;
+  let mainTileLayer, miniTileLayer;
   let coursePathLayer; // 경로선 전용 레이어 (마커 클러스터와 분리)
   function initMap(){
     if(map)return;
@@ -4572,51 +4452,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
   }
   document.getElementById('poi-search-btn').addEventListener('click', searchNearbyPoi);
 
-  // ===== 현재 위치로 이동 =====
-  let myLocationMarker = null;
-  async function requestMyLocation(){
-    if(!navigator.geolocation){ toast('이 브라우저에서는 위치 기능을 쓸 수 없어요'); return; }
-    const btn = document.getElementById('locate-me-btn');
-
-    // 이미 차단된 상태인지 먼저 확인 — 차단 상태면 브라우저가 권한 창을 다시 안 띄워줌
-    if(navigator.permissions && navigator.permissions.query){
-      try{
-        const status = await navigator.permissions.query({ name:'geolocation' });
-        if(status.state === 'denied'){
-          toast('위치 권한이 차단되어 있어요. 주소창 왼쪽 자물쇠(또는 사이트 정보) 아이콘 → 위치 → 허용으로 바꿔주세요');
-          return;
-        }
-      }catch(e){ /* 일부 브라우저는 permissions API 미지원 — 그냥 진행 */ }
-    }
-
-    if(btn.disabled)return;btn.disabled=true;btn.setAttribute('aria-busy','true');
-    btn.classList.add('loading');
-    navigator.geolocation.getCurrentPosition(
-      (pos)=>{
-        const { latitude, longitude } = pos.coords;
-        map.setView([latitude, longitude], 15);
-        if(myLocationMarker) map.removeLayer(myLocationMarker);
-        myLocationMarker = L.circleMarker([latitude, longitude], {
-          radius:9, color:'#fff', weight:3, fillColor:'#3B82F6', fillOpacity:1
-        }).addTo(map).bindPopup('📍 현재 위치');
-        btn.classList.remove('loading');btn.disabled=false;btn.removeAttribute('aria-busy');
-        btn.classList.add('located');
-      },
-      (err)=>{
-        console.error(err);
-        btn.classList.remove('loading');btn.disabled=false;btn.removeAttribute('aria-busy');
-        if(err.code === 1){ // PERMISSION_DENIED
-          toast('위치 권한이 거부됐어요. 주소창의 자물쇠(사이트 정보) 아이콘 → 위치 → 허용으로 바꾼 뒤 새로고침해주세요');
-        } else if(err.code === 3){ // TIMEOUT
-          toast('위치를 찾는 데 시간이 너무 오래 걸려요. 다시 시도해주세요');
-        } else {
-          toast('위치 정보를 가져올 수 없어요. GPS가 켜져 있는지 확인해주세요');
-        }
-      },
-      { enableHighAccuracy:true, timeout:10000, maximumAge:5000 }
-    );
-  }
-  document.getElementById('locate-me-btn').addEventListener('click', requestMyLocation);
 
   // ===== 코스 사진 업로드 (Supabase Storage) =====
   const PHOTO_PLACEHOLDER_EMOJI = ['🐕','🌳','🐾'];
@@ -4727,7 +4562,7 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
   });
   const MAX_PHOTO_MB = 5;
   function compressImage(file, maxDim, quality){
-    return new Promise((resolve)=>{
+    return new Promise((resolve,reject)=>{
       const img = new Image();
       const url = URL.createObjectURL(file);
       img.onload = ()=>{
@@ -4738,11 +4573,13 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
         }
         const canvas = document.createElement('canvas');
         canvas.width = width; canvas.height = height;
-        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
         URL.revokeObjectURL(url);
-        canvas.toBlob((blob)=> resolve(blob || file), 'image/jpeg', quality);
+        try {
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          canvas.toBlob(blob=>blob ? resolve(blob) : reject(new Error("photo_encode_failed")), 'image/jpeg', quality);
+        } catch(error) { reject(error); }
       };
-      img.onerror = ()=>{ URL.revokeObjectURL(url); resolve(file); };
+      img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error("photo_decode_failed")); };
       img.src = url;
     });
   }
@@ -5324,9 +5161,8 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
   document.getElementById('reg-form').addEventListener('submit', async (e)=>{
     e.preventDefault();
     if(registrationSaving) return;
-    if(navigator.onLine===false){persistWalkDraft();toast('산책을 이 기기에 보관했어요. 인터넷 연결 후 이 버튼을 눌러 내 기록에 저장해 주세요.');return;}
-    if(walkDraftOwner&&walkDraftOwner!==myDeviceId){toast('이 기록을 시작한 계정으로 로그인해 주세요.');return;}
-    if(!myNickname){ openNickModal(); toast('먼저 로그인을 해주세요. 기록은 이 기기에 남아 있어요.'); return; }
+    if(navigator.onLine===false){toast('인터넷에 연결한 뒤 다시 시도해 주세요.');return;}
+    if(!myNickname){openNickModal();toast('먼저 로그인해 주세요.');return;}
     const name = document.getElementById('f-name').value.trim();
     const desc = document.getElementById('f-desc').value.trim();
     if(!name){ toast('이름을 입력해주세요'); return; }
@@ -5464,7 +5300,7 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
       miniMap.setView([bin.lat, bin.lng], 16);
       miniMap.invalidateSize();
       const btn = document.getElementById('pin-btn');
-      btn.textContent = '📍 현재 위치가 지정돼 있어요 — 다시 클릭해서 위치를 바꿀 수 있어요';
+      btn.textContent = '📍 제안할 장소가 지정돼 있어요 — 다시 클릭해서 위치를 바꿀 수 있어요';
       btn.classList.add('set');
       toast('배변봉투함 정보를 수정해보세요');
     }, 300);
@@ -5828,9 +5664,8 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
   let reviewSubmitting = false;
   document.getElementById('review-form').addEventListener('submit', async (e)=>{
     e.preventDefault();
-    if(navigator.onLine===false){persistWalkDraft();toast('산책을 이 기기에 보관했어요. 인터넷 연결 후 이 버튼을 눌러 내 기록에 저장해 주세요.');return;}
-    if(walkDraftOwner&&walkDraftOwner!==myDeviceId){toast('이 기록을 시작한 계정으로 로그인해 주세요.');return;}
-    if(!myNickname){ openNickModal(); toast('먼저 로그인을 해주세요. 기록은 이 기기에 남아 있어요.'); return; }
+    if(navigator.onLine===false){toast('인터넷에 연결한 뒤 다시 시도해 주세요.');return;}
+    if(!myNickname){openNickModal();toast('먼저 로그인해 주세요.');return;}
     const courseId = activeCourseId;
     const rating = activeStars;
     if(!courseId || reviewSubmitting) return;
@@ -5887,449 +5722,8 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     if(typeof PawWeather!=='undefined')PawWeather.init({lat:myRegionLat,lng:myRegionLng});
   }
 
-  // ===== GPS 산책 기록 =====
-  function formatDuration(sec){
-    sec = Math.floor(sec);
-    const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
-    const pad = n => String(n).padStart(2,'0');
-    return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
-  }
-  const WALK_DRAFT_KEY='balzaguk.walk.draft.v1';
-  let walkDraftOwner=null,walkStarting=false,walkStorageWarning=false;
-  function readWalkDraft(){try{return JSON.parse(localStorage.getItem(WALK_DRAFT_KEY)||'null');}catch(e){return null;}}
-  function persistWalkDraft(){
-    if(!walkSession)return;
-    try{localStorage.setItem(WALK_DRAFT_KEY,JSON.stringify({owner:walkDraftOwner,tracker:walkSession.snapshot(Date.now())}));}
-    catch(e){if(!walkStorageWarning){walkStorageWarning=true;toast('기기 저장 공간을 사용할 수 없어요. 이 화면을 닫으면 기록이 사라질 수 있어요.');}}
-  }
-  function refreshWalkLocalStatus(){
-    const draft=readWalkDraft(),status=document.getElementById('walk-local-status');
-    document.getElementById('walk-recover-btn').hidden=!draft;
-    document.getElementById('walk-draft-discard-btn').hidden=!draft;
-    status.textContent=draft?'이 기기에 저장하지 않은 산책이 있어요. 복구한 뒤 이어 걷거나 종료해 주세요.':navigator.onLine===false?'인터넷 연결 없음 · 화면이 켜져 있고 GPS가 수신되면 기기에 기록해요. 지도 배경·서버 저장에는 인터넷이 필요해요.':'GPS 기록에 동의한 뒤 시작해 주세요.';
-  }
-  function recoverWalkDraft(){
-    const draft=readWalkDraft();if(!draft||walkInProgress())return;
-    if(draft.owner&&draft.owner!==myDeviceId){toast('이 기록을 시작한 계정으로 로그인해 주세요.');return;}
-    try{walkSession=WalkTracker.Tracker.restore(draft.tracker,Date.now());walkDraftOwner=draft.owner;walkPath=walkSession.parts.flat();
-      if(walkLiveLine)walkMap.removeLayer(walkLiveLine);
-      walkLiveLine=walkPath.length?L.polyline(walkSession.parts,{color:'#B5502E',weight:5}).addTo(walkMap):null;
-      if(walkLiveLine)walkMap.fitBounds(walkLiveLine.getBounds(),{padding:[24,24],maxZoom:17});
-      document.getElementById('walk-idle-panel').style.display='none';document.getElementById('walk-active-panel').style.display='';
-      if(walkSession.state==='done'){walkSession.state='paused';stopWalk();}
-      else{document.getElementById('walk-pause-btn').textContent='▶ 이어 걷기';document.getElementById('walk-pause-btn').setAttribute('aria-pressed','true');renderWalkMetrics();document.getElementById('walk-gps-status').textContent='기기 기록을 복구했어요. 닫혀 있던 시간·거리는 더하지 않아요. 이어 걷기를 눌러 주세요.';walkTimerInterval=setInterval(renderWalkMetrics,1000);}
-    }catch(e){toast('기기 기록을 읽지 못했어요. 새 기록을 시작하려면 기기 기록을 삭제해 주세요.');}
-  }
-  document.getElementById('walk-recover-btn').addEventListener('click',recoverWalkDraft);
-  document.getElementById('walk-draft-discard-btn').addEventListener('click',()=>{if(confirm('기기에 남은 산책 기록을 삭제할까요? 복구할 수 없어요.')){try{localStorage.removeItem(WALK_DRAFT_KEY);}catch(e){}refreshWalkLocalStatus();}});
-  refreshWalkLocalStatus();
-  window.addEventListener('online',refreshWalkLocalStatus);window.addEventListener('offline',()=>{persistWalkDraft();refreshWalkLocalStatus();toast('인터넷이 끊겼어요. 발자국 화면을 켜두고 GPS가 수신되면 기기에 기록해요. 연결 후 내 기록에 저장해 주세요.');});
-  window.addEventListener('pagehide',persistWalkDraft);
-  function walkDistanceKm(){ return walkSession ? walkSession.distanceM / 1000 : 0; }
-  function walkInProgress(){ return walkSession && ['running','paused'].includes(walkSession.state); }
-  function formatWalkPace(seconds){
-    if(!Number.isFinite(seconds))return '–';
-    const rounded=Math.round(seconds);return `${Math.floor(rounded/60)}:${String(rounded%60).padStart(2,'0')}`;
-  }
-  function renderWalkMetrics(){
-    if(!walkSession)return;
-    const stats=walkSession.stats(Date.now());
-    document.getElementById('walk-time').textContent=formatDuration(stats.durationSec);
-    document.getElementById('walk-dist').textContent=stats.distanceKm.toFixed(2);
-    document.getElementById('walk-steps').textContent=stats.steps.toLocaleString('ko-KR');
-    document.getElementById('walk-pace').textContent=formatWalkPace(stats.paceSec);
-    document.getElementById('walk-speed').textContent=stats.speedKmh.toFixed(1);
-    document.getElementById('walk-rest').textContent=formatDuration(stats.pausedSec);
-    document.getElementById('walk-step-note').textContent=`보호자 보폭 ${stats.strideCm}cm 기준 예상치 · 일시정지 시간과 이동은 제외해요.`;
-    if(walkSession.state==='running'&&walkSession.lastFix!==null&&Date.now()-walkSession.lastFix>30000)document.getElementById('walk-gps-status').textContent='GPS 수신이 끊겼어요. 시간은 계속 기록하며, 끊긴 구간의 거리는 추정하지 않아요.';
-  }
-  async function releaseWalkScreen(){
-    const lock=walkWakeLock;walkWakeLock=null;
-    if(lock)try{await lock.release();}catch(e){}
-  }
-  async function keepWalkScreen(){
-    const el=document.getElementById('walk-screen-status');
-    if(!walkInProgress()||walkSession.state!=='running'||!document.getElementById('walk-screen-on').checked){await releaseWalkScreen();el.textContent='화면 유지 꺼짐';return;}
-    if(!navigator.wakeLock){el.textContent='이 브라우저는 화면 유지를 지원하지 않아요. 화면 잠금 설정을 확인해 주세요.';return;}
-    if(walkWakeLock||walkWakePending||document.visibilityState!=='visible')return;
-    walkWakePending=true;
-    try{
-      const lock=await navigator.wakeLock.request('screen');
-      if(!walkInProgress()||walkSession.state!=='running'||!document.getElementById('walk-screen-on').checked){await lock.release();return;}
-      walkWakeLock=lock;el.textContent='화면 켜두기 활성 · 배터리 사용이 늘 수 있어요.';
-      lock.addEventListener('release',()=>{if(walkWakeLock===lock){walkWakeLock=null;el.textContent='화면 유지가 해제됐어요. 돌아오면 다시 시도해요.';}});
-    }catch(e){el.textContent='화면 유지가 허용되지 않았어요. 자동 잠금 설정을 확인해 주세요.';}
-    finally{walkWakePending=false;}
-  }
-  function endWalkWatch(){
-    if(walkWatchId!==null){navigator.geolocation.clearWatch(walkWatchId);walkWatchId=null;}
-  }
-  function initWalkMap(){
-    if(walkMap)return;
-    walkMap = L.map('walk-map', {scrollWheelZoom:false, zoomSnap:1, zoomDelta:1, zoomAnimation:false, fadeAnimation:false, bounceAtZoomLimits:false}).setView([36.5,127.8], 7);
-    walkTileLayer = L.tileLayer(OSM_TILE_URL, {
-      attribution:'&copy; OpenStreetMap contributors', maxZoom:19,
-      referrerPolicy:'strict-origin-when-cross-origin', className:'map-tiles', detectRetina:true
-    }).addTo(walkMap);
-  }
-  function nearestCourseWithin(lat, lng, maxMeters){
-    let best = null, bestDist = Infinity;
-    allCourses().forEach(c=>{
-      const d = L.latLng(lat,lng).distanceTo(L.latLng(c.lat, c.lng));
-      if(d < bestDist){ bestDist = d; best = c; }
-    });
-    return (best && bestDist <= maxMeters) ? best.id : null;
-  }
-  let lastHeartbeatAt = 0;
-  async function upsertActiveWalker(lat, lng){
-    if(!myDeviceId || navigator.onLine===false || !document.getElementById('walk-location-agree').checked || !document.getElementById('walk-presence-agree').checked) return;
-    const now = Date.now();
-    if(now - lastHeartbeatAt < 20000) return; // 20초에 한 번만 업데이트 (DB 부하 방지)
-    lastHeartbeatAt = now;
-    const courseId = nearestCourseWithin(lat, lng, 400);
-    try{
-      const { error } = await sb.from('active_walkers').upsert([{
-        owner_id: myDeviceId, course_id: courseId, lat: null, lng: null, updated_at: new Date().toISOString()
-      }], { onConflict: 'owner_id' });
-      if(error) throw error;
-    }catch(e){ lastHeartbeatAt = 0; console.error('산책 인원 업데이트 실패', e); }
-  }
-  async function clearActiveWalker(){
-    if(!myDeviceId || navigator.onLine===false) return;
-    const viewer=myDeviceId;
-    try{ await sb.from('active_walkers').delete().eq('owner_id', myDeviceId); }catch(e){ console.error(e); }
-  }
-  let activeWalkerCounts = {};
-  async function loadActiveWalkerCounts(){
-    try{
-      const { data, error } = await sb.rpc('public_active_walker_counts');
-      const counts = Object.create(null);
-      if(!error && data){
-        data.forEach(r=>{ counts[r.course_id] = Number(r.walker_count || 0); });
-      }
-      activeWalkerCounts = counts;
-      renderGrid();
-    }catch(e){ console.error(e); }
-  }
-
-  function beginWalkWatch(){
-    const session=walkSession;
-    document.getElementById('walk-gps-status').textContent='GPS 수신을 기다리고 있어요.';
-    const batterySaver=document.getElementById('battery-saver-toggle').checked;
-    walkWatchId=navigator.geolocation.watchPosition(pos=>{
-      if(walkSession!==session||session.state!=='running')return;
-      const outcome=session.add(pos,Date.now());
-      const status=document.getElementById('walk-gps-status');
-      if(outcome==='accuracy'){status.textContent=`GPS 오차 ±${Math.round(pos.coords.accuracy)}m · 더 정확한 위치를 기다리고 있어요.`;return;}
-      if(outcome==='jump'){status.textContent='GPS 위치가 갑자기 튀어 해당 좌표를 제외했어요.';return;}
-      if(outcome==='stale'||outcome==='invalid')return;
-      status.textContent=`GPS 수신 중 · 오차 ±${Math.round(pos.coords.accuracy)}m${outcome==='still'?' · 작은 위치 흔들림은 거리에서 제외해요.':''}`;
-      if(outcome==='accepted'){
-        persistWalkDraft();walkPath=session.parts.flat();
-        if(!walkLiveLine){walkLiveLine=L.polyline(session.parts,{color:'#B5502E',weight:5,lineCap:'round'}).addTo(walkMap);walkMap.setView(walkPath[0],16);}
-        else walkLiveLine.setLatLngs(session.parts);
-        const point=walkPath[walkPath.length-1];
-        if(!walkMarker)walkMarker=L.marker(point,{icon:pathPointIcon('start')}).addTo(walkMap);
-        else walkMarker.setLatLng(point);
-        walkMap.panTo(point);upsertActiveWalker(...point);
-      }
-      renderWalkMetrics();
-    },err=>{
-      if(walkSession!==session||session.state!=='running')return;
-      console.error(err);
-      if(err.code===1){
-        if(session.parts.flat().length){pauseWalk();document.getElementById('walk-gps-status').textContent='위치 권한이 해제되어 일시정지했어요. 지금까지의 기록은 유지돼요.';}
-        else{endWalkWatch();clearInterval(walkTimerInterval);walkTimerInterval=null;resetWalkPanels();toast('위치 권한을 허용한 뒤 다시 시작해 주세요.');}
-      }else document.getElementById('walk-gps-status').textContent='GPS 신호가 약해요. 수신되지 않은 구간은 거리에서 제외해요.';
-    },{enableHighAccuracy:true,maximumAge:0,timeout:20000});
-  }
-  function requireWalkLocationConsent(){
-    const field=document.getElementById('walk-location-agree');
-    if(field.checked)return true;
-    toast('GPS 기록에 사용할 위치정보 이용 동의를 확인해 주세요.');field.focus();return false;
-  }
-  document.getElementById('walk-presence-agree').addEventListener('change',event=>{if(!event.target.checked)clearActiveWalker();});
-  document.getElementById('walk-location-agree').addEventListener('change',event=>{if(!event.target.checked&&walkSession?.state==='running')pauseWalk();});
-  function startWalk(){
-    if(walkInProgress()||walkStarting)return;
-    if(!requireWalkLocationConsent())return;
-    if(readWalkDraft()){recoverWalkDraft();return;}
-    if(!navigator.geolocation){toast('이 브라우저에서는 위치 기능을 쓸 수 없어요');return;}
-    const stride=document.getElementById('walk-stride');
-    if(!stride.checkValidity()||!Number.isInteger(Number(stride.value))){document.getElementById('walk-options').open=true;stride.reportValidity();toast('보폭을 30~120cm 사이의 정수로 입력해 주세요.');return;}
-    walkStarting=true;const startButton=document.getElementById('walk-start-btn');startButton.disabled=true;
-    document.getElementById('walk-local-status').textContent='위치를 요청하고 있어요. 브라우저의 위치 권한 창에서 허용을 선택해 주세요.';
-    navigator.geolocation.getCurrentPosition(pos=>{
-    walkStarting=false;startButton.disabled=false;
-    if(!document.getElementById('walk-location-agree').checked){document.getElementById('walk-local-status').textContent='위치정보 이용 선택이 해제되어 기록을 시작하지 않았어요.';return;}
-    walkDraftOwner=myDeviceId||null;
-    lastSavedWalk=null;walkPath=[];walkSession=new WalkTracker.Tracker(Number(stride.value));walkSession.start(Math.min(Date.now(),Number(pos.timestamp)||Date.now()));
-    walkSession.add(pos,Date.now());persistWalkDraft();
-    if(walkLiveLine){walkMap.removeLayer(walkLiveLine);walkLiveLine=null;}
-    if(walkMarker){walkMap.removeLayer(walkMarker);walkMarker=null;}
-    if(walkEndMarker){walkMap.removeLayer(walkEndMarker);walkEndMarker=null;}
-    document.getElementById('walk-idle-panel').style.display='none';
-    document.getElementById('walk-done-panel').style.display='none';
-    document.getElementById('walk-active-panel').style.display='';
-    document.getElementById('walk-pause-btn').textContent='Ⅱ 일시정지';
-    document.getElementById('walk-pause-btn').setAttribute('aria-pressed','false');
-    renderWalkMetrics();beginWalkWatch();keepWalkScreen();
-    walkTimerInterval=setInterval(()=>{renderWalkMetrics();persistWalkDraft();},1000);
-    },err=>{walkStarting=false;startButton.disabled=false;document.getElementById('walk-local-status').textContent=err.code===1?'위치 권한이 차단되어 있어요. 주소창의 사이트 설정 → 위치 → 허용으로 변경한 뒤 다시 눌러 주세요. 이미 허용·차단된 경우 브라우저가 권한 창을 다시 띄우지 않을 수 있어요.':'위치를 확인하지 못했어요. 휴대폰 위치 설정을 켜고 야외에서 다시 시도해 주세요. 오프라인에서도 기기의 GPS가 필요해요.';}, {enableHighAccuracy:true,maximumAge:0,timeout:20000});
-  }
-  function pauseWalk(){
-    if(!walkInProgress())return;
-    const button=document.getElementById('walk-pause-btn');
-    if(walkSession.state==='running'){
-      walkSession.pause(Date.now());endWalkWatch();clearActiveWalker();releaseWalkScreen();
-      button.textContent='▶ 이어 걷기';button.setAttribute('aria-pressed','true');
-      document.getElementById('walk-gps-status').textContent='일시정지 중 · 기록 시간·거리·예상 걸음 수가 멈춰 있어요.';
-      document.getElementById('walk-screen-status').textContent='일시정지 중 화면 유지 꺼짐';
-    }else{
-      if(!requireWalkLocationConsent())return;
-      walkSession.resume(Date.now());button.textContent='Ⅱ 일시정지';button.setAttribute('aria-pressed','false');
-      beginWalkWatch();keepWalkScreen();
-    }
-    renderWalkMetrics();persistWalkDraft();
-  }
-  let walkEndMarker=null;
-  function stopWalk(){
-    if(!walkInProgress())return;
-    endWalkWatch();clearInterval(walkTimerInterval);walkTimerInterval=null;clearActiveWalker();releaseWalkScreen();
-    walkSession.stop(Date.now());lastSavedWalk=walkSession.result(Date.now());persistWalkDraft();
-    document.getElementById('walk-active-panel').style.display='none';
-    document.getElementById('walk-done-panel').style.display='';
-    document.getElementById('walk-done-time').textContent=formatDuration(lastSavedWalk.durationSec);
-    document.getElementById('walk-done-dist').textContent=lastSavedWalk.distanceKm.toFixed(2);
-    document.getElementById('walk-done-steps').textContent=lastSavedWalk.steps.toLocaleString('ko-KR');
-    document.getElementById('walk-done-pace').textContent=formatWalkPace(lastSavedWalk.paceSec);
-    document.getElementById('walk-done-note').textContent=`휴식 ${formatDuration(lastSavedWalk.pausedSec)} 제외 · 보폭 ${lastSavedWalk.strideCm}cm 기준 예상 걸음 수. GPS 미수신 구간의 경로와 거리는 제외했어요.`;
-    if(lastSavedWalk.path.length){
-      walkEndMarker=L.marker(lastSavedWalk.path[lastSavedWalk.path.length-1],{icon:pathPointIcon('end')}).addTo(walkMap);
-      if(walkLiveLine)walkMap.fitBounds(walkLiveLine.getBounds(),{padding:[24,24],maxZoom:17});
-    }
-  }
-  document.getElementById('walk-pause-btn').addEventListener('click',pauseWalk);
-  document.getElementById('walk-screen-on').addEventListener('change',keepWalkScreen);
-  document.addEventListener('visibilitychange',()=>{persistWalkDraft();if(document.visibilityState!=='visible'&&walkSession?.state==='running'){walkSession.breakNext=true;walkSession.anchor=null;}if(document.visibilityState==='visible'){if(walkSession?.state==='running'){endWalkWatch();beginWalkWatch();}renderWalkMetrics();keepWalkScreen();}});
-  window.addEventListener('beforeunload',event=>{if(walkInProgress()||(lastSavedWalk&&!savedWalkRecords.has(lastSavedWalk))){event.preventDefault();event.returnValue='';}});
-  let walkShareBusy=false;
-  async function shareWalkResultCard(){
-    if(!lastSavedWalk||walkShareBusy)return;
-    const button=document.getElementById('walk-share-card-btn');
-    walkShareBusy=true;button.disabled=true;button.textContent='카드를 만들고 있어요…';
-    try{
-      const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
-      const ctx=canvas.getContext('2d');if(!ctx)throw new Error('canvas_unavailable');
-      const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,'#eef2e7');bg.addColorStop(1,'#faf5e9');ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
-      ctx.fillStyle='#214832';ctx.beginPath();ctx.roundRect(58,58,964,1234,52);ctx.fill();
-      ctx.fillStyle='#d8e4d0';ctx.font='700 34px system-ui, sans-serif';ctx.fillText('🐾  발자국 산책 기록',112,148);
-      ctx.fillStyle='#f9f6ec';ctx.font='700 64px system-ui, sans-serif';ctx.fillText(myDogName?`${myDogName}와 함께 걸었어요`:'오늘도 함께 걸었어요',112,280,{maxWidth:850});
-      ctx.fillStyle='#d8e4d0';ctx.font='500 30px system-ui, sans-serif';ctx.fillText(new Intl.DateTimeFormat('ko-KR',{dateStyle:'long'}).format(new Date()),112,342);
-      // A decorative, location-free path conveys the walk without exposing GPS coordinates.
-      ctx.strokeStyle='#edc979';ctx.lineWidth=22;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(190,590);ctx.bezierCurveTo(310,430,425,750,540,600);ctx.bezierCurveTo(660,440,760,755,895,545);ctx.stroke();
-      for(const [x,y] of [[190,590],[540,600],[895,545]]){ctx.fillStyle='#f7eac4';ctx.beginPath();ctx.arc(x,y,23,0,Math.PI*2);ctx.fill();}
-      const km=Number(lastSavedWalk.distanceKm)||0,mins=Math.max(0,Math.round(lastSavedWalk.durationSec/60));
-      ctx.fillStyle='#f4d782';ctx.font='700 82px system-ui, sans-serif';ctx.fillText(km.toFixed(2)+' km',112,900);
-      ctx.fillStyle='#f9f6ec';ctx.font='600 50px system-ui, sans-serif';ctx.fillText(formatDuration(lastSavedWalk.durationSec)+'  ·  '+mins+'분',112,990);
-      ctx.fillStyle='#d8e4d0';ctx.font='500 30px system-ui, sans-serif';ctx.fillText(`예상 ${lastSavedWalk.steps.toLocaleString('ko-KR')}보 · 보호자 보폭 ${lastSavedWalk.strideCm}cm 기준`,112,1132);
-      ctx.fillStyle='#f9f6ec';ctx.font='700 34px system-ui, sans-serif';ctx.fillText('balzaguk.com',112,1212);
-      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-      if(!blob)throw new Error('image_encode_failed');
-      const file=new File([blob],`발자국_산책기록_${new Date().toISOString().slice(0,10)}.png`,{type:'image/png'});
-      if(navigator.share&&navigator.canShare?.({files:[file]})){
-        await navigator.share({files:[file],title:'발자국 산책 기록',text:'오늘도 우리 아이와 함께 걸었어요 🐾'});
-      }else{
-        const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-        toast('산책 기록 카드를 저장했어요. 사진을 친구와 공유해보세요 🐾');
-      }
-    }catch(e){if(e?.name!=='AbortError'){console.error('Walk share card failed',e);toast('카드를 만들지 못했어요. 잠시 후 다시 시도해주세요.');}}
-    finally{walkShareBusy=false;button.disabled=false;button.textContent='🖼️ 산책 결과 카드 만들기';}
-  }
-  document.getElementById('walk-share-card-btn').addEventListener('click',shareWalkResultCard);
-  let walkSaving = false;
-  const savedWalkRecords = new WeakSet();
-  async function saveWalkToDB(){
-    if(walkSaving) return;
-    const cloudConsent=document.getElementById('walk-cloud-agree');
-    if(!cloudConsent.checked){toast('서버 저장에 동의한 뒤 내 기록에 저장해 주세요. 기기 기록은 유지돼요.');cloudConsent.focus();return;}
-    if(navigator.onLine===false){persistWalkDraft();toast('산책을 이 기기에 보관했어요. 인터넷 연결 후 이 버튼을 눌러 내 기록에 저장해 주세요.');return;}
-    if(walkDraftOwner&&walkDraftOwner!==myDeviceId){toast('이 기록을 시작한 계정으로 로그인해 주세요.');return;}
-    if(!myNickname){ openNickModal(); toast('먼저 로그인을 해주세요. 기록은 이 기기에 남아 있어요.'); return; }
-    if(!lastSavedWalk || !lastSavedWalk.path.length){ toast('GPS 위치가 수신된 기록이 없어요. 위치 권한과 신호를 확인해 주세요.'); return; }
-    if(savedWalkRecords.has(lastSavedWalk)){ toast('이미 저장한 산책 기록이에요'); return; }
-    const record = lastSavedWalk;
-    const saveButton = document.getElementById('walk-save-btn');
-    walkSaving = true;
-    saveButton.disabled = true;
-    saveButton.setAttribute('aria-busy','true');
-    try{
-      const { error } = await sb.from('walks').insert([{
-        owner_id: myDeviceId,
-        path: record.path,
-        distance_km: Number(record.distanceKm.toFixed(2)),
-        duration_sec: Math.round(record.durationSec),
-        estimated_steps: record.steps, stride_cm: record.strideCm, paused_sec: Math.round(record.pausedSec), path_segments: record.parts
-      }]);
-      if(error){ console.error(error); toast('저장하지 못했어요. 로그인 상태와 연결을 확인해 주세요. 기록은 이 기기에 보관돼요. 인터넷 연결 후 다시 저장해 주세요.'); return; }
-      savedWalkRecords.add(record);
-      try{localStorage.removeItem(WALK_DRAFT_KEY);}catch(e){}
-      resetWalkPanels();refreshWalkLocalStatus();
-      loadMyWalks();
-      toast('산책 기록을 저장했어요 🐾');
-      await awardPoints(20, '산책 기록 저장');
-    }catch(e){ console.error(e); toast(savedWalkRecords.has(record) ? '기록은 저장됐지만 후속 처리를 확인하지 못했어요.' : '저장 결과를 확인하지 못했어요. 내 산책 기록을 먼저 확인해 주세요.'); }
-    finally{ walkSaving = false; saveButton.disabled = false; saveButton.removeAttribute('aria-busy'); }
-  }
-  function resetWalkPanels(){
-    endWalkWatch();if(walkTimerInterval){clearInterval(walkTimerInterval);walkTimerInterval=null;}
-    releaseWalkScreen();walkSession=null;lastSavedWalk=null;
-    document.getElementById('walk-done-panel').style.display = 'none';
-    document.getElementById('walk-active-panel').style.display = 'none';
-    document.getElementById('walk-idle-panel').style.display = '';
-  }
-  function walkToCourseHandoff(){
-    if(walkSaving){toast('기록을 저장 중이에요. 잠시 기다려 주세요.');return;}
-    if(!lastSavedWalk || lastSavedWalk.path.length < 2){ toast('넘길 경로가 없어요'); return; }
-    if(lastSavedWalk.parts?.length>1){toast('일시정지·GPS 공백이 있는 기록은 하나의 연속 코스로 제안할 수 없어요. 내 기록으로 저장해 주세요.');return;}
-    showPage('register');
-    document.querySelector('.type-btn[data-type="course"]').click();
-    coursePath = lastSavedWalk.path.slice();
-    setTimeout(()=>{
-      redrawCoursePath();
-      if(miniMap && coursePath.length > 1){
-        miniMap.invalidateSize();
-        const tempLine = L.polyline(drawMode==='pen' ? smoothPath(coursePath) : coursePath);
-        miniMap.fitBounds(tempLine.getBounds(), {padding:[24,24]});
-      }
-      toast('산책 경로가 제안 폼으로 옮겨졌어요. 이름과 동반 조건을 알려주세요 🐾');
-    }, 400);
-    persistWalkDraft();resetWalkPanels();refreshWalkLocalStatus();
-  }
-  let walksRenderVersion=0,walksLimit=10;
-  let walkDetailVersion=0;
-  const recordDialog=document.createElement('dialog');recordDialog.className='update-dialog walk-record-dialog';recordDialog.setAttribute('aria-label','산책 기록 상세');document.body.append(recordDialog);
-  async function openSavedWalk(id){const owner=myDeviceId,v=++walkDetailVersion;if(!owner)return;recordDialog.replaceChildren();const close=document.createElement('button');close.type='button';close.textContent='닫기 ×';close.className='pin-btn';close.onclick=()=>recordDialog.close();recordDialog.append(close);const content=document.createElement('div');content.textContent='산책 기록을 불러오는 중이에요…';recordDialog.append(content);recordDialog.showModal();try{const {data,error}=await sb.from('walks').select('id,created_at,distance_km,duration_sec,path,path_segments,estimated_steps').eq('owner_id',owner).eq('id',id).maybeSingle();if(v!==walkDetailVersion||owner!==myDeviceId)return;if(error||!data)throw Error('missing');content.replaceChildren();const heading=document.createElement('h3');heading.textContent=new Date(data.created_at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});content.append(heading);const metrics=document.createElement('p');metrics.textContent=(Number(data.distance_km)||0).toFixed(2)+'km · '+formatDuration(data.duration_sec)+(data.estimated_steps!=null?' · 예상 '+Number(data.estimated_steps).toLocaleString('ko-KR')+'보':'');content.append(metrics);const parts=Array.isArray(data.path_segments)&&data.path_segments.length?data.path_segments:[data.path||[]];const clean=parts.filter(Array.isArray).map(part=>part.filter(p=>Array.isArray(p)&&p.length>=2&&Number.isFinite(Number(p[0]))&&Number.isFinite(Number(p[1]))&&Math.abs(Number(p[0]))<=90&&Math.abs(Number(p[1]))<=180).map(p=>[Number(p[0]),Number(p[1])]));const points=clean.flat();if(points.length){const lat=points.reduce((n,p)=>n+p[0],0)/points.length,cos=Math.cos(lat*Math.PI/180),xy=clean.map(part=>part.map(p=>[p[1]*cos,-p[0]])),all=xy.flat(),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),minX=Math.min(...xs),minY=Math.min(...ys),span=Math.max(Math.max(...xs)-minX,Math.max(...ys)-minY,0.0001);const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 360 280');svg.setAttribute('role','img');svg.setAttribute('aria-label','저장한 GPS 경로, 북쪽이 위');for(const part of xy){if(part.length<2)continue;const line=document.createElementNS(ns,'polyline');line.setAttribute('points',part.map(p=>((p[0]-minX)/span*240+50).toFixed(2)+','+((p[1]-minY)/span*240+20).toFixed(2)).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#42654a');line.setAttribute('stroke-width','3');svg.append(line);}const first=all[0],last=all[all.length-1];for(const [point,color,label] of [[first,'#42654a','시작'],[last,'#b65b39','종료']]){const circle=document.createElementNS(ns,'circle');circle.setAttribute('cx',((point[0]-minX)/span*240+50).toFixed(2));circle.setAttribute('cy',((point[1]-minY)/span*240+20).toFixed(2));circle.setAttribute('r','5');circle.setAttribute('fill',color);circle.setAttribute('stroke','#fff');circle.setAttribute('stroke-width','2');const title=document.createElementNS(ns,'title');title.textContent=label;circle.append(title);svg.append(circle);}content.append(svg);const legend=document.createElement('p');legend.textContent='● 초록: 시작 · ● 주황: 종료';legend.className='calendar-note';content.append(legend);const note=document.createElement('p');note.className='calendar-note';note.textContent='저장된 GPS 경로 · 북쪽 ↑ · 배경 지도 없이 경로 모양을 표시해요. 수신이 끊긴 구간은 연결하지 않아요.';content.append(note);}else{const note=document.createElement('p');note.textContent='이 기록에는 저장된 경로가 없어요.';content.append(note);}}catch(e){if(v===walkDetailVersion&&owner===myDeviceId)content.textContent='기록을 불러오지 못했어요. 닫은 뒤 다시 시도해 주세요.';}}
-  const walkCalendar=WalkCalendar.mount(document.getElementById('walk-calendar'),async ({start,end})=>{
-    const owner=myDeviceId;if(!owner)return null;
-    const rows=[];for(let offset=0;;offset+=500){const {data,error}=await sb.from('walks').select('id,created_at,distance_km,duration_sec').eq('owner_id',owner).gte('created_at',start).lt('created_at',end).order('created_at').order('id').range(offset,offset+499);if(owner!==myDeviceId)return null;if(error)throw error;rows.push(...(data||[]));if(!data||data.length<500)break;}return rows;
-  },openSavedWalk);
-  document.getElementById('my-walks-refresh').addEventListener('click',()=>loadMyWalks());
-  async function loadMyWalks(){
-    ++walkDetailVersion;recordDialog.close();recordDialog.replaceChildren();
-    walkCalendar.refresh();
-    const version=++walksRenderVersion,owner=myDeviceId;
-    const el = document.getElementById('my-walks-list');
-    if(!myNickname || !myDeviceId){
-      el.innerHTML = '<p class="empty-review">로그인하고 닉네임을 설정하면 저장한 산책을 여기에서 볼 수 있어요.</p>';
-      document.getElementById('mood-card').style.display = 'none';
-      return;
-    }
-    try{
-      const { data, error } = await sb.from('walks').select('*').eq('owner_id', owner).order('created_at', {ascending:false}).limit(walksLimit+1);
-      if(error)throw error;
-      if(version!==walksRenderVersion||owner!==myDeviceId)return;
-      const hasMore=data?.length>walksLimit,rows=(data||[]).slice(0,walksLimit);
-      if(!rows.length){
-        el.innerHTML = `
-          <div style="text-align:center; padding:28px 16px;">
-            <div style="font-size:36px;">🐶</div>
-            <p style="font-weight:700; color:var(--pine-deep); margin:10px 0 4px;">아직 첫 산책 기록이 없어요</p>
-            <p style="font-size:13px; color:var(--muted-text); margin:0;">우리 강아지와 첫 산책을 시작해볼까요? 위 버튼으로 시작해보세요!</p>
-          </div>`;
-      } else {
-        el.innerHTML = rows.map(w=>{
-          const d = new Date(w.created_at);
-          const dateStr = `${d.getMonth()+1}/${d.getDate()}`;
-          return `<div class="review-item"><div class="rh"><span>${dateStr} 산책</span><span class="meta-mono" style="border:none;padding:0;">${Number(w.distance_km).toFixed(2)}km · ${formatDuration(w.duration_sec)}</span></div><p class="walk-metric-note">${w.estimated_steps!=null?`예상 ${Number(w.estimated_steps).toLocaleString('ko-KR')}보 · 보폭 ${Number(w.stride_cm)}cm`:'걸음 수 미기록'}${w.paused_sec?` · 휴식 ${formatDuration(w.paused_sec)}`:''}</p></div>`;
-        }).join('');
-      }
-      if(hasMore){const button=document.createElement('button');button.type='button';button.className='pin-btn';button.textContent='이전 산책 기록 더 보기';button.onclick=()=>{walksLimit+=10;loadMyWalks();};el.append(button);}
-      // 스트릭·주간 스트립 계산용으로 최근 30일치를 별도로 넓게 조회 (개수 제한 없이)
-      const monthAgo = new Date(); monthAgo.setDate(monthAgo.getDate() - 30);
-      const {data:moodData,error:moodError}=await sb.from('walks').select('created_at, distance_km, duration_sec').eq('owner_id',owner).gte('created_at',monthAgo.toISOString());
-      if(version!==walksRenderVersion||owner!==myDeviceId)return;
-      if(!moodError)updateTodayMood(moodData||rows);
-    }catch(e){console.error(e);if(version===walksRenderVersion&&owner===myDeviceId){el.innerHTML='<p class="empty-review">기록을 불러오지 못했어요. 위 새로고침 버튼으로 다시 시도해 주세요.</p>';document.getElementById('mood-card').style.display='none';}}
-  }
-
-  // ===== 오늘의 산책 기록 · 최근 7일 =====
-  const MOOD_TIERS = [
-    {min:0,max:0,message:'아직 오늘 기록이 없어요',detail:'산책을 저장하면 오늘의 시간과 거리를 모아볼 수 있어요.'},
-    {min:0,max:20,message:'오늘의 산책이 기록됐어요',detail:'저장된 기록의 시간 기준이며 강아지의 만족도나 건강 평가는 아니에요.'},
-    {min:20,max:40,message:'함께 걸은 시간을 모았어요',detail:'휴식·기온·체력에 맞춰 우리 아이의 속도로 걸어주세요.'},
-    {min:40,max:70,message:'산책 추억이 쌓였어요',detail:'더 오래 걷는 것이 목표는 아니에요. 오늘의 기록을 확인해 보세요.'},
-    {min:70,max:Infinity,message:'오늘의 산책 기록을 확인해요',detail:'저장한 기록의 합계입니다. 강아지 상태에 맞춰 쉬어 주세요.'}
-  ];
-  function updateTodayMood(walks){
-    const card = document.getElementById('mood-card');
-    if(!myDeviceId){ card.style.display = 'none'; return; }
-    const todayStr = new Date().toDateString();
-    const todaysWalks = walks.filter(w => new Date(w.created_at).toDateString() === todayStr);
-    const todayMinutes = todaysWalks.reduce((sum, w) => sum + Number(w.duration_sec || 0), 0) / 60;
-    const todayDist = todaysWalks.reduce((sum, w) => sum + Number(w.distance_km || 0), 0);
-    const tier = MOOD_TIERS.find(t => todayMinutes > t.min && todayMinutes <= t.max) || (todaysWalks.length ? MOOD_TIERS[1] : MOOD_TIERS[0]);
-    document.getElementById('mood-message').textContent = tier.message;
-    document.getElementById('mood-detail').textContent = tier.detail;
-    document.getElementById('today-walk-metrics').hidden = !todaysWalks.length;
-    document.getElementById('today-walk-minutes').textContent = Math.round(todayMinutes).toLocaleString('ko-KR');
-    document.getElementById('today-walk-distance').textContent = todayDist.toFixed(2);
-    document.getElementById('today-walk-count').textContent = todaysWalks.length.toLocaleString('ko-KR');
-    card.style.display = 'block';
-
-    renderStreakAndWeekStrip(walks);
-  }
-
-  function dateKey(d){ return d.toDateString(); }
-  function renderStreakAndWeekStrip(walks){
-    const walkedDates = new Set(walks.map(w => dateKey(new Date(w.created_at))));
-
-    // 연속 산책일수: 오늘(또는 어제까지) 부터 거슬러 올라가며 끊기는 지점까지 카운트
-    let streak = 0;
-    let cursor = new Date();
-    if(!walkedDates.has(dateKey(cursor))){
-      cursor.setDate(cursor.getDate() - 1); // 오늘 아직 안 걸었으면 어제부터 확인
-    }
-    while(walkedDates.has(dateKey(cursor))){
-      streak++;
-      cursor.setDate(cursor.getDate() - 1);
-    }
-    const streakBadge = document.getElementById('streak-badge');
-    if(streak > 0){
-      streakBadge.style.display = '';
-      streakBadge.textContent = `연속 ${streak}일 기록`;
-    } else {
-      streakBadge.style.display = 'none';
-    }
-
-    // 최근 7일 막대그래프 (거리 비례)
-    const stripEl = document.getElementById('week-strip');
-    const dayLabels = ['일','월','화','수','목','금','토'];
-    const dayDist = {};
-    walks.forEach(w=>{
-      const key = dateKey(new Date(w.created_at));
-      dayDist[key] = (dayDist[key] || 0) + Number(w.distance_km || 0);
-    });
-    const recentDays=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));return d;});
-    const maxDist = Math.max(0.1, ...recentDays.map(d=>dayDist[dateKey(d)]||0));
-    let html = '';
-    recentDays.forEach((d,i)=>{
-      const dist=dayDist[dateKey(d)]||0,walked=dist>0,isToday=i===6;
-      const heightPct=walked?Math.max(6,Math.round(dist/maxDist*100)):0;
-      html+=`<div class="walk-week-day${isToday?' is-today':''}${walked?' has-distance':''}" role="img" aria-label="${d.getMonth()+1}월 ${d.getDate()}일, 저장된 산책 ${dist.toFixed(2)}km"><span class="walk-week-track" aria-hidden="true"><span class="walk-week-bar" style="height:${heightPct}%"></span></span><span class="walk-week-label" aria-hidden="true">${isToday?'오늘':dayLabels[d.getDay()]}</span></div>`;
-    });
-    stripEl.innerHTML = html;
-
-    // 이번주(최근 7일) 총 산책 시간/거리 요약
-    const weekStart = new Date(); weekStart.setDate(weekStart.getDate() - 6); weekStart.setHours(0,0,0,0);
-    const weekWalks = walks.filter(w => new Date(w.created_at) >= weekStart);
-    const weekMinutes = Math.round(weekWalks.reduce((s,w)=>s+Number(w.duration_sec||0),0)/60);
-    const weekDist = weekWalks.reduce((s,w)=>s+Number(w.distance_km||0),0);
-    const summaryEl = document.getElementById('week-summary');
-    summaryEl.textContent = weekWalks.length > 0
-      ? `최근 7일 ${weekMinutes}분 · ${weekDist.toFixed(1)}km · ${weekWalks.length}회 저장`
-      : '최근 7일 저장한 산책 기록이 없어요.';
-  }
+  // Remove the retired on-device route draft without opening or transmitting it.
+  try { localStorage.removeItem('balzaguk.walk.draft.v1'); } catch {}
 
   let walkReferenceCourseId=restoredCourseSelection.reference;
   function renderWalkReference(){
@@ -6360,7 +5754,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     else directions.removeAttribute('href');
   }
   function prepareCourseWalk(courseId){
-    if(walkInProgress()||walkStarting){toast(walkStarting?'위치를 확인 중이에요. 잠시 기다려 주세요.':'이미 산책을 기록 중이에요.');closeModal();showPage('walk');return;}
     const course=allCourses().find(c=>String(c.id)===String(courseId));
     if(!course||isHidden('course',course.id)){toast('현재 선택할 수 없는 코스예요.');return;}
     walkReferenceCourseId=String(course.id);
@@ -6376,15 +5769,8 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     else toast('현재 선택할 수 없는 코스예요.');
   });
   document.getElementById('walk-reference-clear').addEventListener('click',()=>{
-    if(walkInProgress()||walkStarting){toast('기록 중이거나 위치 확인 중에는 참고 코스를 바꿀 수 없어요.');return;}
-    walkReferenceCourseId=null;persistCourseSelection();renderWalkReference();document.getElementById('walk-start-btn').focus({preventScroll:true});
+    walkReferenceCourseId=null;persistCourseSelection();renderWalkReference();document.getElementById('walk-preparation-heading').focus({preventScroll:true});
   });
-  document.getElementById('walk-start-btn').addEventListener('click', startWalk);
-  document.getElementById('walk-stop-btn').addEventListener('click', stopWalk);
-  document.getElementById('walk-save-btn').addEventListener('click', saveWalkToDB);
-  document.getElementById('walk-to-course-btn').addEventListener('click', walkToCourseHandoff);
-  document.getElementById('walk-discard-btn').addEventListener('click',()=>{if(walkSaving){toast('기록을 저장 중이에요. 잠시 기다려 주세요.');return;}if(lastSavedWalk&&!confirm('저장하지 않은 산책 기록을 버릴까요?'))return;try{localStorage.removeItem(WALK_DRAFT_KEY);}catch(e){}resetWalkPanels();refreshWalkLocalStatus();});
-
   // ===== 페이지 전환 (메뉴별 화면 분리) =====
   let currentPage = 'home';
   const VALID_PAGES = ['home','map','list','walk','register','etiquette','privacy','terms'];
@@ -6397,12 +5783,11 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     document.querySelectorAll('.app-page').forEach(el => el.classList.remove('active'));
     document.querySelectorAll(`.app-page[data-page-section="${page}"]`).forEach(el => el.classList.add('active'));
     currentPage = page;
-    const pageTitles={home:'발자국 | 강아지 산책로·애견동반 장소 찾기',map:'지도에서 찾기 | 발자국',list:'산책 코스 | 발자국',walk:'산책 기록 | 발자국',register:'코스·장소 제안 | 발자국',etiquette:'펫티켓 | 발자국'};
+    const pageTitles={home:'발자국 | 강아지 산책로·애견동반 장소 찾기',map:'지도에서 찾기 | 발자국',list:'산책 코스 | 발자국',walk:'산책 준비 | 발자국',register:'코스·장소 제안 | 발자국',etiquette:'펫티켓 | 발자국'};
     document.title=pageTitles[page]||pageTitles.home;
     if(['map','list','walk','register'].includes(page))ensureFacilityData().catch(()=>{});
     if(page==='map'){initMap();renderMap();document.querySelector('#view-filter-group [data-filter="'+mapViewChoice+'"]')?.click();}
     if(page==='register')initMiniMap();
-    if(page==='walk')initWalkMap();
     if(page==='walk')renderWalkReference();
     window.PawTraffic?.setPage(page);
     document.querySelectorAll('[data-page-nav]').forEach(el => el.classList.toggle('active', el.dataset.pageNav === page));
@@ -6434,7 +5819,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     setTimeout(()=>{
       if(page === 'map' && map) map.invalidateSize();
       if(page === 'register' && miniMap) miniMap.invalidateSize();
-      if(page === 'walk' && walkMap) walkMap.invalidateSize();
     }, 80);
     window.PawUI?.page(page);
   }
@@ -6518,9 +5902,9 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
   // ===== 온보딩 튜토리얼 =====
   const ONBOARDING_STEPS = [
     { emoji:'🗺️', title:'산책 코스를 지도에서 찾아보세요', desc:'산책길의 경로·거리·출처와 등록된 특징을 비교해 보세요. 방문 전에 반려견 동반 조건도 확인해 주세요.' },
-    { emoji:'🐾', title:'GPS로 산책을 기록해보세요', desc:'걷는 동안 경로·거리·시간을 기록하고 나만의 산책 기록을 모아보세요.' },
+    { emoji:'🐾', title:'산책 전에 준비해 보세요', desc:'코스의 출발 위치와 반려견 동반 안내를 한눈에 살펴보세요.' },
     { emoji:'🏥', title:'동물병원·애견동반 장소도 검색', desc:'낯선 동네에서도 동물병원, 애견동반 식당·카페·숙소를 지도에서 바로 찾을 수 있어요.' },
-    { emoji:'🪙', title:'활동하고 포인트도 받아보세요', desc:'산책 기록과 리뷰 작성 등 활동으로 포인트를 모을 수 있어요. 마음에 드는 길은 찜하고, 다녀온 경험은 리뷰와 사진으로 나눠주세요.' },
+    { emoji:'🪙', title:'활동하고 포인트도 받아보세요', desc:'리뷰와 사진 등록 등 활동으로 포인트를 모을 수 있어요. 마음에 드는 길은 찜하고, 다녀온 경험은 리뷰와 사진으로 나눠주세요.' },
   ];
 
   // ===== 체류시간 2분 후 회원가입 유도 팝업 =====
@@ -6683,8 +6067,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     }
   });
   initWeatherWidget();
-  loadActiveWalkerCounts();
-  setInterval(loadActiveWalkerCounts, 30000);
   let lastNotificationPoll=0;
   setInterval(()=>{
     if(!myDeviceId||document.hidden||!navigator.onLine)return;
@@ -6692,7 +6074,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     if(now-lastNotificationPoll>=interval){lastNotificationPoll=now;checkNotifications();}
   },30000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNotifications();});
-  window.addEventListener('beforeunload', ()=>{ if(walkWatchId !== null) clearActiveWalker(); });
 
   // ===== 로그인 안내 모달 & 프로필 버튼 =====
   function updateJoinVisibility(){
@@ -6766,16 +6147,15 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
       const initialAuth=await sb.auth.getUser();
       if(!isCurrent())return;
       if(initialAuth.error || initialAuth.data?.user?.id!==owner)throw new Error('export_session_changed');
-      const [coursesRes, binsRes, reviewsRes, walksRes, pointsRes, favoritesRes] = await Promise.all([
+      const [coursesRes, binsRes, reviewsRes, pointsRes, favoritesRes] = await Promise.all([
         sb.from('courses').select('*').eq('owner_id', owner),
         sb.from('bins').select('*').eq('owner_id', owner),
         sb.from('reviews').select('*').eq('owner_id', owner),
-        sb.from('walks').select('*').eq('owner_id', owner),
         sb.from('points_log').select('*').eq('owner_id', owner),
         sb.from('favorites').select('*').eq('owner_id', owner),
       ]);
       if(!isCurrent())return;
-      if([coursesRes,binsRes,reviewsRes,walksRes,pointsRes,favoritesRes].some(result=>!result || result.error || !Array.isArray(result.data) || result.data.some(row=>row?.owner_id!==owner)))throw new Error('export_incomplete');
+      if([coursesRes,binsRes,reviewsRes,pointsRes,favoritesRes].some(result=>!result || result.error || !Array.isArray(result.data) || result.data.some(row=>row?.owner_id!==owner)))throw new Error('export_incomplete');
       const finalAuth=await sb.auth.getUser();
       if(!isCurrent())return;
       if(finalAuth.error || finalAuth.data?.user?.id!==owner)throw new Error('export_session_changed');
@@ -6785,7 +6165,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
         내가_등록한_코스: coursesRes.data || [],
         내가_등록한_배변봉투함: binsRes.data || [],
         내가_남긴_리뷰: reviewsRes.data || [],
-        내_산책기록: walksRes.data || [],
         포인트_내역: pointsRes.data || [],
         찜한_코스: favoritesRes.data || [],
       };
@@ -6811,10 +6190,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     const status = document.getElementById('withdraw-status');
     if(isAdminUser(myDeviceId)){
       status.textContent = '관리자 계정은 먼저 권한 이전이 필요합니다. 운영 문의처로 연락해주세요.';
-      return;
-    }
-    if(walkInProgress()){
-      status.textContent = '진행 중인 산책을 먼저 종료한 뒤 탈퇴해주세요.';
       return;
     }
     const deletingOwner=myDeviceId;
@@ -6913,7 +6288,6 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
         openNickModal();
       }
     }
-    loadMyWalks();
     loadMyPoints();
     logPageView();
     if(myDeviceId){

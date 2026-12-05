@@ -33,9 +33,9 @@ async function readPage(client,id,kind,cursor=null){
  return {ok:true,rows,count:kind==='courses'&&!cursor?integer(result.count):null,hasMore,cursor:hasMore?cursorFor(kind,rows.at(-1)):null};
 }
 async function readActivity(client,id){
- const tasks=[()=>client.from('walks').select('id',{count:'exact',head:true}).eq('owner_id',id),()=>readPage(client,id,'courses'),()=>readPage(client,id,'points')];
+ const tasks=[()=>readPage(client,id,'courses'),()=>readPage(client,id,'points')];
  const results=await Promise.allSettled(tasks.map(run=>Promise.resolve().then(run)));
- return Object.fromEntries(['walks','courses','points'].map((key,i)=>{const result=results[i];if(result.status==='rejected'||!result.value||result.value.error)return [key,{ok:false}];if(key==='walks'){const count=integer(result.value.count);return [key,{ok:count!==null&&count>=0,count}];}return [key,result.value];}));
+ return Object.fromEntries(['courses','points'].map((key,i)=>{const result=results[i];if(result.status==='rejected'||!result.value||result.value.error)return [key,{ok:false}];return [key,result.value];}));
 }
 function createController({client,viewer,isAdmin,getSnapshot,view}){
  let generation=0,selected=null,pending=null,disposed=false,data=null;
@@ -78,9 +78,7 @@ function historyHTML(kind,data){
  return '<p class="admin-detail-page-count">'+heading+'</p>'+list+(kind==='points'?'<p class="admin-detail-note">최신 내역부터 표시합니다. 내역의 합계는 전체 잔액이 아닙니다.</p>':'')+(data.hasMore?'<button type="button" class="admin-detail-more" data-history-more="'+kind+'">'+(kind==='courses'?'코스':'포인트 내역')+' 20건 더 보기</button>':rows.length?'<p class="admin-detail-end" tabindex="-1">마지막 내역입니다.</p>':'')+'<p class="admin-detail-page-status" role="status"></p>';
 }
 function activityHTML(data){
- const failed='<p class="admin-detail-error">조회하지 못했어요. 다른 항목의 결과는 유지됩니다.</p>';
- const walks=data.walks.ok?'<strong class="admin-detail-count">'+number(data.walks.count,'회')+'</strong><p class="admin-detail-note">서버에 저장된 산책 건수 · 경로 좌표는 조회하지 않습니다.</p>':failed;
- return '<section><h4>저장한 산책</h4>'+walks+'</section><section data-member-history="courses"><h4>등록 코스</h4><div>'+historyHTML('courses',data.courses)+'</div></section><section data-member-history="points"><h4>포인트 내역</h4><div>'+historyHTML('points',data.points)+'</div></section>';
+ return '<section data-member-history="courses"><h4>등록 코스</h4><div>'+historyHTML('courses',data.courses)+'</div></section><section data-member-history="points"><h4>포인트 내역</h4><div>'+historyHTML('points',data.points)+'</div></section>';
 }
 function create({overlay,client,viewer,isAdmin,getSnapshot}){
  const doc=overlay.ownerDocument,panel=overlay.querySelector('.admin-panel'),layer=doc.createElement('div');layer.className='admin-member-detail-layer';layer.hidden=true;

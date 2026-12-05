@@ -28,7 +28,7 @@ export function audit(rootPath=root){
       if(excluded(target,entries))broken.push({file:p,target});
     }
   }
-  for(const required of ['index.html','sw.js','admin-panel.html','admin-panel.js','walk-tracker.js','place-evidence.js','data/weather.json','sitemap.xml','rss.xml','BingSiteAuth.xml','36cdc2e3fc151330e552ca84f2c8eacb.txt']){
+  for(const required of ['index.html','sw.js','admin-panel.html','admin-panel.js','place-evidence.js','data/weather.json','sitemap.xml','rss.xml','BingSiteAuth.xml','36cdc2e3fc151330e552ca84f2c8eacb.txt']){
     if(!published.includes(required))throw Error('Required public file excluded: '+required);
   }
   if(broken.length)throw Error('Public references to excluded paths: '+JSON.stringify(broken.slice(0,10)));

@@ -3,11 +3,11 @@ const html=fs.readFileSync('index.html','utf8');
 const courses=JSON.parse(zlib.gunzipSync(fs.readFileSync('docs/pet-access-audit-20261010/public-courses.json.gz')));
 const elements=new Map();
 function element(id){if(!elements.has(id))elements.set(id,{hidden:true,textContent:'',innerHTML:'',listeners:{},setAttribute(k,v){this[k]=v;},removeAttribute(k){delete this[k];},replaceChildren(){this.innerHTML='';},focus(){this.focused=true;},scrollIntoView(){this.scrolled=true;},querySelector(){return element('compare-clear-control');},querySelectorAll(){return [];},addEventListener(k,fn){this.listeners[k]=fn;}});return elements.get(id);}
-let running=false,hidden=new Set(),opened=[],pages=[],messages=[],gpsStarts=0;
+let hidden=new Set(),opened=[],pages=[],messages=[],gpsStarts=0;
 const ctx={courseDataAvailable:true,courseDataState:"ready",walkReferenceCourseId:null,CoursePetAccess:require('../course-pet-access.js'),CourseComfort:require('../course-comfort.js'),CourseAddresses:{get:()=>null},CourseRoutes:require('../course-routes.js'),
  courseWalkTime:()=>({minutes:54,official:false}),avgRating:()=>0,reviewsFor:()=>[],tagLabel:x=>x,
  escapeHtml:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
- allCourses:()=>courses,isHidden:(_,id)=>hidden.has(id),walkInProgress:()=>running,walkStarting:false,
+ allCourses:()=>courses,isHidden:(_,id)=>hidden.has(id),
  closeModal(){ctx.activeCourseId=null;},showPage(page){pages.push(page);ctx.renderWalkReference();},openCourseDetail:id=>opened.push(id),toast:s=>messages.push(s),
  startWalk:()=>gpsStarts++,document:{getElementById:element,querySelectorAll:()=>[]}};
 vm.createContext(ctx);
@@ -15,7 +15,7 @@ ctx.CourseInfo=require('../course-info.js');
 vm.runInContext(fs.readFileSync('course-routes.js','utf8'),ctx);
 vm.runInContext(html.slice(html.indexOf('  function courseArrivalPoint(c){'),html.indexOf('  function courseArrivalHTML(c){')),ctx);
 vm.runInContext(html.slice(html.indexOf('  const compareCourseIds=new Set();'),html.indexOf('  function updateCollectionHints()')),ctx);
-vm.runInContext(html.slice(html.indexOf('  let walkReferenceCourseId=restoredCourseSelection.reference;'),html.indexOf("  document.getElementById('walk-start-btn').addEventListener")),ctx);
+vm.runInContext(html.slice(html.indexOf('  let walkReferenceCourseId=restoredCourseSelection.reference;'),html.indexOf("  // ===== 페이지 전환")),ctx);
 const first=courses.find(c=>c.id==='c388'),second=courses.find(c=>c.id==='c133');assert.ok(first&&second);
 ctx.prepareCourseWalk(first.id);
 assert.equal(pages.at(-1),'walk');assert.equal(element('walk-reference-name').textContent,first.name);
@@ -27,12 +27,6 @@ assert.equal(element('walk-reference').scrolled,true);
 assert.equal(element('walk-reference-directions').href,'https://map.kakao.com/link/to/'+encodeURIComponent(first.name)+','+Number(first.lat)+','+Number(first.lng));
 assert.equal(gpsStarts,0,'Preparation must never start GPS');
 element('walk-reference-open').listeners.click();assert.equal(opened.at(-1),first.id);
-for(const state of ['running','starting']){
- running=state==='running';ctx.walkStarting=state==='starting';
- ctx.prepareCourseWalk(second.id);assert.equal(element('walk-reference-name').textContent,first.name,'Recording/requesting position must preserve reference');
- element('walk-reference-clear').listeners.click();assert.equal(element('walk-reference-name').textContent,first.name);
-}
-running=false;ctx.walkStarting=false;
 hidden.add(second.id);ctx.prepareCourseWalk(second.id);assert.equal(element('walk-reference-name').textContent,first.name);
 hidden.add(first.id);element('walk-reference-open').listeners.click();assert.equal(element('walk-reference').hidden,true);
 assert.equal(element('walk-reference-info').innerHTML,'');assert.equal(element('walk-reference-directions').href,undefined);
@@ -41,14 +35,14 @@ const original={...second};second.path=[];ctx.renderWalkReference();assert.match
 Object.assign(second,original);
 const unsafe={...first,id:'unsafe',name:'<img src=x onerror=alert(1)>',lat:null,lng:''};courses.push(unsafe);ctx.prepareCourseWalk(unsafe.id);
 assert.ok(!element('walk-reference-info').innerHTML.includes('<img'));assert.equal(element('walk-reference-directions').hidden,true);
-element('walk-reference-clear').listeners.click();assert.equal(element('walk-reference').hidden,true);assert.equal(element('walk-start-btn').focused,true);assert.equal(gpsStarts,0);
+element('walk-reference-clear').listeners.click();assert.equal(element('walk-reference').hidden,true);assert.equal(element('walk-preparation-heading').focused,true);assert.equal(gpsStarts,0);
 ctx.toggleCourseComparison(first.id);assert.ok(element('course-compare').innerHTML.includes('data-compare-prepare="'+first.id+'"'));
-console.log('PASS: comparison/detail preparation, verified conditions and source, unknowns after route edits, recording/position-request guard, hidden courses, safe links, clear focus and no automatic GPS.');
+console.log('PASS: comparison/detail preparation, verified conditions and source, unknowns after route edits, hidden courses, safe links, clear focus and no automatic GPS.');
 
 let stored=JSON.stringify({compare:[first.id,second.id,first.id,42,'missing'],reference:first.id});
 const storage={getItem:()=>stored,setItem:(_,value)=>{stored=value;}};
 const compareSource=html.slice(html.indexOf('  const compareCourseIds=new Set();'),html.indexOf('  function updateCollectionHints()'));
-const referenceSource=html.slice(html.indexOf('  let walkReferenceCourseId=restoredCourseSelection.reference;'),html.indexOf("  document.getElementById('walk-start-btn').addEventListener"));
+const referenceSource=html.slice(html.indexOf('  let walkReferenceCourseId=restoredCourseSelection.reference;'),html.indexOf("  // ===== 페이지 전환"));
 function reload(sessionStorage=storage){
  const fresh={...ctx,sessionStorage,courseDataAvailable:false,courseDataState:'loading'};
  fresh.showPage=()=>fresh.renderWalkReference();vm.createContext(fresh);

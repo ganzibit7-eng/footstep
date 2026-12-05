@@ -7,6 +7,12 @@ exclude:
   - tests
   - supabase
   - infrastructure
+  # Retired personal route capture and journal clients.
+  - "index .html"
+  - hero-park-preview.html
+  - walk-tracker.js
+  - walk-calendar.js
+  - mong-calendar.css
   # Monetization is paused. Keep past configuration in the repository only.
   - assets/advertising
   - advertising.css

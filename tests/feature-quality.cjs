@@ -3,7 +3,7 @@ const html=fs.readFileSync(require.resolve('../index.html'),'utf8');
 const slice=(start,end)=>html.slice(html.indexOf(start),html.indexOf(end,html.indexOf(start)));
 const elements=new Map(),storage=new Map(),messages=[];
 function element(id){if(!elements.has(id))elements.set(id,{hidden:false,textContent:'',innerHTML:'',value:'좋은 산책길',files:[],disabled:false,style:{},listeners:{},dataset:{},setAttribute(){},removeAttribute(){},querySelector(){return null;},addEventListener(type,fn){this.listeners[type]=fn;}});return elements.get(id);}
-const context={navigator:{onLine:true},walkDraftOwner:null,myDeviceId:null,myNickname:'테스트',console:{error(){}},
+const context={navigator:{onLine:true},myDeviceId:null,myNickname:'테스트',console:{error(){}},
   localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
   document:{getElementById:element},toast:s=>messages.push(s),confirm:()=>true,openNickModal(){},
   updateDetailFavorite(){},renderGrid(){},loadNearbyRecommendations(){},renderHomeGpsPreview(){},renderPopularCourses(){}};
@@ -52,18 +52,5 @@ const saved=()=>Array.from(vm.runInContext('[...favoriteIds]',context));
   await form.listeners.submit({preventDefault(){},target:form});
   assert.equal(submitted,0,'attachment failure must not publish a photo-less review');assert.equal(button.disabled,false);
   assert.equal(element('review-text').value,'좋은 산책길','failed upload must preserve input');
-  const historyElements=new Map();let historyReply,historyMood;
-  const history={Date,Number,console:{error(){}},myNickname:'A',myDeviceId:'A',
-    formatDuration:n=>String(n),updateTodayMood:data=>{historyMood=data;},
-    WalkCalendar:{mount:()=>({refresh(){}})},
-    document:{body:{append(){}},getElementById:id=>{if(!historyElements.has(id))historyElements.set(id,{innerHTML:'',style:{},children:[],addEventListener(){},append(x){this.children.push(x);}});return historyElements.get(id);},createElement:()=>({setAttribute(){},addEventListener(){},close(){},replaceChildren(){}})},
-    sb:{from(){const q={select(){return q;},eq(){return q;},order(){return q;},limit(){return q;},gte(){return q;},then(fn){return Promise.resolve(historyReply).then(fn);}};return q;}}};
-  vm.createContext(history);vm.runInContext(slice('  let walksRenderVersion','  // ===== 오늘의 산책'),history);
-  historyReply={data:Array.from({length:11},(_,i)=>({created_at:'2026-10-03',distance_km:1,duration_sec:60,estimated_steps:100,stride_cm:70})),error:null};
-  await history.loadMyWalks();assert.equal(historyElements.get('my-walks-list').children.length,1,'older records must remain accessible');
-  historyReply={error:{message:'offline'}};await history.loadMyWalks();assert.match(historyElements.get('my-walks-list').innerHTML,/새로고침/);
-  let historyResolve;historyReply=new Promise(r=>historyResolve=r);const oldRequest=history.loadMyWalks();
-  history.myDeviceId='B';historyResolve({data:[{created_at:'2026-10-03',distance_km:999,duration_sec:60}],error:null});await oldRequest;
-  assert.ok(!historyElements.get('my-walks-list').innerHTML.includes('999'),'prior account history must not render after identity changes');
   console.log('PASS: favorite isolation, rollback, stale responses, delete results, search failures, duplicate helpful actions, attachment failure preservation.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
