@@ -3,6 +3,19 @@ const root=path.resolve(__dirname,'..'),Evidence=require('../place-evidence.js')
 const records=JSON.parse(fs.readFileSync(path.join(root,'place-evidence.js'),'utf8').match(/const records=(\[[\s\S]*?\]);\r?\n/)[1]);
 const transferred=new Set(JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync(path.join(root,'docs/detail-editorial-20261025/gallery-transfer.json.gz')))).objects.map(x=>'/'+x.key));
 const coverage=JSON.parse(fs.readFileSync(path.join(root,'docs/nationwide-expansion-20261020e/summary.json')));
+test('Yangji campsite uses the verified GoCamping number for every contact and the call action',()=>{
+ const record=records.find(r=>r.id==='gocamping_2080');
+ const phone='0507-1370-3130';
+ assert.equal(Evidence.camping(record).facts['문의처'],phone);
+ assert.equal(Evidence.visit(record).phone,phone);
+ assert.equal(Evidence.visit(record).rows.find(r=>r.label==='문의처').value,phone);
+ assert.equal(Conditions.get(record).find(r=>r.label==='문의').value,phone);
+ const html=fs.readFileSync(path.join(root,'places',record.id,'index.html'),'utf8');
+ assert.match(html,/href="tel:050713703130"/);
+ assert(html.includes(phone));
+ assert(html.includes('한국관광공사 고캠핑 문의처'));
+ assert.doesNotMatch(html,/010[- ]?9506[- ]?3130|0507[- ]?1372[- ]?3130/);
+});
 test('Dongnae Bistro publishes the corrected entrance and evening-only schedule',()=>{
  const id='mfds_20261111_9b209c159c51fd0501';
  const html=fs.readFileSync(path.join(root,'places',id,'index.html'),'utf8');
