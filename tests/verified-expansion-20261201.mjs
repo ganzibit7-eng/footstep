@@ -59,7 +59,9 @@ test('release is a one-to-one expansion of the verified course and facility mani
   assert.equal(walks.publicBefore,batch.baseline.courses);
   assert.equal(walks.publicAfter,batch.baseline.courses+batch.courses.length);
   assert.equal(counts.courses,walks.publicAfter);
-  assert.equal(counts.facilities,batch.baseline.facilities+batch.facilities.length);
+  // The December 15 owner correction withdrew a venue published before both expansions.
+  const withdrawals=release==='20261204'?1:0;
+  assert.equal(counts.facilities,batch.baseline.facilities+batch.facilities.length-withdrawals);
   assert.deepEqual(batch.courses,walks.courses);
   assert.deepEqual(new Set(courseProof.keys()),new Set(byId(batch.courses).keys()));
   assert.deepEqual(new Set(placeProof.keys()),new Set(byId(batch.facilities).keys()));

@@ -45,3 +45,11 @@ test('only the active immutable search snapshots remain publicly readable',()=>{
  assert.equal(snapshots.length,active.size-1);
  for(const name of snapshots)assert(active.has(name),'unreferenced search snapshot '+name);
 });
+
+test('Dalbitsae Bakery Cafe is excluded from the public catalog',()=>{
+ const id='kto_new_20261020_2830203';
+ assert(require('../facility-info.js').isExcluded(id));
+ assert(!fs.existsSync('places/'+id+'/index.html'));
+ assert(!fs.readFileSync('sitemap.xml','utf8').includes('/places/'+id+'/'));
+ assert(!require('./search-records.cjs')().some(row=>row.path==='/places/'+id+'/'));
+});

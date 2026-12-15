@@ -44,7 +44,11 @@ test('home content and all search records stay intact after approved home remova
  // Export behavior and real session invalidation are covered by private-export.cjs.
  // A hash keeps this protection valid in Actions' shallow checkout as well.
  const publishedHome=normalize(fs.readFileSync('index.html','utf8'));
- const h=publishedHome.replace(/(    const address=course\?CourseAddresses.get\(item\)[\s\S]*?)(?=  function pawIcon\()/,mapResultBeforeRouteReview).replace(/    const routeRecord=CourseRoutes.get\(c\);[\s\S]*?(?=    document.getElementById\('modal-address'\))/,detailLabelBeforeRouteReview).replace(/    \/\/ Route mini-map:[\s\S]*?(?=    const currentRouteMap = routeMap;)/,detailMapBeforeRouteReview);
+ // The shared shell filters the withdrawn cafe before sending data to the map.
+ const homeBeforeFacilityExclusion=publishedHome
+  .replace('facility-info.js?v=20261215-place-exclusion','facility-info.js?v=20261003')
+  .replace("fetchAllRows('facilities','created_at').then(rows=>{\n      const data=rows.filter(place=>!FacilityInfo.isExcluded(place.id));","fetchAllRows('facilities','created_at').then(data=>{");
+ const h=homeBeforeFacilityExclusion.replace(/(    const address=course\?CourseAddresses.get\(item\)[\s\S]*?)(?=  function pawIcon\()/,mapResultBeforeRouteReview).replace(/    const routeRecord=CourseRoutes.get\(c\);[\s\S]*?(?=    document.getElementById\('modal-address'\))/,detailLabelBeforeRouteReview).replace(/    \/\/ Route mini-map:[\s\S]*?(?=    const currentRouteMap = routeMap;)/,detailMapBeforeRouteReview);
  const readJSON=file=>JSON.parse(fs.readFileSync(file,'utf8'));
  const audit='docs/pet-access-full-20261111/';
  const precedingCacheVersions={
