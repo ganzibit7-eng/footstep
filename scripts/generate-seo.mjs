@@ -768,8 +768,9 @@ for (const venue of [...followupReview.holds,...secondFollowupReview.holds]) hel
 const heldByTable = new Map([['courses',new Set(petAccessReview.courses)],['facilities',heldPlaceIds]]);
 for (const group of groups) {
   const heldIds = heldByTable.get(group.type.table);
-  if (heldIds) group.items = group.items.filter(item => !heldIds.has(item.id));
-  if (group.type.table === 'facilities') group.items = group.items.filter(item => !FacilityInfo.isExcluded(item.id));
+  if (heldIds) group.items = group.items.filter(item =>
+    !heldIds.has(item.id) && (group.type.table !== 'facilities' || !FacilityInfo.isExcluded(item.id))
+  );
 }
 for(const group of groups) if(group.type.table==='courses') group.items=group.items.map(item=>({...item,address:CourseAddresses.get(item)?.address||'',addressPoint:CourseAddresses.get(item)?.point||''}));
 for(const group of groups) if(['facilities','bins'].includes(group.type.table)) group.items=group.items.map(item=>({...item,address:addressFor(item)}));
