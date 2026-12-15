@@ -7,7 +7,7 @@ const elements=new Map();function el(id){if(!elements.has(id))elements.set(id,{t
 const document={getElementById:el,querySelector:el};
 async function home(){
  const reads={},saved=[],countOnly=deferred(),counts=[{id:'open'},{id:'hidden'}];let grid=0;
- const ctx={document,localStorage:{getItem:()=>JSON.stringify({courses:205,facilities:412,at:Date.now()}),setItem:(_,v)=>saved.push(JSON.parse(v))},Date,
+ const ctx={document,FacilityInfo:require('../facility-info.js'),localStorage:{getItem:()=>JSON.stringify({courses:205,facilities:412,at:Date.now()}),setItem:(_,v)=>saved.push(JSON.parse(v))},Date,
  courses:[],bins:[],facilities:[],reviews:{},profilesMap:{},courseBoosts:{},reports:{},myDeviceId:null,
  allCourses:()=>ctx.courses,isHidden:(_,id)=>id==='hidden',rowToCourse:x=>x,rowToBin:x=>x,
  fetchAllRows:table=>{reads[table]=deferred();return reads[table].promise;},renderGrid:()=>grid++,renderWalkReference(){},renderAll(){ctx.renderStats();},toast(){},console:{error(){}},isAdminUser:()=>false,
@@ -31,7 +31,7 @@ async function home(){
  reads.courses.resolve(counts);reads.bins.resolve([]);reads.reviews.resolve([{course_id:'open',id:'review',text:'preserved'}]);await deferredHome;
  assert.equal(ctx.reviews.open[0].text,'preserved','Deferred facility slot must not overwrite review data');
  const first=ctx.ensureFacilityData(true);assert.notEqual(reads.facilities,previousFacilityRead);assert.equal(ctx.ensureFacilityData(),first,'Concurrent consumers share the full request');
- reads.facilities.resolve([{status:'approved'}]);await first;assert.equal(ctx.facilities.length,1);assert.equal(vm.runInContext('facilityDataAvailable',ctx),true);
+ reads.facilities.resolve([{id:'public',status:'approved'},{id:'kto_new_20261020_2830203',status:'approved'}]);await first;assert.deepEqual(Array.from(ctx.facilities,row=>row.id),['public']);assert.equal(vm.runInContext('facilityDataAvailable',ctx),true);
  await ctx.ensureFacilityData();assert.equal(ctx.facilities.length,1);
  assert(!html.includes('seedIfNeeded().then(loadData)'));
 }
