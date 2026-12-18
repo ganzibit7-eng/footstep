@@ -19,4 +19,9 @@ test('헤세의 정원 운영자 정정과 원본 사진 유지',()=>{
   for(const expected of ['레스토랑 헤세, 카페 헤세 야외테라스에서 동반식사 가능','031-877-5122','031-877-5177','19:30','20:30','20:00','18:00','19:00','호국로550번길 107','https://www.hessegarden.com'])assert.ok(rendered.includes(expected),expected);
   assert.doesNotMatch(rendered,/카페휘바|그릴휘바|031-877-5111|cafehyvaa/);
  }
+ const closures='카페 헤세·레스토랑 헤세: 설날 및 추석 전날과 당일 휴무 · 네이처독: 매월 첫째 주 월요일 및 설날·추석 전날과 당일 휴무';
+ assert.equal(evidence.visit(corrected).rows.find(row=>row.label==='쉬는 날').value,closures);
+ const page=fs.readFileSync(require.resolve('../places/'+id+'/index.html'),'utf8');
+ assert.ok(page.includes(closures));
+ assert.doesNotMatch(page,/연중무휴/);
 });
