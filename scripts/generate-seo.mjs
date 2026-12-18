@@ -18,7 +18,7 @@ import {refinePlaceDetail} from './refine-place-details.mjs';
 import FacilityInfo from '../facility-info.js';
 import PlaceConditions from '../place-conditions.js';
 import PlacePhotos from '../place-photos.js';
-import PlaceEvidence from '../place-evidence.js';
+const PlaceEvidence=PlaceConditions.evidence;
 import BinInfo from '../bin-info.js';
 import CourseInfo from '../course-info.js';
 import CourseAddresses from '../course-addresses.js';
@@ -64,7 +64,7 @@ const safeSegment = (value) => String(value).replace(/[^a-zA-Z0-9_-]/g, '-');
 const compact = (value = '') => String(value ?? '').replace(/\s+/g, ' ').trim();
 const shortDescription = (item, type) => {
   const operator=type.table==='facilities'&&PlaceEvidence.operator(item);
-  if(operator)return shortSnippet(item.name+' · '+item.address+' · '+operator.pet.acmpyTypeCd+' · 영업시간·주차·예약 안내.');
+  if(operator)return shortSnippet(item.name+' · '+item.address+' · '+(operator.notes?.excerpt||operator.pet.acmpyTypeCd+' · 영업시간·주차·예약 안내.'));
   if(type.table==='facilities'&&PlaceEvidence.caution(item))return shortSnippet(`${item.name}. ${PlaceEvidence.caution(item).summary}. ${item.address||''}. 동반 가능 여부와 세부 조건은 방문 전 운영기관에 확인하세요.`);
   if(type.table==='courses' && (item.tags||[]).includes('동반 확인 필요')) return `${item.name}. 반려견 동반 조건 미확인. 공식 GPX 걷기 경로 ${item.distance||''}. 방문 전 운영기관에 동반 가능 여부와 현장 통제를 확인하세요.`.slice(0,155);
   const detail = snippetDetails([item.address,CourseInfo.cleanDescription(item.description),item.distance]);
@@ -774,6 +774,7 @@ for (const group of groups) {
 }
 for(const group of groups) if(group.type.table==='courses') group.items=group.items.map(item=>({...item,address:CourseAddresses.get(item)?.address||'',addressPoint:CourseAddresses.get(item)?.point||''}));
 for(const group of groups) if(['facilities','bins'].includes(group.type.table)) group.items=group.items.map(item=>({...item,address:addressFor(item)}));
+for(const group of groups) if(group.type.table==='facilities') group.items=group.items.map(item=>PlaceEvidence.correct(item));
 itemsByTable = new Map(groups.map(group=>[group.type.table,group.items]));
 itemMetaByTable = new Map(groups.map(group=>[
   group.type.table,

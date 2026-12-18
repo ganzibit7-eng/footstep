@@ -2,6 +2,7 @@
 (function(root){
   'use strict';
   const SOURCES = {
+    'www.hessegarden.com':'헤세의 정원',
     'www.starfield.co.kr':'스타필드',
     'animal.gg.go.kr':'경기도 동물보호복지플랫폼',
     "home.ehyundai.com":"현대백화점",
@@ -63,7 +64,7 @@
   }
   function provider(description){const url=sourceURL(description);return url?SOURCES[new URL(url).hostname]:'';}
   function cleanDescription(description){
-    const raw=String(description||'');
+    const raw=String(root.PlaceConditions?.correctDescription?.(description)||description||'');
     return sourceURL(raw)?raw.replace(/\s*(?:·\s*)?(?:공식안내|확인일|공식소요|공식지도|위치출처):[\s\S]*$/,'').trim():raw;
   }
   function officialMinutes(description){

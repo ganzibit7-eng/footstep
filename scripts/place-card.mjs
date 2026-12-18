@@ -1,5 +1,5 @@
 import Photos from '../place-photos.js';import Courses from '../course-photos.js';
-import Conditions from '../place-conditions.js';import Evidence from '../place-evidence.js';
+import Conditions from '../place-conditions.js';const Evidence=Conditions.evidence;
 import CourseInfo from '../course-info.js';import Presentation from '../place-presentation.js';
 import Media from '../card-media.js';
 import {factLabel} from './detail-reliability.mjs';

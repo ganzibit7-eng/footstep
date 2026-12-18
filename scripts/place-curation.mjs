@@ -1,6 +1,6 @@
 import Photos from '../place-photos.js';
 import Conditions from '../place-conditions.js';
-import Evidence from '../place-evidence.js';
+const Evidence=Conditions.evidence;
 import {petHighlights} from './pet-highlights.mjs';
 import {officialSource} from './detail-trust.mjs';
 import {cardRecord,renderPlaceCard,esc} from './place-card.mjs';
