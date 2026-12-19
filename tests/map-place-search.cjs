@@ -17,7 +17,19 @@ ctx.facilityDataState='loading';ctx.renderFacilityMap();assert.match(count.textC
 ctx.facilityDataState='error';ctx.renderFacilityMap();assert.match(count.textContent,/이전 정보 표시/);
 assert.match(ctx.registeredFacilityStatus('ready',true,0,true),/검색 조건/);
 assert.equal(removed,5,'Each place update clears only its own layer');
+let ready=false;
+ctx.mapExplorer={clear(){}};
+ctx.PlacePhotos={ready:()=>ready,figure:()=>''};
+ctx.PlaceConditions.summary=()=>ready?'확인된 동반 안내':'미확인 · 방문 전 문의';
+ctx.renderFacilityMap();
+const before=markers;
+ready=true;
+ctx.renderFacilityMap();
+assert.equal(markers,before+1,'delayed evidence updates the existing popup even if the facility rows did not change');
+assert.match(popups.at(-1),/확인된 동반 안내/);
+ctx.renderFacilityMap();
+assert.equal(markers,before+1,'an unchanged ready state does not rebuild markers');
 console.log('PASS: missing/out-of-range coordinates, multiword matching, hidden/category filters, initial loading/error, retained stale data and isolated place layer updates.');
 
-assert(popups.every(html=>html.includes("미확인 · 방문 전 문의")&&html.includes("전체 조건 · 미확인")&&html.includes("map-popup-details")),"popup must preserve uncertainty and full conditions behind its disclosure");
+assert(popups.slice(0,before).every(html=>html.includes("미확인 · 방문 전 문의")&&html.includes("전체 조건 · 미확인")&&html.includes("map-popup-details")),"popup must preserve uncertainty and full conditions behind its disclosure");
 assert(popups.every(html=>(html.match(/동반 조건·상세 안내 ↗/g)||[]).length===1),"single clear detail destination");

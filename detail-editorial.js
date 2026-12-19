@@ -51,7 +51,7 @@
    const visit=[];
    for(const item of page.querySelectorAll('#detail-visit .detail-feature,#detail-visit .detail-guidance > li')){
     const label=text(item.querySelector(':scope > span'));
-    if(/^(운영시간|영업시간|입실 시간|퇴실 시간|문의처|연락처|전화번호|대표 전화|문의 전화|전화|문의)$/.test(label))visit.push(text(item));
+    if(/^(운영시간|영업시간|운영일|운영기간|쉬는 날|휴무일|주문 마감|예약방법|예약|입실 시간|퇴실 시간|문의처|연락처|전화번호|대표 전화|문의 전화|전화|문의|상세 위치|주차)$/.test(label))visit.push(text(item));
    }
    if(visit.length)lines.push('', ...new Set(visit));
    const dates=[...page.querySelectorAll('#detail-sources .detail-proof-dates > div')].map(row=>[text(row.querySelector('dt')),text(row.querySelector('dd'))].filter(Boolean).join(' ')).filter(Boolean);
@@ -85,7 +85,21 @@
  const message=(value,error=false)=>{status.textContent=value;status.dataset.state=error?'error':'success';};
  async function action(button,work){if(button.disabled)return;button.disabled=true;button.setAttribute('aria-busy','true');try{await work();}finally{button.disabled=false;button.removeAttribute('aria-busy');}}
  page.querySelectorAll('[data-copy-address]').forEach(button=>button.addEventListener('click',()=>action(button,async()=>{
-  try{if(!navigator.clipboard||!window.isSecureContext)throw Error();await navigator.clipboard.writeText(button.dataset.copyAddress);message('주소를 복사했습니다.');}catch{message('자동 복사가 어려워요. 위 주소를 선택해 복사해 주세요.',true);}
+  // Older pages used the combined location/category row as the copy value.
+  const address=button.dataset.copyAddress.trim().replace(/ · (?:식당카페|식당·카페|숙소|캠핑|공원관광|공원·관광|쇼핑)$/, '');
+  if(!address){message('복사할 주소가 없습니다.',true);return;}
+  try{
+   if(!window.isSecureContext||!navigator.clipboard?.writeText)throw Error();
+   await navigator.clipboard.writeText(address);
+   message('주소를 복사했습니다.');
+  }catch{
+   message('아래 주소를 선택해 복사해 주세요.');
+   const field=document.createElement('textarea');
+   field.readOnly=true;field.rows=2;field.value=address;
+   field.setAttribute('aria-label','직접 복사할 주소');
+   field.style.cssText='display:block;box-sizing:border-box;width:100%;font:inherit;font-size:1rem';
+   status.append(field);field.focus();field.select();
+  }
  })));
  const shareButton=page.querySelector('[data-detail-share]');
  // Promote the existing control: no duplicate button or additional tracking.
@@ -123,6 +137,15 @@
   const browsePath=/^\/(?:$|discover\.html$|(?:places|courses|bins|pet-care|pet-life|with-dog|guides|weekend|dog-walks)\/)/;
   if(originPage.origin===location.origin&&browsePath.test(originPage.pathname)){
    back.href=originPage.pathname+originPage.search+originPage.hash;
+   const path=originPage.pathname;
+   if(path==='/')back.textContent='← 홈으로';
+   else if(path==='/discover.html')back.textContent='← 검색으로';
+   else if(/^\/courses\/[^/]+\/$/.test(path))back.textContent='← 이전 코스로';
+   else if(/^\/(?:places\/[^/]+_[^/]+|pet-care\/places\/[^/]+)\/$/.test(path))back.textContent='← 이전 장소로';
+   else if(/^\/bins\/[^/]+\/$/.test(path))back.textContent='← 편의시설로';
+   else if(/^\/(?:guides|weekend)\//.test(path))back.textContent='← 가이드로';
+   else if(/^\/with-dog\//.test(path))back.textContent='← 지역 안내로';
+   else back.textContent='← 목록으로';
    back.addEventListener('click',event=>{
     if(event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||history.length<2)return;
     event.preventDefault();

@@ -6,6 +6,7 @@ import {createRequire} from 'node:module';
 const require = createRequire(import.meta.url);
 const read = path => readFileSync(path,'utf8');
 const review = require('../data/pet-access-review-holds-20261111.json');
+const {isExcluded} = require('../facility-info.js');
 const counts = require('../data/public-counts.json');
 const decisions = read('docs/pet-access-full-20261111/decisions.jsonl').trim().split('\n').map(row=>JSON.parse(row));
 const laterPlaces = require('../docs/expansion-20261112/proof.json').places;
@@ -30,19 +31,26 @@ test('every reviewed course and place is accounted for across publication and se
  const home = read('index.html');
  const featured = new Set([...home.matchAll(/data-place-id="([^"]+)"/g)].map(match=>match[1]));
  const booking = new Set(require('../trip-stays.json').map(row=>row.id));
+ const withdrawn = [];
  for (const row of decisions) {
-  const published = row.status==='keep';
+  const approved = row.status==='keep';
+  if (approved) assert.match(row.source,/^https:\/\//,row.id+' evidence');
+  const removed = row.category!=='course' && isExcluded(row.id);
+  if (approved && removed) withdrawn.push([row.id,row.name]);
+  const published = approved && !removed;
   const path = pathFor(row);
   assert.equal(paths.has(path),published,row.id+' search');
   assert.equal(sitemap.has(path),published,row.id+' sitemap');
   assert.equal(existsSync('.'+path+'index.html'),published,row.id+' detail');
-  if (published) {
-   assert.match(row.source,/^https:\/\//,row.id+' evidence');
-  } else {
+  if (!published) {
    assert(!featured.has(row.id),row.id+' featured');
    assert(!booking.has(row.id),row.id+' booking');
   }
  }
+ // A later operator correction supersedes the original approval. Require an
+ // explicit record for any change to the previously approved population.
+ // See docs/dalbitsae-correction-20261215.md (operator prohibits pets).
+ assert.deepEqual(withdrawn,[['kto_new_20261020_2830203','달빛새 베이커리앤카페']]);
  assert.deepEqual(review.courses,decisions.filter(r=>r.category==='course'&&r.status!=='keep').map(r=>r.id).sort());
  assert.deepEqual(review.facilities,decisions.filter(r=>r.category!=='course'&&r.status!=='keep').map(r=>r.id).sort());
  assert.equal(expansion.baseline.courses,review.reviewed.courses-review.courses.length+laterCourses.length);

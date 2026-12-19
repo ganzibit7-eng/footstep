@@ -1,3 +1,5 @@
+.discovery-page .discovery-header .brand:has(img)::before{content:none}
+.discovery-page .discovery-header .brand img{display:block;border-radius:6px}
 .discovery-page #place-active-filters{display:flex;flex-wrap:wrap;gap:8px;min-height:0}
 .discovery-page #place-active-filters .directory-filter-chip{min-height:44px;padding:8px 12px;border:1px solid var(--rp-line,#d1d9cf);border-radius:7px;background:var(--rp-soft,#eef2eb);color:var(--rp-ink,#263d32);font-family:inherit;font-size:14px;font-weight:500;line-height:1.5;cursor:pointer;text-align:left;overflow-wrap:anywhere;max-width:100%}
 .discovery-page #place-active-filters .directory-filter-chip:focus-visible{outline:2px solid #52735a;outline-offset:3px}
@@ -13,6 +15,13 @@
 @media(hover:hover){.discovery-page #place-active-filters .directory-filter-chip:hover{border-color:#8b9e8e;background:var(--rp-paper,#faf9f2)}}
 .discovery-page .directory-course-options{min-width:0;margin:8px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--rp-line,#d1d9cf)}
 .discovery-page .directory-course-options[hidden]{display:none}
+.discovery-page .directory-filter-fields:has(#place-category:disabled){grid-template-columns:repeat(2,minmax(0,1fr))}
+.discovery-page #place-search .search-field:has(#place-category:disabled),
+.discovery-page #place-search .directory-evidence-filter:has(input:disabled),
+.discovery-page #place-search:has(#place-pet-known:disabled) #place-pet-help{display:none}
+.discovery-page #place-search .directory-filter-options>summary{font-size:14px;word-break:keep-all}
+.discovery-page #place-search #place-filter-selection{font-size:13px;line-height:1.5;text-align:right;text-wrap:balance}
+.discovery-page #place-search .directory-course-fields+.directory-evidence-filter{margin-top:8px}
 .discovery-page .directory-course-options legend{padding:0 10px 0 0;font-size:14px;font-weight:600}
 .discovery-page .directory-course-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .discovery-page .directory-course-fields>.search-field{grid-column:auto}

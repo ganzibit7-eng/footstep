@@ -44,6 +44,7 @@ test('every sitemap detail has one category template, valid assets, unique IDs a
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,url+' duplicate IDs');
   for(const asset of ['detail-editorial.css?v='+controlAssetVersion('detail-editorial'),detailScriptAsset(html)])assert(html.includes(asset),url);
   const kind=html.match(/data-detail-kind="([^"]+)"/)[1];counts[kind]=(counts[kind]||0)+1;
+  if(folder==='places')assert.doesNotMatch(html,/data-copy-address="[^"]* · (?:식당카페|식당·카페|숙소|캠핑|공원관광|공원·관광|쇼핑)"/,url);
   const article=html.slice(html.indexOf('<article'),html.indexOf('</article>'));
   if(article.includes('class="detail-gallery"'))assert(!article.includes('place-photo-missing'));
   assert(!html.includes('id="share-detail"'),url+' old duplicate share handler');

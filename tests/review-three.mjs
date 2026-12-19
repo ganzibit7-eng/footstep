@@ -43,12 +43,14 @@ test('successful review and reload retain normal confirmation',async()=>{
 for(const file of ['detail-editorial.js','route-experience.js'])test(file+' returns to the originating search, regional guide or curated list',()=>{
  const origin='https://balzaguk.com',fallback='/discover.html?kind=facilities#find-place';
  const sources=[
-  ['/discover.html?q=광교&sort=relevance#find-place',true],['/with-dog/seoul/',true],
-  ['/guides/incheon-gpx-dog-walks/',true],['/weekend/',true],['/bins/b1/',true],
-  ['/pet-care/',true],['/admin-panel.html',false],['/guides-unrelated/',false],
+  ['/discover.html?q=광교&sort=relevance#find-place',true,'검색으로'],['/with-dog/seoul/',true,'지역 안내로'],
+  ['/guides/incheon-gpx-dog-walks/',true,'가이드로'],['/weekend/',true,'가이드로'],['/bins/b1/',true,'편의시설로'],
+  ['/',true,'홈으로'],['/courses/c361/',true,'이전 코스로'],['/places/gocamping_101217/',true,'이전 장소로'],
+  ['/pet-care/places/test/',true,'이전 장소로'],['/places/regions/seoul/stays/',true,'목록으로'],
+  ['/places/cafes/',true,'목록으로'],['/pet-care/',true,'목록으로'],['/admin-panel.html',false],['/guides-unrelated/',false],
   ['https://example.org/guides/',false],['',false]
  ];
- for(const [source,eligible] of sources){
+ for(const [source,eligible,label] of sources){
   const referrer=source?new URL(source,origin).href:'';
   let handler,backs=0,prevented=0;
   const link={href:fallback,addEventListener:(name,callback)=>{if(name==='click')handler=callback;}};
@@ -59,6 +61,7 @@ for(const file of ['detail-editorial.js','route-experience.js'])test(file+' retu
   });
   const expected=eligible?new URL(referrer):null;
   assert.equal(link.href,expected?expected.pathname+expected.search+expected.hash:fallback,source);
+  assert.equal(link.textContent,eligible?'← '+label:undefined,source);
   const click=(overrides={})=>handler?.({button:0,preventDefault(){prevented++;},...overrides});
   click();
   history.length=3;

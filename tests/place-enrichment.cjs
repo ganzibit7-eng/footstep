@@ -26,7 +26,23 @@ test('all enriched identities are public records; photographs are intact with ri
   }
   if(decemberPhotos.has(r.id)){const proof=decemberPhotos.get(r.id);assert.equal(r.source,proof.source);assert.equal(r.photo?.sha256,proof.photo.sha256);}else if(decemberPolicies.has(r.id)){assert(!r.photo,r.id);}else if(r.photo?.photoKind==='commons-photo'&&r.source===r.photo.source)verifySource(r.photo);else if(r.id==='kto_951e2041-3348-4244-b468-827205d00296')assert.equal(r.source,require('../docs/verified-walks-20261111/batch.json').facilityCorrection.source);else if(followupSources.has(r.id))assert.equal(r.source,followupSources.get(r.id));else assert.match(r.source,/^https:\/\/(api\.visitkorea\.or\.kr|gocamping\.or\.kr)\//);
   for(const change of [{name:r.name+' 다른 지점'},{address:r.address+' 다른 주소'},{lat:r.lat+0.01},{lng:r.lng+0.01},{lat:null}])assert.equal(Evidence.get({...r,...change}),null);
-  if(r.pet){pets++;assert.equal(Evidence.conditions({...r,description:r.description+' 변경'}),null);const rows=Conditions.get(r).map(x=>x.value).join('\n');for(const key of ['acmpyTypeCd','acmpyPsblCpam','acmpyNeedMtr','etcAcmpyInfo','relaPosesFclty','relaAcdntRiskMtr','relaFrnshPrdlst','relaPurcPrdlst','relaRntlPrdlst']){const value=r.pet[key];if(value&&value.trim()&&!/<|&/.test(value))assert(rows.includes(value.trim()),r.name+' missing '+key);}}
+  if(r.pet){
+   pets++;
+   const changed={...r,description:r.description+' 변경'};
+   assert.deepEqual(Evidence.conditions(r),r.pet);
+   assert.equal(Evidence.conditions(changed),null);
+   assert.equal(Conditions.evidence.conditions(changed),null);
+   // The operator corrected only the two terrace names in the tourism office's pet rules.
+   const expected=r.id==='kto_98af05fe-90f1-44ec-8505-65eea292533f'
+    ? {...r.pet,etcAcmpyInfo:r.pet.etcAcmpyInfo.replace('그릴휘바, 카페휘바','레스토랑 헤세, 카페 헤세')}
+    : r.pet;
+   assert.deepEqual(Conditions.evidence.conditions(r),expected,r.name);
+   const rows=Conditions.get(r).map(x=>x.value).join('\n');
+   for(const key of ['acmpyTypeCd','acmpyPsblCpam','acmpyNeedMtr','etcAcmpyInfo','relaPosesFclty','relaAcdntRiskMtr','relaFrnshPrdlst','relaPurcPrdlst','relaRntlPrdlst']){
+    const value=expected[key];
+    if(value&&value.trim()&&!/<|&/.test(value))assert(rows.includes(value.trim()),r.name+' missing '+key);
+   }
+  }
   if(r.photo){photos++;const p=Photos.get(r);assert(p.noCrop);assert(p.width>=150&&p.height>=150);verifySource(p);assert(p.source&&p.author);verifyOriginal(p);const html=Photos.figure(r);assert.match(html,/object-fit:contain/);assert.match(html,/이용 조건/);assert(!html.includes('undefined'));}
  }
  const added=require('../docs/expansion-20261111/batch.json');
@@ -65,6 +81,29 @@ test('small-dog restriction, extra conditions and unknowns do not imply permissi
  const small=Conditions.get({description:'한국관광공사 고캠핑 반려동물 출입 안내: 소형견만 가능 · 문의처: 010-1234-5678'});assert.match(small[1].value,/소형견만 가능/);assert.equal(small[3].value,'010-1234-5678');assert(small.some(x=>x.label==='실내·객실 출입'&&x.value.includes('미확인')));
  const complex=Conditions.get({description:'일부 구역 동반 가능 · 동반가능동물: 10kg 미만 소형견 · 동반 관련 상세정보: 실내 불가, 테라스만 가능 · 동반시 필요사항: 이동장 · 구비시설: 안전문 · 사고 대비사항: 응급키트 · 비치 품목: 물그릇 · 구매 품목: 간식 · 렌탈 품목: 유모차'});for(const value of ['10kg 미만','실내 불가','테라스만 가능','안전문','응급키트','물그릇','간식','유모차'])assert(complex.some(x=>x.value.includes(value)),value);
  assert(Conditions.get({description:'카페'}).every(x=>x.value.includes('미확인')));assert(!Conditions.panel({description:'동반 가능 <script>alert(1)</script> · 동반 관련 상세정보: <img onerror=x>'}).includes('<script>'));
+});
+test('map panels use the full evidence registry even when it arrives after the conditions script',()=>{
+ const browser=vm.createContext({URL});
+ vm.runInContext(fs.readFileSync(path.join(root,'place-conditions.js'),'utf8'),browser);
+ const map=browser.PlaceConditions, conflict=records.find(r=>r.caution), camp=records.find(r=>r.id==='gocamping_2080');
+ const bistro=JSON.parse(script.match(/const operatorRecords\s*=\s*(\[[\s\S]*?\]);\r?\n/)[1]).find(r=>r.name==='동래이층');
+ const garden=records.find(r=>r.id==='kto_98af05fe-90f1-44ec-8505-65eea292533f');
+ assert.equal(map.visitPanel(bistro),'');
+ assert.match(map.panel(garden),/레스토랑 헤세, 카페 헤세/);
+ browser.PlaceEvidence=Evidence;
+ for(const method of Object.keys(Evidence)){
+  const record=[bistro,...records].find(r=>Evidence[method](r));
+  assert(record,method);
+  assert.equal(map.evidence[method](record),Evidence[method](record),method);
+ }
+ assert.match(map.panel(conflict),/role="note"/);
+ assert.match(map.panel(bistro),/월~토 17:00~24:00/);
+ assert.match(map.panel(camp),/0507-1370-3130/);
+ assert.doesNotMatch(map.panel(garden),/카페휘바|그릴휘바|연중무휴|031-877-5111/);
+ for(const r of [conflict,bistro,camp,garden]){
+  assert.equal(map.panel(r),Conditions.panel(r));
+  assert.equal(map.visitPanel({...r,address:r.address+' 다른 주소'}),'');
+ }
 });
 test('home loads photo registry only on place demand; database and auth state do not depend on photo loading',async()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert(!/<script[^>]*src=["'][^"']*place-evidence\.js/.test(html));assert(html.includes('PlacePhotos.load().then('));assert(html.includes('.catch(()=>{});'));

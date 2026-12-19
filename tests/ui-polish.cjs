@@ -17,10 +17,10 @@ class Node{
 function directory(mobile=false,setup={}){
  const nodes={};for(const id of ['place-data','place-search','place-query','place-kind','place-region','place-category','place-results','place-count','place-more','place-sort','discovery-title','place-clear'])nodes[id]=new Node();
  nodes['place-filter-options']=new Node('details');nodes['place-filter-options'].open=true;nodes['place-filter-selection']=new Node();
- for(const id of ['place-course-options','place-duration','place-difficulty'])nodes[id]=new Node();
+ for(const id of ['place-course-options','place-duration','place-difficulty','place-photo','place-gpx'])nodes[id]=new Node();
  const data=setup.rows||Array.from({length:45},(_,i)=>({name:'카페 '+i,path:'/places/'+i+'/',kind:'facilities',region:'서울',info:'서울 주소 · 식당카페',conditions:'미확인'}));
  data[0].photo={src:'/photo.jpg',width:940,height:625,source:'https://example.com/source',author:'제공기관',licenseScope:'사진만 해당 라이선스 적용',caption:'원본 표시 안내',checked:'2026-10-26',licenseUrl:'https://example.com/license'};
- nodes['place-data'].textContent=JSON.stringify(setup.remote?{version:1,src:'/assets/search-data/discover.json?v=0123456789abcdef',count:data.length,regions:['서울']}:data);nodes['place-count'].parentElement=new Node();
+ nodes['place-data'].textContent=JSON.stringify(setup.remote?{version:1,src:'/assets/search-data/discover.json?v=0123456789abcdef',count:data.length,regions:['서울'],officialGpx:setup.gpx}:data);nodes['place-count'].parentElement=new Node();
  for(const [id,values]of Object.entries({'place-kind':['','facilities','courses','bins'],'place-region':[''],'place-category':['','식당카페','숙소'],'place-sort':['photos','name','registered'],'place-duration':['','30','60','120','over120'],'place-difficulty':['','쉬움','보통','어려움']}))for(const value of values){const option=new Node('option');option.value=value;option.textContent=value;nodes[id].append(option);}
  nodes['place-sort'].value='photos';
  const history={state:{preserve:'yes'},replaceState(state,_,url){this.state=state;this.url=url;}};
@@ -49,6 +49,31 @@ test('directory more preserves existing cards and photos, focuses next result, a
 });
 
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
+test('search cards preserve parking time limits when separating run-on fee labels',()=>{
+ const facts=[{label:'주차',value:'가능요금 (3시간 무료)'},{label:'주차',value:'유료 · 매장 문의'}];
+ const {nodes}=directory(true,{rows:[{name:'검사',path:'/places/one/',kind:'facilities',info:'서울 · 식당카페',facts}]});
+ const groups=nodes['place-results'].querySelector('.premium-card-facts').children;
+ assert.deepEqual(groups.map(g=>g.children[1].textContent),['가능 · 3시간 무료','유료 · 매장 문의']);
+ assert.equal(facts[0].value,'가능요금 (3시간 무료)');
+});
+test('photos and GPX filters reopen, share, combine and clear without dropping ordinary results',async()=>{
+ const rows=['courses','courses','courses','facilities'].map((kind,i)=>({kind,name:'산책 '+i,region:'서울',path:'/'+(kind==='courses'?'courses':'places')+'/p'+i+'/',info:'서울'}));
+ let share;
+ const d=directory(true,{rows,search:'?kind=courses&gpx=yes&photo=yes',remote:true,gpx:[rows[0].path,rows[1].path],fetch:async data=>({ok:true,json:async()=>data}),share:async data=>{share=new URL(data.url);return {state:'copied'};}});
+ await settle();
+ const n=d.nodes,paths=()=>n['place-results'].children.map(x=>x.attrs['data-card-source']);
+ assert.deepEqual(paths(),[rows[0].path]);
+ await n['place-share-search'].listeners.click();
+ assert.deepEqual(Object.fromEntries(share.searchParams),{kind:'courses',photo:'yes',gpx:'yes'});
+ n['place-photo'].checked=false;n['place-photo'].listeners.change();
+ assert.deepEqual(paths(),[rows[0].path,rows[1].path]);
+ n['place-kind'].value='facilities';n['place-kind'].listeners.change();
+ assert.equal(n['place-gpx'].checked,false);assert(!d.history.url.includes('gpx='));
+ assert.deepEqual(paths(),[rows[3].path]);
+ n['place-kind'].value='';n['place-photo'].checked=true;n['place-photo'].listeners.change();
+ assert.deepEqual(paths(),[rows[0].path]);
+ n['place-clear'].click();assert.equal(n['place-photo'].checked,false);assert.equal(d.history.url,'/discover.html');
+});
 test('directory shares only applied public criteria, reopening the same results without paging or unrelated URL data',async()=>{
  let link;const {nodes,history}=directory(false,{search:'?kind=facilities&category=식당카페&region=서울&pet=known&sort=name&shown=40&utm_source=test&account=private#section',share:async data=>{link=new URL(data.url);return {state:'copied'};}});
  const button=nodes['place-share-search'];assert.equal(button.parentElement.hidden,false);

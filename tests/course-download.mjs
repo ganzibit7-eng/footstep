@@ -9,6 +9,8 @@ const pattern = /<a class="detail-button" data-official-gpx-download href="([^"]
 
 test('public course file links bind to the approved source and complete ordered geometry', () => {
   let courses = 0, downloads = 0, held = 0;
+  const directory=JSON.parse(get('discover.html').match(/id="place-data">([\s\S]*?)<\/script>/)[1]);
+  const published=[];
   for (const entry of readdirSync(new URL('../courses/', import.meta.url))) {
     const file = 'courses/' + entry + '/index.html';
     if (!existsSync(new URL('../' + file, import.meta.url))) continue;
@@ -28,6 +30,7 @@ test('public course file links bind to the approved source and complete ordered 
       assert.match(link.searchParams.get('filePath'), /\.gpx$/i);
       assert.match(row.fileSha256, /^[a-f\d]{64}$/);
       downloads++;
+      published.push('/courses/'+entry+'/');
     } else {
       assert.equal(links.length, 0, entry);
       if (row?.difference) {
@@ -40,6 +43,7 @@ test('public course file links bind to the approved source and complete ordered 
   assert.equal(downloads, Object.values(review.routes).filter(row => row.download).length);
   assert.equal(held, Object.values(review.routes).filter(row => row.difference).length);
   assert.ok(downloads > 0);
+  assert.deepEqual(directory.officialGpx.slice().sort(),published.sort(),'the GPX filter lists only enabled, verified downloads');
 });
 
 test('removed, revised, partial, proposed or differently bound tracks do not retain a stale link', () => {

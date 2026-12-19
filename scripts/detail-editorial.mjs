@@ -15,8 +15,8 @@ export const detailPhotoURL=src=>placePhotos.url(src);
 
 export const DETAIL_VERSION=CONTROL_VERSION;
 export const DETAIL_SCRIPT_VERSION='20261110-return';
-export const detailScriptVersion=html=>html.includes('data-pedestrian-review="1"')?'20261113-pedestrian':html.includes('id="detail-route-data"')?'20261110-return':DETAIL_SCRIPT_VERSION;
-export const detailScriptAsset=html=>html.includes('id="detail-route-data"')?'route-experience.js?v='+detailScriptVersion(html):'detail-editorial.js?v='+DETAIL_SCRIPT_VERSION;
+export const detailScriptVersion=html=>html.includes('data-pedestrian-review="1"')?'20261113-pedestrian':html.includes('id="detail-route-data"')?'20261110-return':/data-detail-kind="(?:dining|stay|camping|park|retail|place)"/.test(html)?'20261220-visit':DETAIL_SCRIPT_VERSION;
+export const detailScriptAsset=html=>(html.includes('id="detail-route-data"')?'route-experience.js':'detail-editorial.js')+'?v='+detailScriptVersion(html);
 export function routeAssets(html){
  html=officialCourseFile(html);
  if(!html.includes('id="detail-route-data"'))return html;
@@ -75,6 +75,8 @@ export function mapEntryAction(action){
  return action.replace(/href="(https:\/\/balzaguk\.com\/\?facility=[^"#]+)"/,'href="$1#map"');
 }
 function actionBar(toolbar,directions,call,address){
+ // Keep floor and unit numbers, dropping only the catalogue category at the end.
+ address=address.replace(/ · (?:식당카페|식당·카페|숙소|캠핑|공원관광|공원·관광|쇼핑)$/, '');
  const actions=[...toolbar.matchAll(/<(a|button)\b[^>]*>[\s\S]*?<\/\1>/g)].map(m=>m[0]);
  const primary=actions.filter(a=>/class="[^"]*place-map|data-place-save=/.test(a)),secondary=actions.filter(a=>!primary.includes(a));
  return '<div class="detail-toolbar"><div class="detail-actions-primary">'+primary.map(mapEntryAction).join('')+directions+call+'</div><details class="detail-actions-secondary"><summary>공유·다른 지도</summary><div>'+secondary.join('')+'<button type="button" class="detail-button" data-detail-share>공유</button>'+(address?'<button type="button" class="detail-button" data-copy-address="'+esc(address)+'">주소 복사</button>':'')+'</div></details></div>';
@@ -390,7 +392,7 @@ export function editorialDetail(html,{relatedIndex=sharedRelatedIndex}={}){
   const directory=html.match(/<nav aria-label="관련 장소 목록"[^>]*>[\s\S]*?<\/nav>/)?.[0];
   if(directory&&!html.includes('class="place-directory"'))html=html.replace(directory,'').replace('</main>','<details class="place-directory"><summary>지역·분류별 장소 더 보기</summary>'+directory+'</details></main>');
  }
- html=routeAssets(html.replace('</body>','<script defer src="/detail-editorial.js?v='+DETAIL_SCRIPT_VERSION+'"></script></body>'));
+ html=routeAssets(html.replace('</body>','<script defer src="/detail-editorial.js?v='+detailScriptVersion(html)+'"></script></body>'));
  html=html.replace(/<script>\s*\(function\(\)\{\s*var button=document\.getElementById\('share-detail'\)[\s\S]*?<\/script>/,'');
  html=relatedCards(html,relatedIndex);
  return cardReliability(detailReliability(html));

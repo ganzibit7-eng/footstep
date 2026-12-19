@@ -46,6 +46,8 @@ test('home content and all search records stay intact after approved home remova
  const publishedHome=normalize(fs.readFileSync('index.html','utf8'));
  // The shared shell filters the withdrawn cafe before sending data to the map.
  const homeBeforeFacilityExclusion=publishedHome
+  .replace("visibleFacilities,myDeviceId,typeof PlacePhotos!=='undefined'&&PlacePhotos.ready()","visibleFacilities,myDeviceId")
+  .replace('place-conditions.js?v=20261220-visit','place-conditions.js?v=20261204-expansion')
   .replace('facility-info.js?v=20261215-place-exclusion','facility-info.js?v=20261003')
   .replace("fetchAllRows('facilities','created_at').then(rows=>{\n      const data=rows.filter(place=>!FacilityInfo.isExcluded(place.id));","fetchAllRows('facilities','created_at').then(data=>{");
  const h=homeBeforeFacilityExclusion.replace(/(    const address=course\?CourseAddresses.get\(item\)[\s\S]*?)(?=  function pawIcon\()/,mapResultBeforeRouteReview).replace(/    const routeRecord=CourseRoutes.get\(c\);[\s\S]*?(?=    document.getElementById\('modal-address'\))/,detailLabelBeforeRouteReview).replace(/    \/\/ Route mini-map:[\s\S]*?(?=    const currentRouteMap = routeMap;)/,detailMapBeforeRouteReview);

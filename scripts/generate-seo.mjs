@@ -708,7 +708,7 @@ function localOutingHtml(page){
   </main></body></html>`;
 }
 
-async function directoryHtml(groups) {
+async function directoryHtml(groups,officialGpx) {
   const searchData=groups.flatMap(({type,items})=>items.map(item=>({
     name:item.name,path:detailPath(item,type),kind:type.table,
     region:(type.table==='bins'?binRegionFor(item):regionFor(item))?.[1]||'',
@@ -726,7 +726,7 @@ async function directoryHtml(groups) {
   const immutable='discover-'+createHash('sha256').update(payload).digest('hex').slice(0,16)+'.json';
   const immutablePath=path.join(ROOT,'assets/search-data',immutable);
   try{if(await readFile(immutablePath,'utf8')!==payload)throw new Error('Immutable search payload collision');}catch(error){if(error.code!=='ENOENT')throw error;await writeFile(immutablePath,payload,'utf8');}
-  const manifest={version:2,parts:await searchParts(ROOT,searchData),src:'/assets/search-data/'+immutable,count:searchData.length,regions:[...new Set(searchData.map(r=>r.region).filter(Boolean))]};
+  const manifest={version:2,parts:await searchParts(ROOT,searchData),src:'/assets/search-data/'+immutable,count:searchData.length,regions:[...new Set(searchData.map(r=>r.region).filter(Boolean))],officialGpx};
   const curatedScopes=searchHubs.filter(h=>h.type.table==='facilities'&&!h.path.includes('/areas/')&&selectCurated(h.items,{limit:1}).length>0).map(h=>({path:h.path,region:REGIONS.find(([slug])=>h.path.includes('/regions/'+slug+'/'))?.[1]||'',category:FacilityInfo.categories.find(c=>h.path.endsWith('/'+c.slug+'/'))?.category||''}));
   const searchScript=`<script type="application/json" id="place-curation-scopes">${JSON.stringify(curatedScopes).replaceAll('<','\\u003c')}</script><script type="application/json" id="place-data">${JSON.stringify(manifest).replaceAll('<','\\u003c')}</script><script src="/place-search.js?v=20261026-quality8-data"></script>`;
   const sections = groups.map(({ type, items }) => {
@@ -832,6 +832,8 @@ for (const { folder } of types) await rm(path.join(ROOT, folder), { recursive: t
 await rm(path.join(ROOT,'with-dog'),{recursive:true,force:true});
 const allItems = groups.flatMap(group=>group.items);
 const contentLastmod = newestDate(allItems) || new Date().toISOString().slice(0, 10);
+// Only index downloads that survived the per-course source and geometry checks.
+const officialGpx=[];
 const sitemap = [{url:`${SITE}/weekend/`,lastmod:"2026-10-16"},{url:`${SITE}/about/`,lastmod:"2026-10-12"},{ url: `${SITE}/dog-walks/`, lastmod: "2026-10-06" }, { url: `${SITE}/`, lastmod: contentLastmod }, { url: `${SITE}/discover.html`, lastmod: contentLastmod }];
 for (const {type,items} of groups) {
   for (const item of items) {
@@ -841,6 +843,7 @@ for (const {type,items} of groups) {
     await mkdir(dir, { recursive: true });
     const detail=withTraffic(detailHtml(item,type,url));
     const generatedHtml=type.table==='courses'?applyCourseSearchCopy(detail,item.id):detail;
+    if(type.table==='courses'&&generatedHtml.includes('data-official-gpx-download'))officialGpx.push(detailPath(item,type));
     const oldDescription=previousDescriptions.get(url),newDescription=generatedHtml.match(/<meta name="description" content="([^"]*)"/)?.[1]||'';
     await writeFile(path.join(dir,'index.html'),generatedHtml,'utf8');
     sitemap.push({url,lastmod:type.table==='facilities'&&(PlacePhotos.get(item)||PlaceEvidence.conditions(item)||PlaceEvidence.camping(item))?(PlaceEvidence.operator(item)?.checked||PlaceEvidence.get(item)?.enrichedOn||'2026-10-17'):oldDescription!==undefined&&oldDescription!==newDescription?editedDay:dateOnly(item.created_at)});
@@ -886,7 +889,7 @@ await generateWeekend(ROOT);
 await writeFile(path.join(ROOT,'guides/index.html'),withTraffic(guideDirectoryHTML(GUIDES)),'utf8');
 sitemap.push({url:`${SITE}/guides/`,lastmod:'2026-10-12'});
 console.log('Scoped course guide connections:',await publishEvidenceLinks(ROOT,GUIDES));
-await writeFile(path.join(ROOT, 'discover.html'), withTraffic(await directoryHtml(groups)), 'utf8');
+await writeFile(path.join(ROOT, 'discover.html'), withTraffic(await directoryHtml(groups,officialGpx)), 'utf8');
 sitemap.push(...await generatePetCare(ROOT),...await generatePetLife(ROOT));
 await generateWalkDirectory(ROOT);
 const sitemapByUrl = new Map();

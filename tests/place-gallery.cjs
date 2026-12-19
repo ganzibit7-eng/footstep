@@ -13,7 +13,27 @@ test('all additional images preserve original file hash, source, rights, dimensi
  }assert.equal(count,coverage.galleryPhotos+additions.reduce((total,row)=>total+row.photos.length-1,0));assert.equal(places,coverage.galleryPlaces+additions.filter(row=>row.photos.length>1).length);
 });
 test('supplementary official pet notes remain identity-bound, escaped and qualified',()=>{
- let notes=0;for(const r of records){if(!r.tourNotes)continue;notes++;assert.equal(Evidence.notes({...r,description:r.description+' changed'}),null);const html=Conditions.panel(r);assert(html.includes('공식 소개의 동반 안내 더 보기'));assert(html.includes('당일 운영·허용 범위를 보장하지 않습니다'));assert(html.includes(r.tourNotes.checked));}
+ let notes=0;
+ for(const r of records){
+  if(!r.tourNotes)continue;
+  notes++;
+  const changed={...r,description:r.description+' changed'};
+  assert.deepEqual(Evidence.notes(r),r.tourNotes);
+  assert.equal(Evidence.notes(changed),null);
+  assert.equal(Conditions.evidence.notes(changed),null);
+  const published=Conditions.evidence.notes(r);
+  if(r.id==='kto_98af05fe-90f1-44ec-8505-65eea292533f'){
+   assert.equal(published.checked,'2026-12-18');
+   assert.equal(published.source,'https://www.hessegarden.com');
+   assert.match(published.excerpt,/카페 헤세.*레스토랑 헤세.*네이처독/);
+  }else assert.deepEqual(published,r.tourNotes);
+  const html=Conditions.panel(r).match(/<details class="place-official-notes">[\s\S]*?<\/details>/)?.[0];
+  assert(html,r.name);
+  assert(html.includes('공식 소개의 동반 안내 더 보기'));
+  assert(html.includes('당일 운영·허용 범위를 보장하지 않습니다'));
+  assert(html.includes('자료 대조 '+published.checked));
+  assert(html.includes('href="'+published.source.replaceAll('&','&amp;')+'"'));
+ }
  assert.equal(notes,coverage.tourNotes);const conflict=records.find(r=>r.caution?.checked==='2026-10-18');assert(conflict);assert.match(Conditions.summary(conflict),/재확인/);assert.match(Conditions.panel(conflict),/role="note"/);
 });
 test('published details group gallery and core actions before deep information and maintain mobile controls',()=>{

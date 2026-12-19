@@ -46,10 +46,12 @@
     var diff=facts.find(function(r){return r.label==='등록 난이도';})?.value;
     return {minutes:minutes,difficulty:difficulties.includes(diff)?diff:''};
   }
-  function filter(data,state){
+  function filter(data,state,officialGpx){
     var words=terms(state.q).map(wordPattern);
     var duration=Object.hasOwn(durations,state.duration)?state.duration:'',difficulty=difficulties.includes(state.difficulty)?state.difficulty:'';
     return data.filter(function(item){
+      if(state.photo==='yes'&&!item.photo?.src)return false;
+      if(state.gpx==='yes'&&(item.kind!=='courses'||!officialGpx?.has(item.path)))return false;
       if((state.kind&&item.kind!==state.kind)||(state.region&&item.region!==state.region)||(state.category&&category(item)!==state.category)||(state.pet&&!companionKnown(item)))return false;
       if(duration||difficulty){var facts=courseFacts(item);if(item.kind!=='courses'||difficulty&&facts.difficulty!==difficulty)return false;if(duration&&(facts.minutes===null||(duration==='over120'?facts.minutes<=120:facts.minutes>Number(duration)||duration==='60'&&facts.minutes<=30||duration==='120'&&facts.minutes<=60)))return false;}
       if(!words.length)return true;var text=searchable(item);return words.every(function(word){return word.test(text.text);});
@@ -105,7 +107,10 @@
     }};
   }
   if(typeof module==='object'&&module.exports){module.exports={filter:filter,category:category,ordered:ordered,conditionRows:conditionRows,createDataSource:createDataSource,companionKnown:companionKnown,curationDestination:curationDestination,normalize:normalize,courseFacts:courseFacts,factLabel:factLabel};return;}
-  var source=createDataSource(JSON.parse(document.getElementById('place-data').textContent),root.fetch?.bind(root)),data=source.peek(),ticket=0,form=document.getElementById('place-search'),query=document.getElementById('place-query'),kind=document.getElementById('place-kind'),region=document.getElementById('place-region'),type=document.getElementById('place-category'),list=document.getElementById('place-results'),count=document.getElementById('place-count'),more=document.getElementById('place-more'),limit=20,matches=[];
+  var manifest=JSON.parse(document.getElementById('place-data').textContent);
+  var officialGpx=new Set(Array.isArray(manifest.officialGpx)?manifest.officialGpx:[]);
+  var photoOnly=document.getElementById('place-photo'),gpx=document.getElementById('place-gpx');
+  var source=createDataSource(manifest,root.fetch?.bind(root)),data=source.peek(),ticket=0,form=document.getElementById('place-search'),query=document.getElementById('place-query'),kind=document.getElementById('place-kind'),region=document.getElementById('place-region'),type=document.getElementById('place-category'),list=document.getElementById('place-results'),count=document.getElementById('place-count'),more=document.getElementById('place-more'),limit=20,matches=[];
   source.regions.slice().sort(function(a,b){return a.localeCompare(b,'ko');}).forEach(function(name){var option=document.createElement('option');option.value=name;option.textContent=name;region.append(option);});
   var sortChosen=false,sort=document.getElementById('place-sort'),title=document.getElementById('discovery-title'),pet=document.getElementById('place-pet-known');
   var courseOptions=document.getElementById('place-course-options'),duration=document.getElementById('place-duration'),difficulty=document.getElementById('place-difficulty');
@@ -127,10 +132,10 @@
   function restorePosition(){if(returnPosition===null)return;var y=returnPosition;returnPosition=null;root.requestAnimationFrame?.(function(){root.scrollTo({top:y,behavior:'instant'});});}
   // Collapse only on first mobile entry. Later searches never close a user's open controls.
   if(options&&root.matchMedia?.('(max-width:600px)').matches)options.open=false;
-  function state(){return {q:query.value.trim().slice(0,100),kind:kind.value,region:region.value,category:type.value,...(pet?.checked?{pet:'known'}:{}),...(duration?.value?{duration:duration.value}:{}),...(difficulty?.value?{difficulty:difficulty.value}:{})};}
+  function state(){return {q:query.value.trim().slice(0,100),kind:kind.value,region:region.value,category:type.value,...(pet?.checked?{pet:'known'}:{}),...(duration?.value?{duration:duration.value}:{}),...(difficulty?.value?{difficulty:difficulty.value}:{}),...(photoOnly?.checked?{photo:'yes'}:{}),...(gpx?.checked?{gpx:'yes'}:{})};}
   var applied={},shareButton=document.getElementById('place-share-search'),shareStatus=document.getElementById('place-share-status'),shareField=document.getElementById('place-share-address'),shareUrl='';
   function writeConditions(url){
-    for(var key of ['q','kind','region','category','pet','duration','difficulty','sort']){
+    for(var key of ['q','kind','region','category','pet','duration','difficulty','photo','gpx','sort']){
       if(applied[key])url.searchParams.set(key,applied[key]);else url.searchParams.delete(key);
     }
     return url;
@@ -179,7 +184,13 @@
       context.className='premium-card-context';p.className='directory-address';p.textContent=item.kind==='facilities'?(item.info||'').split(' · ').slice(0,-1).join(' · '):item.kind==='courses'?(item.info||'').split(' · ')[0]:item.info||'';p.title=p.textContent;var area=p.textContent.split(/\s+/).slice(0,2).join(' ');if(root.CardMedia)p.textContent=root.CardMedia.address(p.textContent,area,item.name);if(area)location.textContent=area+' · '+label;heading.setAttribute('title',item.name);context.append(p);
       note.className='premium-card-facts';
       if(item.kind==='facilities'||item.kind==='courses'){
-        (Array.isArray(item.facts)?item.facts:root.PlacePresentation?root.PlacePresentation.cardSummary(conditionRows(item.conditions).map(function(r){return {label:r[0],value:r[1]};})):conditionRows(item.conditions).map(function(r){return {label:r[0],value:r[1].length<=86?r[1]:'세부 조건은 상세 안내에서 확인해 주세요.'};})).forEach(function(row){var group=document.createElement('div'),term=document.createElement('dt'),value=document.createElement('dd');if(root.CardMedia?.factNote(row))group.className='card-fact-note';term.textContent=factLabel(row);value.textContent=row.value;group.append(term,value);note.append(group);});
+        (Array.isArray(item.facts)?item.facts:root.PlacePresentation?root.PlacePresentation.cardSummary(conditionRows(item.conditions).map(function(r){return {label:r[0],value:r[1]};})):conditionRows(item.conditions).map(function(r){return {label:r[0],value:r[1].length<=86?r[1]:'세부 조건은 상세 안내에서 확인해 주세요.'};})).forEach(function(row){
+          var group=document.createElement('div'),term=document.createElement('dt'),value=document.createElement('dd');
+          if(root.CardMedia?.factNote(row))group.className='card-fact-note';
+          term.textContent=factLabel(row);
+          value.textContent=row.label==='주차'?String(row.value||'').replace(/^가능요금\s*\(([^()]+)\)$/,'가능 · $1'):row.value;
+          group.append(term,value);note.append(group);
+        });
       }
       credits.className='premium-card-credits';if(!item.photo)credits.setAttribute('aria-hidden','true');
       cta.className='premium-card-cta';cta.href=item.path;var ctaLabel=document.createElement('span'),arrow=document.createElement('span');ctaLabel.textContent='자세히 보기';arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');cta.append(ctaLabel,arrow);
@@ -192,6 +203,8 @@
       function relax(label,clear){var b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',function(){clear();search(false);});actions.append(b);}
       var current=applied;if(current.q)relax('검색어만 지우기',function(){query.value='';});if(current.region)relax('지역만 전체로',function(){region.value='';});if(current.pet)relax('동반 조건 자료 필터 해제',function(){pet.checked=false;});
       if(current.duration)relax('시간 조건만 해제',function(){duration.value='';});if(current.difficulty)relax('난이도만 전체로',function(){difficulty.value='';});
+      if(current.photo)relax('사진 없는 곳도 보기',function(){photoOnly.checked=false;});
+      if(current.gpx)relax('GPX 없는 코스도 보기',function(){gpx.checked=false;});
       actions.append(reset);empty.append(heading,help,actions);list.append(empty);}
     if(append){var next=list.children[start]?.querySelector('.directory-name');if(next){next.focus({preventScroll:true});next.scrollIntoView({block:'nearest',behavior:'instant'});}}
     else restorePosition();
@@ -201,6 +214,8 @@
   function search(preserve){
     var current=++ticket;
     var courses=kind.value==='courses';if(courseOptions)courseOptions.hidden=!courses;
+    if(gpx){gpx.disabled=!courses||!officialGpx.size;if(gpx.disabled)gpx.checked=false;}
+    if(photoOnly){photoOnly.disabled=kind.value==='bins';if(photoOnly.disabled)photoOnly.checked=false;}
     for(var control of [duration,difficulty])if(control){control.disabled=!courses;if(!courses)control.value='';}
     if(curatedEntry)curatedEntry.hidden=true;
     type.disabled=kind.value!==''&&kind.value!=='facilities';
@@ -209,10 +224,11 @@
     var conditionSort=sort?.querySelector?.('option[value="conditions"]');if(conditionSort)conditionSort.disabled=type.disabled;
     if(type.disabled&&sort?.value==='conditions')sort.value='photos';
     var value=state();var relevantOption=sort?.querySelector('option[value="relevance"]');if(relevantOption)relevantOption.disabled=!value.q;if(!value.q&&sort?.value==='relevance'){sort.value='photos';sortChosen=false;}if(!sortChosen&&sort)sort.value=value.q?'relevance':'photos';if(!preserve)limit=20;
-    var selected=[value.q?'“'+value.q+'”':'',value.region,value.category?type.options[type.selectedIndex].textContent:value.kind?kind.options[kind.selectedIndex].textContent:'',value.pet?'세부 동반 조건 있음':'',durations[value.duration],value.difficulty].filter(Boolean);
+    var filters=[value.region,value.category?type.options[type.selectedIndex].textContent:value.kind?kind.options[kind.selectedIndex].textContent:'',durations[value.duration],value.difficulty,value.photo?'사진 있음':'',value.gpx?'공식 GPX':''].filter(Boolean);
+    var selected=[value.q,value.pet,...filters].filter(Boolean);
     applied={...value,sort:sort&&(value.q||sort.value!=='photos')?sort.value:''};
     updateShare(selected.length>0);
-    if(selection)selection.textContent=[value.region,value.category?type.options[type.selectedIndex].textContent:value.kind?kind.options[kind.selectedIndex].textContent:'',durations[value.duration],value.difficulty].filter(Boolean).join(' · ')||'전체';
+    if(selection)selection.textContent=filters.join(' · ')||'전체';
     summary.replaceChildren();
     function chip(label,clear){var b=document.createElement('button');b.type='button';b.className='directory-filter-chip';b.textContent=label+' ×';b.setAttribute('aria-label',label+' 조건 해제');b.addEventListener('click',function(){clear();search(false);query.focus({preventScroll:true});});summary.append(b);}
     if(value.q)chip('검색어 '+value.q,function(){query.value='';});
@@ -220,17 +236,19 @@
     if(value.category)chip(type.options[type.selectedIndex].textContent,function(){type.value='';});
     if(value.kind)chip(kind.options[kind.selectedIndex].textContent,function(){kind.value='';type.value='';if(pet)pet.checked=false;});
     if(value.pet)chip('세부 동반 조건 있음',function(){pet.checked=false;});
+    if(value.photo)chip('사진 있음',function(){photoOnly.checked=false;});
+    if(value.gpx)chip('공식 GPX',function(){gpx.checked=false;});
     if(value.duration)chip('시간 '+durations[value.duration],function(){duration.value='';});
     if(value.difficulty)chip('등록 난이도 '+value.difficulty,function(){difficulty.value='';});
     summary.hidden=!selected.length;
     if(title)title.textContent=value.category==='숙소'?'함께 머무는 숙소':value.category==='식당카페'?'산책 후, 식당과 카페':value.kind==='courses'?'다음 산책길을 찾아요':'반려견과 함께 갈 곳';
-    if(!value.q&&!value.kind&&!value.region&&!value.category&&!value.pet){document.documentElement?.removeAttribute('data-directory-requested');matches=[];list.setAttribute('aria-busy','false');list.replaceChildren();count.textContent='지역·업종을 선택하거나 장소 이름을 입력하세요.';more.hidden=true;remember();return;}
+    if(!selected.length){document.documentElement?.removeAttribute('data-directory-requested');matches=[];list.setAttribute('aria-busy','false');list.replaceChildren();count.textContent='지역·업종을 선택하거나 장소 이름을 입력하세요.';more.hidden=true;remember();return;}
     document.documentElement?.setAttribute('data-directory-requested','');
     remember();
     function showMatches(rows){
       if(current!==ticket)return;
       list.setAttribute('aria-busy','false');
-      matches=ordered(filter(rows,value),sort?.value,value.q);collectionEntry(value);render();
+      matches=ordered(filter(rows,value,officialGpx),sort?.value,value.q);collectionEntry(value);render();
     }
     function requestMatches(){
       if(current!==ticket)return;
@@ -249,17 +267,21 @@
   sort?.addEventListener('change',function(){sortChosen=true;search(false);});
   pet?.addEventListener('change',function(){if(pet.checked)kind.value='facilities';search(false);});
   duration?.addEventListener('change',function(){search(false);});difficulty?.addEventListener('change',function(){search(false);});
-  document.getElementById('place-clear').addEventListener('click',function(){query.value='';kind.value='';region.value='';type.value='';if(pet)pet.checked=false;sortChosen=false;if(sort)sort.value='photos';search(false);query.focus();});
+  photoOnly?.addEventListener('change',function(){search(false);});
+  gpx?.addEventListener('change',function(){search(false);});
+  document.getElementById('place-clear').addEventListener('click',function(){query.value='';kind.value='';region.value='';type.value='';if(pet)pet.checked=false;if(photoOnly)photoOnly.checked=false;if(gpx)gpx.checked=false;sortChosen=false;if(sort)sort.value='photos';search(false);query.focus();});
   more.addEventListener('click',function(){limit+=20;render(true);remember();});
   var params=new URLSearchParams(root.location.search);query.value=(params.get('q')||'').slice(0,100);
   if(['courses','facilities','bins'].includes(params.get('kind')))kind.value=params.get('kind');
   if(Array.from(region.options).some(function(option){return option.value===params.get('region');}))region.value=params.get('region');
   if(categories.includes(params.get('category'))){type.value=params.get('category');kind.value='facilities';}
+  if(photoOnly)photoOnly.checked=params.get('photo')==='yes';
   if(sort&&['registered','name','conditions','photos','relevance'].includes(params.get('sort'))){sort.value=params.get('sort');sortChosen=true;}
   if(pet&&params.get('pet')==='known'&&(!kind.value||kind.value==='facilities')){pet.checked=true;kind.value='facilities';}
   if((!kind.value||kind.value==='courses')&&(Object.hasOwn(durations,params.get('duration'))||difficulties.includes(params.get('difficulty')))){
     kind.value='courses';if(duration&&Object.hasOwn(durations,params.get('duration')))duration.value=params.get('duration');if(difficulty&&difficulties.includes(params.get('difficulty')))difficulty.value=params.get('difficulty');
   }
-  var shown=Number(params.get('shown'));if(Number.isSafeInteger(shown)&&shown>=20&&shown<=source.count)limit=Math.ceil(shown/20)*20;
+  if(gpx&&params.get('gpx')==='yes'&&(!kind.value||kind.value==='courses')){kind.value='courses';gpx.checked=true;}
+  var shown=Number(params.get('shown'));if(Number.isSafeInteger(shown)&&shown>=20&&shown<=Math.ceil(source.count/20)*20)limit=Math.ceil(shown/20)*20;
   search(true);
 })(typeof window==='undefined'?globalThis:window);

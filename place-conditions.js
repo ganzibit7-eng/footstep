@@ -63,14 +63,18 @@
   function matchCorrection(p){return p?.id===correction.id&&p.name===correction.name&&p.address===correction.address&&p.lat!=null&&p.lng!=null&&Math.abs(Number(p.lat)-correction.lat)<0.000001&&Math.abs(Number(p.lng)-correction.lng)<0.000001&&(p.description===correction.description||p.description===correction.correctedDescription)?correction:null;}
   function correct(p){return matchCorrection(p)?{...p,description:correction.correctedDescription}:p;}
   function correctDescription(description){return description===correction.description?correction.correctedDescription:description;}
-  const originalEvidence=evidence||root.PlaceEvidence;
-  evidence=Object.freeze({...originalEvidence,correct,correctDescription,
-    operator:p=>matchCorrection(p)||originalEvidence?.operator?.(p),
-    conditions:p=>matchCorrection(p)?.pet||originalEvidence?.conditions?.(p),
-    visit:p=>matchCorrection(p)?.visitInfo||originalEvidence?.visit?.(p),
-    notes:p=>matchCorrection(p)?.notes||originalEvidence?.notes?.(p),
-    camping:p=>originalEvidence?.camping?.(p),caution:p=>originalEvidence?.caution?.(p),
-    get:p=>originalEvidence?.get?.(p),intro:p=>originalEvidence?.intro?.(p)
+  // In the browser PlacePhotos.load() installs the registry only on demand.
+  const importedEvidence=evidence;
+  const lookup=(key,p)=>(importedEvidence||root.PlaceEvidence)?.[key]?.(p)??null;
+  evidence=Object.freeze({correct,correctDescription,
+    operator:p=>matchCorrection(p)||lookup('operator',p),
+    conditions:p=>matchCorrection(p)?.pet||lookup('conditions',p),
+    visit:p=>matchCorrection(p)?.visitInfo||lookup('visit',p),
+    notes:p=>matchCorrection(p)?.notes||lookup('notes',p),
+    camping:p=>lookup('camping',p),caution:p=>lookup('caution',p),
+    get:p=>lookup('get',p),intro:p=>lookup('intro',p),
+    culture:p=>lookup('culture',p),listing:p=>lookup('listing',p),
+    policySource:p=>lookup('policySource',p)
   });
   const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // Preserve labelled source text, including restrictions. Never infer unrestricted access.
@@ -106,7 +110,7 @@
     if(!rows.some(row=>/실내|실외|야외|테라스|객실|숙소|내부/.test(row.value)))rows.push({label:'실내·객실 출입',value:'미확인 · 방문 전 문의'});
     return rows;
   }
-  function panel(place){const data=evidence||root.PlaceEvidence,caution=data?.caution?.(place),notes=data?.notes?.(place);return '<section aria-label="반려견 동반 조건" style="margin:14px 0;padding:14px;border:1px solid #ddd3c4;border-radius:12px;background:#fffaf3"><h3 style="margin:0 0 10px;font-size:15px">반려견 동반 조건</h3>'+(caution?'<p role="note" style="padding:12px;background:#fff0db;border-left:3px solid #a64622;font-weight:700">'+escape(caution.summary)+'</p>':'')+'<dl style="margin:0">'+get(place).map(row=>'<div style="margin:8px 0"><dt style="font-weight:700;font-size:12px">'+escape(row.label)+'</dt><dd style="margin:3px 0 0;font-size:13px;line-height:1.65;overflow-wrap:anywhere">'+escape(row.value)+'</dd></div>').join('')+'</dl><p style="font-size:12px;margin:10px 0 0">'+escape(freshness(place))+'<br>자료 확인일은 운영정책 갱신일과 다릅니다. 현장 운영·요금·예약 여부는 방문 전 확인해 주세요.</p>'+(source(place)?'<p style="font-size:12px"><a href="'+escape(source(place))+'" target="_blank" rel="noopener noreferrer">이번에 대조한 공식 동반 자료 ↗</a></p>':'')+(caution&&caution.source!==source(place)?'<p style="font-size:12px"><a href="'+escape(caution.source)+'" target="_blank" rel="noopener noreferrer">서로 다른 안내가 있는 공식 자료 ↗</a></p>':'')+(notes?'<details class="place-official-notes"><summary>공식 소개의 동반 안내 더 보기</summary><p style="white-space:pre-line">'+escape(notes.excerpt)+'</p><p><a href="'+escape(notes.source)+'" target="_blank" rel="noopener noreferrer">공식 관광 소개 ↗</a> · 자료 대조 '+escape(notes.checked)+(notes.written&&/^\d{4}-\d{2}-\d{2}$/.test(notes.written)?' · 원문 수정 '+escape(notes.written):'')+'</p><p>소개 자료의 안내이며 당일 운영·허용 범위를 보장하지 않습니다. 다른 안내와 다르면 운영기관에 확인해 주세요.</p></details>':'')+reportLink(place)+'</section>'+listingPanel(place)+culturePanel(place)+visitPanel(place);}
+  function panel(place){const data=evidence||root.PlaceEvidence,caution=data?.caution?.(place),notes=data?.notes?.(place),reference=sourceDetails(place);return '<section aria-label="반려견 동반 조건" style="margin:14px 0;padding:14px;border:1px solid #ddd3c4;border-radius:12px;background:#fffaf3"><h3 style="margin:0 0 10px;font-size:15px">반려견 동반 조건</h3>'+(caution?'<p role="note" style="padding:12px;background:#fff0db;border-left:3px solid #a64622;font-weight:700">'+escape(caution.summary)+'</p>':'')+'<dl style="margin:0">'+get(place).map(row=>'<div style="margin:8px 0"><dt style="font-weight:700;font-size:12px">'+escape(row.label)+'</dt><dd style="margin:3px 0 0;font-size:13px;line-height:1.65;overflow-wrap:anywhere">'+escape(row.value)+'</dd></div>').join('')+'</dl><p style="font-size:12px;margin:10px 0 0">'+escape(freshness(place))+'<br>자료 확인일은 운영정책 갱신일과 다릅니다. 현장 운영·요금·예약 여부는 방문 전 확인해 주세요.</p>'+sourceMarkup(reference)+(caution&&caution.source!==reference.url?'<p style="font-size:12px"><a href="'+escape(caution.source)+'" target="_blank" rel="noopener noreferrer">서로 다른 안내가 있는 공식 자료 ↗</a></p>':'')+(notes?'<details class="place-official-notes"><summary>공식 소개의 동반 안내 더 보기</summary><p style="white-space:pre-line">'+escape(notes.excerpt)+'</p><p><a href="'+escape(notes.source)+'" target="_blank" rel="noopener noreferrer">공식 관광 소개 ↗</a> · 자료 대조 '+escape(notes.checked)+(notes.written&&/^\d{4}-\d{2}-\d{2}$/.test(notes.written)?' · 원문 수정 '+escape(notes.written):'')+'</p><p>소개 자료의 안내이며 당일 운영·허용 범위를 보장하지 않습니다. 다른 안내와 다르면 운영기관에 확인해 주세요.</p></details>':'')+reportLink(place)+'</section>'+listingPanel(place)+culturePanel(place)+visitPanel(place);}
   function listingPanel(place){
     const r=(evidence||root.PlaceEvidence)?.listing?.(place);
     if(!r||r.source!=='https://www.foodsafetykorea.go.kr/portal/petKorea.do')return '';
@@ -127,7 +131,27 @@
   }
   function visitPanel(place){const info=(evidence||root.PlaceEvidence)?.visit?.(place);if(!info)return '';return '<details class="place-visit-info" style="margin:16px 0;padding:16px;border:1px solid #ddd3c4;border-radius:12px;background:#fffef9"><summary style="font-weight:700;cursor:pointer">운영시간·주차·공식 이용 안내</summary><dl style="margin:14px 0">'+info.rows.map(row=>'<div style="margin:10px 0"><dt style="font-weight:700;font-size:13px">'+escape(row.label)+'</dt><dd style="margin:4px 0 0;white-space:pre-line;font-size:14px;line-height:1.7">'+escape(row.value)+'</dd></div>').join('')+'</dl>'+(info.petNotes.length?'<h3 style="font-size:15px">반려견 관련 추가 안내</h3>'+info.petNotes.map(note=>'<p style="white-space:pre-line;font-size:14px;line-height:1.7">'+escape(note)+'</p>').join(''):'')+'<p style="font-size:12px;line-height:1.7"><a href="'+escape(info.source)+'" target="_blank" rel="noopener noreferrer">'+escape(info.sourceLabel||'공식 관광 상세 자료')+' ↗</a> · 자료 조회 '+escape(info.checked)+'<br>방문 전 운영시간·요금·동반 조건을 운영기관에 확인해 주세요.</p>'+(info.links||[]).map(link=>'<p><a href="'+escape(link.url)+'" target="_blank" rel="noopener noreferrer">'+escape(link.label)+' ↗</a></p>').join('')+'</details>';}
   function summary(place){const data=evidence||root.PlaceEvidence,operator=data?.operator?.(place);if(operator&&!operator.pet.acmpyPsblCpam)return operator.pet.acmpyTypeCd+' · 견종·체중은 매장 문의';const rows=get(place),caution=data?.caution?.(place);return (caution?caution.summary+' · ':'')+rows[1].value+' · 준비물: '+rows[2].value;}
-  function source(place){const data=evidence||root.PlaceEvidence;return data?.operator?.(place)?.source||data?.policySource?.(place)||data?.camping?.(place)?.source||data?.intro?.(place)?.source||(data?.conditions(place)?data.get(place)?.source:'');}
+  function sourceDetails(place){
+    // Some official records supply an operator name in policySource, not a URL.
+    const policy=evidence.policySource(place);
+    const agency=policy&&!/[:\/\\]/.test(policy)?policy.replaceAll('\uf0a0','·'):'';
+    const courseInfo=agency&&(typeof module==='object'&&module.exports?require('./course-info.js'):root.CourseInfo);
+    const url=evidence.operator(place)?.source||(agency?courseInfo?.sourceURL?.(place.description):policy)
+      ||evidence.camping(place)?.source||evidence.intro(place)?.source||(evidence.conditions(place)?evidence.get(place)?.source:'');
+    if(/^https?:\/\//i.test(url)){
+      try{
+        const parsed=new URL(url);
+        if(!parsed.username&&!parsed.password)return {agency,url};
+      }catch{}
+    }
+    return {agency,url:''};
+  }
+  function source(place){return sourceDetails(place).url;}
+  function sourceMarkup({agency,url}){
+    const label=agency?'운영 기관: '+escape(agency):'';
+    const link=url?'<a href="'+escape(url)+'" target="_blank" rel="noopener noreferrer">이번에 대조한 공식 동반 자료 ↗</a>':'';
+    return label||link?'<p style="font-size:12px">'+[label,link].filter(Boolean).join(' · ')+'</p>':'';
+  }
   function reportLink(place){
     const subject=encodeURIComponent('발자국 장소 정보 수정 제보: '+String(place?.name||'장소'));
     const body=encodeURIComponent('장소: '+String(place?.name||'')+'\n장소 ID: '+String(place?.id||'')+'\n변경된 내용:\n확인 가능한 공식 안내 주소 또는 확인 경위:\n');

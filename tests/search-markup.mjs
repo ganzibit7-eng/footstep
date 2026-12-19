@@ -12,6 +12,10 @@ test('all published pages have valid JSON-LD, matching place identity and resolv
   const html=await readFile(file,'utf8');if(/<meta[^>]+content=["'][^"']*noindex/i.test(html))continue;
   const head=html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0];assert(head,url+' head');
   const icons=[...head.matchAll(/<link\b[^>]*\brel="icon"[^>]*>/g)];assert.equal(icons.length,1,url+' unique favicon');assert(icons[0][0].includes(SITE+'/icon-192.png'),url+' absolute favicon');
+  const links=html.match(/<div class="detail-source-links">([\s\S]*?)<\/div>/)?.[1]||'';
+  for(const [,href] of links.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)){
+   assert.match(href,/^(?:https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i,url+' source should not resolve to a relative agency name: '+href);
+  }
   for(const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/g)){
    let data;try{data=JSON.parse(match[1]);}catch(e){assert.fail(url+' invalid JSON-LD '+e.message);}schemas++;
    const nodes=Array.isArray(data)?data:data['@graph']||[data];

@@ -21,9 +21,16 @@ function compactFilters(html){
   const controls='<fieldset id="place-course-options" class="directory-course-options" hidden aria-describedby="place-course-help"><legend>산책코스 조건</legend><div class="directory-course-fields"><div class="search-field"><label for="place-duration">소요 시간</label><select id="place-duration"><option value="">전체 시간</option><option value="30">30분 이하</option><option value="60">30분 초과~1시간</option><option value="120">1시간 초과~2시간</option><option value="over120">2시간 초과</option></select></div><div class="search-field"><label for="place-difficulty">등록 난이도</label><select id="place-difficulty"><option value="">전체 난이도</option><option value="쉬움">쉬움</option><option value="보통">보통</option><option value="어려움">어려움</option></select></div></div><p id="place-course-help">공식 안내 시간 또는 평지 예상 시간 기준입니다. 등록 난이도는 경로 검증·안전을 뜻하지 않으며, 미확인 값은 조건 선택 시 제외됩니다.</p></fieldset>';
   html=html.replace(/(<details id="place-filter-options"[\s\S]*?)(<\/details>)/,'$1'+controls+'$2');
  }
+ if(html.includes('id="place-course-options"')&&!html.includes('id="place-gpx"')){
+  html=html.replace('<p id="place-course-help">','<label class="directory-evidence-filter"><input type="checkbox" id="place-gpx">공식 GPX 파일 제공 코스만</label><p id="place-course-help">');
+ }
+ if(html.includes('id="place-filter-options"')&&!html.includes('id="place-photo"')){
+  html=html.replace('<fieldset id="place-course-options"','<label class="directory-evidence-filter"><input type="checkbox" id="place-photo">사진 있는 곳만</label><fieldset id="place-course-options"');
+  html=html.replace('사진 없는 장소도 포함합니다.','사진 여부는 탐색 조건에서 따로 선택할 수 있어요.');
+ }
  // Establish the existing mobile closed state before the large JSON payload is
  // parsed, rather than collapsing a visible desktop-sized filter after paint.
- const firstPaint='<script data-directory-layout>(function(){var p=document.getElementById("place-filter-options"),c=document.getElementById("place-course-options"),q=new URLSearchParams(location.search);if(p&&window.matchMedia("(max-width:600px)").matches)p.open=false;if(c)c.hidden=q.get("kind")!=="courses";if(["q","kind","region","category","pet","duration","difficulty"].some(function(k){return !!q.get(k);}))document.documentElement.setAttribute("data-directory-requested","");})();</script>';
+ const firstPaint='<script data-directory-layout>(function(){var p=document.getElementById("place-filter-options"),c=document.getElementById("place-course-options"),q=new URLSearchParams(location.search);if(p&&window.matchMedia("(max-width:600px)").matches)p.open=false;if(c)c.hidden=q.get("kind")!=="courses";if(["q","kind","region","category","pet","duration","difficulty","photo","gpx"].some(function(k){return !!q.get(k);}))document.documentElement.setAttribute("data-directory-requested","");})();</script>';
  if(html.includes('data-directory-layout'))html=html.replace(/<script data-directory-layout>[\s\S]*?<\/script>/,firstPaint);
  else if(html.includes('id="place-filter-options"'))html=html.replace(/(<details id="place-filter-options"[\s\S]*?<\/details>)/,'$1'+firstPaint);
  if(!html.includes('id="place-active-filters"'))html=html.replace('<ul id="place-results">','<p id="place-active-filters" class="directory-active-filters"></p><ul id="place-results">');
