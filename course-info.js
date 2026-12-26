@@ -3,6 +3,7 @@
   'use strict';
   const SOURCES = {
     'www.hessegarden.com':'헤세의 정원',
+    'www.premiumoutlets.co.kr':'신세계사이먼',
     'www.starfield.co.kr':'스타필드',
     'animal.gg.go.kr':'경기도 동물보호복지플랫폼',
     "home.ehyundai.com":"현대백화점",

@@ -53,15 +53,21 @@ function detail(row,kind) {
 }
 
 test('release is a one-to-one expansion of the verified course and facility manifests', () => {
-  const counts = release==='20261201'?json('docs/expansion-20261204/batch.json').baseline:json('data/public-counts.json');
+  const counts = release==='20261201'?json('docs/expansion-20261204/batch.json').baseline:json('docs/expansion-20261227/batch.json').baseline;
   assert.equal(proof.checked,batch.date);
   assert.equal(walks.checked,batch.date);
   assert.equal(walks.publicBefore,batch.baseline.courses);
   assert.equal(walks.publicAfter,batch.baseline.courses+batch.courses.length);
   assert.equal(counts.courses,walks.publicAfter);
-  // The December 15 owner correction withdrew a venue published before both expansions.
-  const withdrawals=release==='20261204'?1:0;
-  assert.equal(counts.facilities,batch.baseline.facilities+batch.facilities.length-withdrawals);
+  assert.equal(counts.facilities,batch.baseline.facilities+batch.facilities.length);
+  if (release==='20261204') {
+    // The withdrawn cafe is still in the DB snapshot but excluded from publication.
+    assert.equal(counts.visible,counts.facilities-1);
+    const next=json('docs/expansion-20261227/batch.json');
+    const published=json('data/public-counts.json');
+    assert.equal(published.facilities,counts.visible+next.facilities.length);
+    assert.equal(published.courses,counts.courses+next.courses.length);
+  }
   assert.deepEqual(batch.courses,walks.courses);
   assert.deepEqual(new Set(courseProof.keys()),new Set(byId(batch.courses).keys()));
   assert.deepEqual(new Set(placeProof.keys()),new Set(byId(batch.facilities).keys()));
