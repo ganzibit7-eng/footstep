@@ -9,6 +9,11 @@ const nextReview = require('../docs/place-enrichment-followup-20261113/verificat
 const followup = {conditions:[...previousReview.conditions,...nextReview.conditions],holds:[...previousReview.holds,...nextReview.holds],photos:[...previousReview.photos,...nextReview.photos]};
 const followupSources=new Map(followup.conditions.map(row=>[row.id,row.source]));
 const batches=['20261201','20261204','20261227'].map(date=>require('../docs/expansion-'+date+'/proof.json'));
+const reviewedPlaces=require('../docs/expansion-20261227-review/proof.json').filter(e=>!e.access);
+batches.push({
+ photos:reviewedPlaces.map(e=>({id:e.id,source:e.photo.source,photo:e.photo})),
+ facilities:reviewedPlaces.map(e=>({id:e.id,policySource:e.source}))
+});
 const decemberProof={photos:batches.flatMap(x=>x.photos),facilities:batches.flatMap(x=>x.facilities)};
 const decemberPhotos=new Map(decemberProof.photos.map(row=>[row.id,row]));
 const departmentBranches=decemberProof.facilities.filter(row=>row.branchCode&&row.source==='https://home.ehyundai.com/newPortal/VH/PE000000_V.do');

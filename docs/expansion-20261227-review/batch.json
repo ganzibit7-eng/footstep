@@ -1,0 +1,807 @@
+{
+  "date": "2026-12-27",
+  "baseline": {
+    "courses": 600,
+    "facilities": 5338,
+    "visible": 5337
+  },
+  "courses": [
+    {
+      "id": "walk_20261227_kto_2902649",
+      "name": "화성 기배역사공원 산책로",
+      "description": "놀이마당 A는 반려동물 동반 금지 구역입니다. 이 구역을 제외한 공원 산책로를 이용하세요. 융건릉 자락에 있는 공원으로 산책로와 운동시설, 대나무정원과 빗물정원이 있습니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2902649&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 37.2151291472,
+      "lng": 126.986548036,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2907381",
+      "name": "성남 태현공원 숲길 산책로",
+      "description": "반려견은 목줄을 착용하고 보호자는 배변봉투를 지참하세요. 물놀이장 동반은 확인되지 않았습니다. 분당동 공원 둘레의 울창한 숲을 따라 걷는 길입니다. 공원 입구에서 광장으로 올라가는 곳에는 계단이 있습니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2907381&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 37.3694544692,
+      "lng": 127.1436720887,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2914491",
+      "name": "성남 상희공원 중앙광장 산책길",
+      "description": "반려견에게 목줄을 채우고 배설물 수거용 봉투를 준비한 경우 함께 걸을 수 있습니다. 야탑동에 자리한 공원으로 중앙광장을 중심으로 사방에 출입구가 있습니다. 산책로와 운동시설을 갖추고 있습니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2914491&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 37.4108882728,
+      "lng": 127.1411683738,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2854739",
+      "name": "김포 모담공원 전망대 숲길",
+      "description": "반려견은 목줄을 착용하고 보호자는 배변봉투를 준비하세요. 사당 내부는 산책 범위에 포함하지 않습니다. 나무 그늘이 드리운 길을 따라 심응사당을 지나 전망대 방향으로 걸을 수 있습니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2854739&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 37.6486014852,
+      "lng": 126.6871887529,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2863978",
+      "name": "안산 각골공원 나무 그늘 산책길",
+      "description": "반려견에게 목줄을 채우고 배설물 수거용 봉투를 준비한 경우 함께 산책할 수 있습니다. 공원 산책로를 따라 정자와 쉼터를 만날 수 있습니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2863978&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 37.2914174382,
+      "lng": 126.8740866169,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2865100",
+      "name": "평택 고덕수변공원 하천 산책길",
+      "description": "공원 산책길은 반려견과 함께 이용할 수 있습니다. 개별 시설의 출입 범위는 현장 안내를 확인하세요. 경기도 평택시 고덕동에 있는 공원입니다. 공원 한가운데로 흐르는 하천을 곁에 두고 걸어 보세요. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2865100&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 37.0461255937,
+      "lng": 127.0488208585,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2874966",
+      "name": "고양 밤가시공원 코스모스밭 산책길",
+      "description": "목줄을 착용하고 배변봉투를 지참해 배설물을 수거하세요. 공원 전체가 금연 구역입니다. 코스모스밭 곁으로 산책길이 나 있습니다. 경로당 옆 운동시설을 지나며 천천히 걷기 좋은 동네 공원입니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2874966&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 37.6700464237,
+      "lng": 126.7830007306,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2872502",
+      "name": "고양 성저공원 숲속 계단길",
+      "description": "반려견은 목줄을 착용하고 보호자는 배변봉투를 지참해야 합니다. 맥문동이 자라는 숲으로 오르며 돌계단과 나무계단을 만나는 길입니다. 산책로에는 미끄럼 방지 시설이 있습니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2872502&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 37.6819038242,
+      "lng": 126.7553899619,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2914895",
+      "name": "포천 청성역사공원 산자락 산책로",
+      "description": "목줄을 착용하고 배설물을 수거할 봉투를 준비한 경우 반려견 동반이 가능합니다. 공원에서 청성산 쪽으로 이어지는 산책로입니다. 산 정상이나 주변 문화시설의 출입까지 포함한 안내는 아닙니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2914895&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 37.8928085418,
+      "lng": 127.2106671066,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2751292",
+      "name": "광주 청석공원 물가 산책로",
+      "description": "공원 산책로에 반려견과 함께 갈 수 있습니다. 운동장 등 개별 시설의 출입 조건은 별도로 확인하세요. 물가를 따라 걷는 공원 길입니다. 관광 안내에는 산책로 길이가 1.4km로 소개돼 있습니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2751292&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 37.4105,
+      "lng": 127.2625,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2853109",
+      "name": "김포 마송중앙공원 나무 그늘 산책",
+      "description": "목줄과 배변봉투를 준비해야 반려견과 걸을 수 있습니다. 전시관과 물놀이장의 동반 여부는 별도 확인이 필요합니다. 나무 사이로 이어진 보행로에서 잔디와 분수를 바라보며 걸어 보세요. 정해진 입구 없이 가까운 쪽에서 진입할 수 있습니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2853109&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 37.6865729106,
+      "lng": 126.5987553768,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2891543",
+      "name": "고양 알미공원 백석정 주변 산책",
+      "description": "반려견에게 목줄을 채우고 배설물 수거용 봉투를 지참하세요. 백석역과 마두역 사이의 작은 공원입니다. 공원 가운데 백석정과 나무 사이 벤치가 있어 걸음을 쉬어 가기 좋습니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2891543&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 37.6460490323,
+      "lng": 126.7831189518,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2756071",
+      "name": "영천댐하류공원 인공폭포광장 산책",
+      "description": "야외 공원 산책은 반려견과 함께할 수 있습니다. 캠핑장이나 물놀이장의 출입 범위는 별도로 확인하세요. 자호천이 시작되는 공원에서 주상절리 인공폭포광장 주변을 걷습니다. 봄이면 철쭉과 꽃잔디를 볼 수 있습니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2756071&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 36.0565052637,
+      "lng": 129.0112646666,
+      "path": null,
+      "tags": [
+        "경북",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2733843",
+      "name": "화성 동학산공원 숲길 산책로",
+      "description": "숲길에서 반려견과 걸을 때는 펫티켓을 지켜 주세요. 체육시설에는 반려견 출입을 자제해 달라는 안내가 있습니다. 숲길 계단을 따라 걷다 보면 운동기구가 놓인 곳을 만납니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2733843&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 37.2204226739,
+      "lng": 127.0786769474,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2871985",
+      "name": "성남 금곡공원 탄천 전망 산책로",
+      "description": "목줄을 착용하고 배설물 수거용 봉투를 준비한 경우에만 반려견과 입장할 수 있습니다. 미금역과 정자역 사이에서 탄천을 바라보며 걷는 공원 산책로입니다. 봄에는 벚꽃, 가을에는 단풍을 볼 수 있습니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2871985&langDiv=KOR 확인일: 2026-12-27",
+      "lat": 37.3571613849,
+      "lng": 127.1097355523,
+      "path": null,
+      "tags": [
+        "경기",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_2713392",
+      "name": "양구 한반도섬 자연습지 데크길",
+      "description": "반려견 인식표와 리드줄, 입마개가 필수입니다. 배변봉투와 물티슈를 챙겨 바로 처리하세요. 파로호 상류의 인공 습지에서 한반도 모양의 섬으로 이어지는 나무 데크길을 걷습니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=217 확인일: 2026-12-27",
+      "lat": 38.1306356264,
+      "lng": 127.9828067282,
+      "path": null,
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "강원관광재단·한국관광공사 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "walk_20261227_kto_128101",
+      "name": "화천 붕어섬 수변산책로",
+      "description": "출렁다리에는 반려동물 동반이 금지됩니다. 인식표·리드줄·입마개가 필수이며 배변봉투와 물티슈를 준비하세요. 화천강 한가운데 있는 붕어섬에서 물가를 따라 걷는 코스입니다. 출렁다리는 이용할 수 없습니다. 지도는 장소의 대표 위치를 안내합니다. 전체 경로선과 실측 거리는 미확인입니다. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=318 확인일: 2026-12-27",
+      "lat": 38.1007385507,
+      "lng": 127.697012129,
+      "path": null,
+      "tags": [
+        "강원",
+        "반려견 동반",
+        "산책 위치 안내"
+      ],
+      "diff": "미확인",
+      "distance": "",
+      "author": "강원관광재단·한국관광공사 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    }
+  ],
+  "facilities": [
+    {
+      "id": "pet_20261227_kto_2717813",
+      "name": "애니언파크(울산 반려동물 문화센터)",
+      "lat": 35.6347016,
+      "lng": 129.3676194,
+      "address": "울산광역시 북구 호계매곡6로 108",
+      "category": "공원관광",
+      "description": "예방접종과 동물등록을 마친 반려견이 일부 구역을 이용할 수 있습니다. 맹견은 동반 대상에서 제외됩니다. 목줄을 착용하고 배변봉투를 지참하세요. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2717813&langDiv=KOR 확인일: 2026-12-27",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_4178412",
+      "name": "메타비치 양양",
+      "lat": 38.1310113457,
+      "lng": 128.622471248,
+      "address": "강원특별자치도 양양군 강현면 동해대로 3266",
+      "category": "식당카페",
+      "description": "실내와 야외 데크 모두 반려견과 이용할 수 있습니다. 대형견도 동반 가능합니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=4178412&langDiv=KOR 확인일: 2026-12-27",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_4274687",
+      "name": "지브릭커피",
+      "lat": 37.6371422182,
+      "lng": 126.9359283089,
+      "address": "서울특별시 은평구 연서로48길 12 (진관동, 은평뉴타운 제각말) 513동 상가 101호",
+      "category": "식당카페",
+      "description": "반려견과 함께 이용할 수 있는 공간은 야외 테라스입니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=4274687&langDiv=KOR 확인일: 2026-12-27",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2867230",
+      "name": "오라운트 로스터리 카페",
+      "lat": 37.3713368739,
+      "lng": 127.2463750875,
+      "address": "경기도 광주시 양벌로 320-4 (양벌동)",
+      "category": "식당카페",
+      "description": "반려견 동반이 가능한 로스터리 카페입니다. 동반 좌석과 이동장 조건은 방문 전에 문의하세요. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2867230&langDiv=KOR 확인일: 2026-12-27",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2830326",
+      "name": "카페 라플렌",
+      "lat": 37.7004785682,
+      "lng": 127.1028940917,
+      "address": "경기도 남양주시 별내면 순화궁로 865-9",
+      "category": "식당카페",
+      "description": "반려견과 야외 좌석을 이용할 수 있습니다. 루프탑에는 반려견과 어린이가 출입할 수 없습니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2830326&langDiv=KOR 확인일: 2026-12-27",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2782812",
+      "name": "산업커피",
+      "lat": 37.7368050145,
+      "lng": 126.8855201068,
+      "address": "경기도 파주시 광탄면 진지로 18",
+      "category": "식당카페",
+      "description": "야외 공간에 반려견과 함께 입장할 수 있습니다. 실내 동반은 확인되지 않았습니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2782812&langDiv=KOR 확인일: 2026-12-27",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2853080",
+      "name": "닭향",
+      "lat": 37.6281073096,
+      "lng": 126.5887831518,
+      "address": "경기도 김포시 대곶면 수남로21번길 24-13",
+      "category": "식당카페",
+      "description": "반려견 동반 식사 공간에 개별 방과 울타리가 있고, 입구에는 반려견 출입문과 배변봉투가 마련돼 있습니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2853080&langDiv=KOR 확인일: 2026-12-27",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_4171299",
+      "name": "불멍카페 문라이트&바베큐",
+      "lat": 37.2542241524,
+      "lng": 127.1271025997,
+      "address": "경기도 용인시 기흥구 지삼로17번길 2-10 (지곡동)",
+      "category": "식당카페",
+      "description": "반려견을 동반할 수 있는 바비큐 카페입니다. 이용할 자리의 동반 조건은 미리 확인하세요. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=4171299&langDiv=KOR 확인일: 2026-12-27",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_4158797",
+      "name": "튼튼식당 송정본점",
+      "lat": 35.1738989106,
+      "lng": 129.1966811092,
+      "address": "부산광역시 해운대구 송정광어골로 85 (송정동)",
+      "category": "식당카페",
+      "description": "반려견과 야외 테라스 좌석에서 식사할 수 있습니다. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=4158797&langDiv=KOR 확인일: 2026-12-27",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2774687",
+      "name": "쌍둥이동물농장",
+      "lat": 37.6076,
+      "lng": 129.0372,
+      "address": "강원특별자치도 강릉시 옥계면 천남리 364-49",
+      "category": "공원관광",
+      "description": "반려견과 동반 방문할 수 있는 동물농장입니다. 동물별 관람 구역과 접촉 제한은 현장 안내를 확인하세요. · 공식안내: https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2774687&langDiv=KOR 확인일: 2026-12-27",
+      "author": "한국관광공사 공개 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2767553",
+      "name": "몽토랑 산양목장",
+      "lat": 37.1819753551,
+      "lng": 128.9640992267,
+      "address": "강원특별자치도 태백시 효자1길 27-2 (화전동)",
+      "category": "공원관광",
+      "description": "대형견도 동반할 수 있지만 목장 안에서는 전용 가방·유모차·캐리어를 이용해야 합니다. 목줄만 착용한 산책은 금지되며 목줄은 지참하세요. 카페는 테라스를 이용하세요. · 공식안내: https://dangdangmap.net/pet/tour/experience?contentSeq=676 확인일: 2026-12-27",
+      "author": "강원관광재단·한국관광공사 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_4171461",
+      "name": "오랍돌이 강릉",
+      "lat": 37.7775419912,
+      "lng": 128.8743084836,
+      "address": "강원특별자치도 강릉시 죽헌길85번길 9 (지변동)",
+      "category": "숙소",
+      "description": "견종과 체중 제한 없이 사회화가 끝나고 전염성 질환이 없는 반려견이 동반 입실할 수 있습니다. 여러 마리는 예약 전 문의를 권합니다. 마킹이나 배변 실수가 있으면 매너벨트가 필수입니다. 목줄 해제는 객실별 마당에서만 가능하며 객실에 혼자 두지 마세요. · 공식안내: https://dangdangmap.net/pet/tour/sleep?contentSeq=869 확인일: 2026-12-27",
+      "author": "강원관광재단·한국관광공사 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2923158",
+      "name": "카페 하추리",
+      "lat": 38.0197,
+      "lng": 128.282,
+      "address": "강원특별자치도 인제군 인제읍 하추로 187",
+      "category": "식당카페",
+      "description": "실내에서도 펫티켓을 지키며 반려견과 함께 이용할 수 있습니다. · 공식안내: https://dangdangmap.net/pet/tour/drink?contentSeq=635 확인일: 2026-12-27",
+      "author": "강원관광재단·한국관광공사 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2820425",
+      "name": "엔드투앤드",
+      "lat": 37.7874179163,
+      "lng": 128.926016638,
+      "address": "강원특별자치도 강릉시 창해로 245 (강문동)",
+      "category": "식당카페",
+      "description": "야외 공간에 반려견 동반이 가능하며 견종·체중 제한은 없습니다. 이동장 또는 유모차를 준비하고 이용 방법은 매장에 확인하세요. · 공식안내: https://dangdangmap.net/pet/tour/drink?contentSeq=640 확인일: 2026-12-27",
+      "author": "강원관광재단·한국관광공사 관광자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2751431",
+      "name": "조개포차",
+      "lat": 37.3418291986,
+      "lng": 126.6866570562,
+      "address": "경기도 시흥시 오이도로 215 (1,2층 정왕동)",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 일반음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2783392",
+      "name": "겟인상북",
+      "lat": 35.3972983983,
+      "lng": 129.054534557,
+      "address": "경상남도 양산시 상북면 양산대로 1456 (1층일부)",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 휴게음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2833669",
+      "name": "동막골숯불닭갈비",
+      "lat": 38.0878842058,
+      "lng": 127.0831725899,
+      "address": "경기도 연천군 연천읍 동내로 35",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 일반음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2665682",
+      "name": "카페 여주",
+      "lat": 37.2643805635,
+      "lng": 127.7191304358,
+      "address": "경기도 여주시 강천면 강문로 703",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 일반음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2853490",
+      "name": "갈비생각 광릉수목원본점",
+      "lat": 37.7780077504,
+      "lng": 127.1161403671,
+      "address": "경기도 포천시 소흘읍 광릉수목원로 1189",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 일반음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2863143",
+      "name": "늘푸른정원",
+      "lat": 37.6153322292,
+      "lng": 127.2796205817,
+      "address": "경기도 남양주시 와부읍 수레로640번길 77 (2층)",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 휴게음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2870560",
+      "name": "송포1357",
+      "lat": 34.9645014913,
+      "lng": 128.0417290004,
+      "address": "경상남도 사천시 해안관광로 363 (송포동)",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 휴게음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2891600",
+      "name": "2번창고",
+      "lat": 37.6951504693,
+      "lng": 126.4782940209,
+      "address": "인천광역시 강화군 불은면 강화동로 680",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 일반음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_4135490",
+      "name": "베토벤하우스",
+      "lat": 37.4432488863,
+      "lng": 126.4048676902,
+      "address": "인천광역시 영종구 용유서로2번길 11 (1,2층 남북동)",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 일반음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_4130924",
+      "name": "연다원",
+      "lat": 35.4912025301,
+      "lng": 126.6277869876,
+      "address": "전북특별자치도 고창군 아산면 복분자로 184-81",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 휴게음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_4081915",
+      "name": "양구농사꾼",
+      "lat": 38.1170289773,
+      "lng": 127.9811636646,
+      "address": "강원특별자치도 양구군 양구읍 파로호로 937-30",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 일반음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_4062722",
+      "name": "키카페(Quay Cafe)",
+      "lat": 37.4577045704636,
+      "lng": 126.357802008969,
+      "address": "인천광역시 영종구 왕산마리나길 143 (왕산마리나 1층 A-106호 을왕동)",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 일반음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2906595",
+      "name": "하소로커피",
+      "lat": 33.29574462544849,
+      "lng": 126.21769000904973,
+      "address": "제주특별자치도 제주시 한경면 불그못로 72 (1층)",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 휴게음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_3563192",
+      "name": "화계절",
+      "lat": 36.86710726130991,
+      "lng": 127.40756698020063,
+      "address": "충청북도 진천군 진천읍 건송안길 37",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 일반음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2901652",
+      "name": "마을카페 안녕",
+      "lat": 35.4234201487,
+      "lng": 127.6777771322,
+      "address": "경상남도 함양군 마천면 창원아랫길 25-12",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 휴게음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2873004",
+      "name": "스테이케이션",
+      "lat": 35.0242316635,
+      "lng": 126.7790330194,
+      "address": "전남광주통합특별시 나주시 석전2길 18 (1층 빛가람동)",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 일반음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    },
+    {
+      "id": "pet_20261227_kto_2902383",
+      "name": "시오스",
+      "lat": 37.5367970848,
+      "lng": 127.2096005652,
+      "address": "경기도 하남시 하남대로739번길 70 (1, 2층 신장동)",
+      "category": "식당카페",
+      "description": "식약처에 반려동물 동반 가능 일반음식점으로 등록돼 있습니다. 이용할 좌석과 체중·이동장 기준은 방문 전 업소에 확인하세요. · 공식안내: https://www.foodsafetykorea.go.kr/portal/petKorea.do 확인일: 2026-12-27",
+      "author": "식품의약품안전처·한국관광공사 공개자료 대조",
+      "status": "approved",
+      "created_at": "2026-12-27T15:31:29.669Z"
+    }
+  ],
+  "withdrawn": [
+    {
+      "id": "gocamping_8088",
+      "name": "별바라기 캠핑 펜션",
+      "contentId": "2908646",
+      "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2908646&langDiv=KOR",
+      "previous": "https://gocamping.or.kr/bsite/camp/info/read.do?c_no=8088",
+      "reason": "기존 고캠핑 허용 안내와 한국관광공사 동반 불가 안내가 상충하여 재확인 전 공개 보류",
+      "checked": "2026-12-27",
+      "category": "캠핑"
+    },
+    {
+      "id": "gocamping_100176",
+      "name": "화양숲노리캠핑장",
+      "contentId": "2908043",
+      "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2908043&langDiv=KOR",
+      "previous": "https://gocamping.or.kr/bsite/camp/info/read.do?c_no=100176",
+      "reason": "기존 고캠핑 허용 안내와 한국관광공사 동반 불가 안내가 상충하여 재확인 전 공개 보류",
+      "checked": "2026-12-27",
+      "category": "캠핑"
+    },
+    {
+      "id": "gocamping_8199",
+      "name": "두루웰 캠핑장",
+      "contentId": "2908935",
+      "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2908935&langDiv=KOR",
+      "previous": "https://gocamping.or.kr/bsite/camp/info/read.do?c_no=8199",
+      "reason": "기존 고캠핑 허용 안내와 한국관광공사 동반 불가 안내가 상충하여 재확인 전 공개 보류",
+      "checked": "2026-12-27",
+      "category": "캠핑"
+    },
+    {
+      "id": "gocamping_100106",
+      "name": "속리산 시어동 캠핑장",
+      "contentId": "2909365",
+      "source": "https://conlab.visitkorea.or.kr/TAP/#/hubTourSearchCatDetail?contentId=2909365&langDiv=KOR",
+      "previous": "https://gocamping.or.kr/bsite/camp/info/read.do?c_no=100106",
+      "reason": "기존 고캠핑 허용 안내와 한국관광공사 동반 불가 안내가 상충하여 재확인 전 공개 보류",
+      "checked": "2026-12-27",
+      "category": "캠핑"
+    },
+    {
+      "id": "mfds_20261111_4ac45d1f8ffa073c76",
+      "name": "봉구비어 부개점",
+      "contentId": null,
+      "source": "https://dongnelog.com/b/1376816354105014",
+      "previous": "https://www.foodsafetykorea.go.kr/portal/petKorea.do",
+      "reason": "봉구비어 부개점 동일 상호·주소의 폐업 신고 및 식약처 목록 대조. 재개 여부 확인 전 공개 보류",
+      "checked": "2026-12-28",
+      "category": "식당카페"
+    },
+    {
+      "id": "mfds_20261111_b27a15a447b730e639",
+      "name": "카페, 스페이드",
+      "contentId": null,
+      "source": "https://dongnelog.com/b/1514783778350079",
+      "previous": "https://www.foodsafetykorea.go.kr/portal/petKorea.do",
+      "reason": "카페, 스페이드 동일 상호·주소·호실의 폐업 신고 및 식약처 목록 대조. 재개 여부 확인 전 공개 보류",
+      "checked": "2026-12-28",
+      "category": "식당카페"
+    },
+    {
+      "id": "kto_fa71b483-c6b9-4547-b2d4-e15dc914c817",
+      "name": "카페 앙 그랑",
+      "contentId": "2836602",
+      "source": "https://dongnelog.com/b/3894209216529777",
+      "previous": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=fa71b483-c6b9-4547-b2d4-e15dc914c817",
+      "reason": "카페 앙 그랑 동일 상호·주소의 인허가 폐업 기록. 재개 여부 확인 전 공개 보류",
+      "checked": "2026-12-28",
+      "category": "식당카페"
+    },
+    {
+      "id": "kto_daf82549-bd0f-45da-991a-7794b1a50d38",
+      "name": "양지파인펫파크",
+      "contentId": "3022888",
+      "source": "https://www.pineresort.com/Board/BoardView.aspx?cfgid=notice&post=10279",
+      "previous": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=daf82549-bd0f-45da-991a-7794b1a50d38",
+      "reason": "운영사 공지에 따라 양지파인펫파크 영업 종료",
+      "checked": "2026-12-28",
+      "category": "공원관광"
+    },
+    {
+      "id": "kto_8d60c5e0-6fc4-4863-a0bb-5c880ea68721",
+      "name": "양지파인리조트",
+      "contentId": "136632",
+      "source": "https://www.pineresort.com/Board/BoardView.aspx?cfgid=notice&post=10279",
+      "previous": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=8d60c5e0-6fc4-4863-a0bb-5c880ea68721",
+      "reason": "기존 동반 허용 근거였던 펫파크 운영 종료. 객실 동반 재확인 전 공개 보류. 숙소 폐업 판정 아님",
+      "checked": "2026-12-28",
+      "category": "숙소"
+    },
+    {
+      "id": "kto_new_20261020_2855760",
+      "name": "텐독스",
+      "contentId": "2855760",
+      "source": "https://dongnelog.com/b/408593641985515",
+      "previous": "https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2855760&langDiv=KOR",
+      "reason": "텐독스 동일 상호·도로명 주소의 인허가 폐업 자료와 사업자 폐업 자료 대조. 재개 여부 확인 전 공개 보류",
+      "checked": "2026-12-28",
+      "secondSource": "https://bizno.net/article/5745500248",
+      "category": "식당카페"
+    }
+  ],
+  "updates": [
+    {
+      "id": "kto_new_20261020_128101",
+      "description": "일부구역 동반가능 · 동반가능동물: 전 견종 동반 가능 · 동반시 필요사항: 인식표, 목줄, 입마개 필수 · 동반 관련 상세정보: 출렁다리는 반려동물 동반 금지입니다. 배변봉투와 물티슈를 준비하고 배변 즉시 수거하세요. · 문의: 033-440-2557, 2575 · 실내·객실·체험시설의 별도 출입 허용을 뜻하지 않습니다. 현재 운영·예약·허용 구역은 방문 전 확인해 주세요. · 공식안내: https://dangdangmap.net/pet/tour/spot?contentSeq=318 확인일: 2026-12-27",
+      "source": "https://dangdangmap.net/pet/tour/spot?contentSeq=318",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "c296",
+      "description": "반려견과는 목줄을 착용하고 고덕천 산책길을 이용하세요. 종점인 고덕수변생태공원은 반려견 출입 금지 구역입니다. 공원에 들어가기 전에 돌아오세요. 4km·90분은 공원까지 포함한 일반 코스 기준입니다. 삼성엔지니어링에서 고덕교와 에코하우스 방향으로 이어집니다. 배변봉투를 준비하세요. 유모차·휠체어 이용이 어렵습니다. 공식안내: https://gil.seoul.go.kr/trail/view.do?key=2405200010&sc_trailSn=88&sc_trailSeCd=SE004 · 확인일: 2026-10-01 · 공식소요: 90분 · 공식지도: https://map.seoul.go.kr/smgis2/poiViewMap?ti=100715&pi=C_001&lang=ko",
+      "source": "https://gil.seoul.go.kr/trail/view.do?key=2405200010&sc_trailSn=88&sc_trailSeCd=SE004",
+      "checked": "2026-12-27"
+    }
+  ]
+}

@@ -49,10 +49,12 @@ test('ordinary catalogue and discover records stay complete; new preparation ent
  const cafes=readFileSync('places/cafes/index.html','utf8');assert(cafes.includes('data-place-curation="quality11"'));assert(cafes.includes('id="hub-results"'));
  const newDining=['docs/expansion-20261111/batch.json','docs/expansion-20261112/proof.json']
   .flatMap(file=>JSON.parse(readFileSync(file,'utf8')).places)
-  .concat(...['20261201','20261204'].map(date=>JSON.parse(readFileSync('docs/expansion-'+date+'/batch.json','utf8')).facilities))
+  .concat(...['20261201','20261204','20261227-review'].map(date=>JSON.parse(readFileSync('docs/expansion-'+date+'/batch.json','utf8')).facilities))
   .filter(r=>r.category==='식당카페').length;
  const withdrawnDining=readFileSync('docs/pet-access-full-20261111/decisions.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(r=>r.category==='식당카페'&&r.status!=='keep').length;
- assert(cafes.includes('전체 '+(1107+newDining-withdrawnDining-1).toLocaleString('ko-KR')+'곳'));
+ const reviewHolds=JSON.parse(readFileSync('docs/expansion-20261227-review/batch.json','utf8')).withdrawn;
+ const heldDining=reviewHolds.filter(row=>row.category==='식당카페').length;
+ assert(cafes.includes('전체 '+(1107+newDining-withdrawnDining-1-heldDining).toLocaleString('ko-KR')+'곳'));
  const directory=readFileSync('discover.html','utf8');assert(directory.includes('data-directory-curation'));assert(directory.includes('id="place-results"'));
  const home=readFileSync('index.html','utf8'),handler=home.slice(home.indexOf("if(sharedCourseId && allCourses().some"),home.indexOf('} else if(sharedFacilityId)'));
  assert(handler.includes("params.get('prepare')==='walk'"));assert(handler.includes('prepareCourseWalk(sharedCourseId)'));assert(!/startWalk|watchPosition|getCurrentPosition/.test(handler));

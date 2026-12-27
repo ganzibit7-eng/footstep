@@ -9,7 +9,7 @@ const aliases=Object.freeze({"pub1788410826322_105_jfi5vc":"pub1788410826322_104
 const resolveId=id=>aliases[String(id)]||String(id);
 const get=value=>categories.find(c=>c.category===value)||{category:value,label:value||'동반 장소',emoji:'📍',poi:'place'};
 // Retain exclusions across imports, even when the source still lists a place.
-const excludedIds=new Set(['kto_new_20261020_2830203']);
+const excludedIds=new Set(['kto_new_20261020_2830203','gocamping_8088','gocamping_100176','gocamping_8199','gocamping_100106','mfds_20261111_4ac45d1f8ffa073c76','mfds_20261111_b27a15a447b730e639','kto_fa71b483-c6b9-4547-b2d4-e15dc914c817','kto_daf82549-bd0f-45da-991a-7794b1a50d38','kto_8d60c5e0-6fc4-4863-a0bb-5c880ea68721','kto_new_20261020_2855760']);
 const isExcluded=id=>excludedIds.has(resolveId(id));
 const api=Object.freeze({categories,get,aliases,resolveId,isExcluded});
 if(typeof module==='object'&&module.exports)module.exports=api;else root.FacilityInfo=api;

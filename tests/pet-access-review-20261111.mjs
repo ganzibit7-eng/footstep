@@ -50,7 +50,8 @@ test('every reviewed course and place is accounted for across publication and se
  // A later operator correction supersedes the original approval. Require an
  // explicit record for any change to the previously approved population.
  // See docs/dalbitsae-correction-20261215.md (operator prohibits pets).
- assert.deepEqual(withdrawn,[['kto_new_20261020_2830203','달빛새 베이커리앤카페']]);
+ const latestHolds = require('../docs/expansion-20261227-review/batch.json').withdrawn;
+ assert.deepEqual(withdrawn.sort(),[['kto_new_20261020_2830203','달빛새 베이커리앤카페'],...latestHolds.map(x=>[x.id,x.name])].sort());
  assert.deepEqual(review.courses,decisions.filter(r=>r.category==='course'&&r.status!=='keep').map(r=>r.id).sort());
  assert.deepEqual(review.facilities,decisions.filter(r=>r.category!=='course'&&r.status!=='keep').map(r=>r.id).sort());
  assert.equal(expansion.baseline.courses,review.reviewed.courses-review.courses.length+laterCourses.length);

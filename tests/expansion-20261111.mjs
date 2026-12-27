@@ -18,7 +18,8 @@ const proof=readJSON(prefix+'source-proof.json');
 const graph=readJSON(prefix+'route-proof.json');
 const catalogue=require('./search-records.cjs')();
 const publicPaths=new Set(catalogue.map(row=>row.path));
-const held=new Set(readJSON('data/pet-access-review-holds-20261111.json').facilities);
+const held=new Set([...readJSON('data/pet-access-review-holds-20261111.json').facilities,
+ ...readJSON('docs/expansion-20261227-review/batch.json').withdrawn.map(row=>row.id)]);
 const normalize=s=>s.normalize('NFKC').replace(/^\s*(?:주식회사|\(주\))\s*/,'').replace(/[^가-힣0-9a-z]/gi,'').toLowerCase();
 const road=s=>s.match(/([가-힣A-Za-z0-9·.]+(?:로|길))\s*(\d+(?:-\d+)?)(?=[^\d-]|$)/)?.slice(1);
 

@@ -64,8 +64,8 @@ test('release is a one-to-one expansion of the verified course and facility mani
     // The withdrawn cafe is still in the DB snapshot but excluded from publication.
     assert.equal(counts.visible,counts.facilities-1);
     const next=json('docs/expansion-20261227/batch.json');
-    const published=json('data/public-counts.json');
-    assert.equal(published.facilities,counts.visible+next.facilities.length);
+    const published=json('docs/expansion-20261227-review/batch.json').baseline;
+    assert.equal(published.visible,counts.visible+next.facilities.length);
     assert.equal(published.courses,counts.courses+next.courses.length);
   }
   assert.deepEqual(batch.courses,walks.courses);

@@ -23,6 +23,10 @@ exclude:
   - trip-stays.json
   - data/pet-access-review-holds-20261111.json
   - assets/place-photos
+  # Original photographs exclusive to three withheld venues, retained in Git.
+  - assets/place-supplement/kto-2855760-0bc834c7bd38.jpg
+  - assets/place-supplement/kto-2908935-6e8fc164a978.jpg
+  - assets/place-supplement/kto-2909365-0d9ae3e1842b.jpg
   # Identical originals are already delivered by the photo host.
   - assets/course-photos/pet_20261012c_7e99f62ea7a1.jpg
   - assets/course-photos/pet_20261012c_3d1bcd015920.jpg
@@ -1054,3 +1058,57 @@ exclude:
   - assets/course-photos/duru_T_CRS_MNG0000001659.webp
   - assets/course-photos/duru_T_CRS_MNG0000003721.webp
   - assets/course-photos/duru_T_CRS_MNG0000002859.webp
+  # Retired course photos only. Keep files and credits in version control.
+  - assets/course-photos/c337.webp
+  - assets/course-photos/c338.webp
+  - assets/course-photos/c339.webp
+  - assets/course-photos/c340.webp
+  - assets/course-photos/c341.webp
+  - assets/course-photos/c416.webp
+  - assets/course-photos/duru_T_CRS_MNG0000001649.webp
+  - assets/course-photos/duru_T_CRS_MNG0000001517.webp
+  - assets/course-photos/duru_T_CRS_MNG0000004390.webp
+  - assets/course-photos/duru_T_CRS_MNG0000004913.webp
+  - assets/course-photos/duru_T_CRS_MNG0000004470.webp
+  - assets/course-photos/c413.webp
+  - assets/course-photos/duru_T_CRS_MNG0000003656.webp
+  - assets/course-photos/duru_T_CRS_MNG0000000663.webp
+  - assets/course-photos/duru_T_CRS_MNG0000000665.webp
+  - assets/course-photos/duru_T_CRS_MNG0000005441.webp
+  - assets/course-photos/duru_T_CRS_MNG0000001099.webp
+  - assets/course-photos/duru_T_CRS_MNG0000005547.webp
+  - assets/course-photos/duru_T_CRS_MNG0000005544.webp
+  - assets/course-photos/duru_T_CRS_MNG0000004393.webp
+  - assets/course-photos/duru_T_CRS_MNG0000005234.webp
+  - assets/course-photos/duru_T_CRS_MNG0000005577.webp
+  - assets/course-photos/duru_T_CRS_MNG0000001396.webp
+  - assets/course-photos/duru_T_CRS_MNG0000001094.webp
+  - assets/course-photos/duru_T_CRS_MNG0000001456.webp
+  - assets/course-photos/duru_T_CRS_MNG0000001231.webp
+  - assets/course-photos/duru_T_CRS_MNG0000000683.webp
+  - assets/course-photos/duru_T_CRS_MNG0000003769.webp
+  - assets/course-photos/duru_T_CRS_MNG0000005449.webp
+  - assets/course-photos/duru_T_CRS_MNG0000003809.webp
+  - assets/course-photos/duru_T_CRS_MNG0000000243.webp
+  - assets/course-photos/duru_T_CRS_MNG0000004911.webp
+  - assets/course-photos/duru_T_CRS_MNG0000001097.webp
+  - assets/course-photos/duru_T_CRS_MNG0000005452.webp
+  - assets/course-photos/duru_T_CRS_MNG0000003710.webp
+  - assets/course-photos/duru_T_CRS_MNG0000003446.webp
+  - assets/course-photos/duru_T_CRS_MNG0000005448.webp
+  - assets/course-photos/duru_T_CRS_MNG0000003653.webp
+  - assets/course-photos/duru_T_CRS_MNG0000003713.webp
+  - assets/course-photos/duru_T_CRS_MNG0000001310.webp
+  - assets/course-photos/duru_T_CRS_MNG0000001464.webp
+  - assets/course-photos/duru_T_CRS_MNG0000001383.webp
+  - assets/course-photos/duru_T_CRS_MNG0000000479.webp
+  - assets/course-photos/duru_T_CRS_MNG0000003437.webp
+  - assets/course-photos/duru_T_CRS_MNG0000001457.webp
+  - assets/course-photos/duru_T_CRS_MNG0000005077.webp
+  - assets/course-photos/duru_T_CRS_MNG0000003772.webp
+  - assets/course-photos/duru_T_CRS_MNG0000005450.webp
+  - assets/course-photos/duru_T_CRS_MNG0000002684.webp
+  - assets/course-photos/duru_T_CRS_MNG0000003643.webp
+  - assets/course-photos/duru_T_CRS_MNG0000002714.webp
+  - assets/course-photos/duru_T_CRS_MNG0000000433.webp
+  - assets/course-photos/duru_T_CRS_MNG0000000250.webp
