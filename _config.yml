@@ -7,6 +7,22 @@ exclude:
   - tests
   - supabase
   - infrastructure
+  # Keep internal logs and generator inputs in Git, outside the deployed site.
+  - ADMIN_DASHBOARD_PROGRESS.md
+  - PLATFORM_PHASE2_PROGRESS.md
+  - PLATFORM_PHASE3_PROGRESS.md
+  - data/pet-care/verified-locations.json
+  - data/place-count-summary.json
+  - data/place-external-links.json
+  - data/place-review-holds-20261107.json
+  # The same credits ship in course-photos.js and the course pages.
+  - assets/course-photos/credits.json
+  # Retired preview only. Keep the responsive park posters and player frames.
+  - hero-park-16-preview.js
+  - hero-park-preview.css
+  - assets/hero-park-preview/dog-pair-v1.webp
+  - assets/hero-running-dog-sprite-v2.webp
+  - assets/hero-running-dog-v1.webp
   # Retired personal route capture and journal clients.
   - "index .html"
   - hero-park-preview.html
