@@ -9,7 +9,7 @@ const nextReview = require('../docs/place-enrichment-followup-20261113/verificat
 const followup = {conditions:[...previousReview.conditions,...nextReview.conditions],holds:[...previousReview.holds,...nextReview.holds],photos:[...previousReview.photos,...nextReview.photos]};
 const followupSources=new Map(followup.conditions.map(row=>[row.id,row.source]));
 const batches=['20261201','20261204','20261227'].map(date=>require('../docs/expansion-'+date+'/proof.json'));
-const reviewedPlaces=require('../docs/expansion-20261227-review/proof.json').filter(e=>!e.access);
+const reviewedPlaces=[...require('../docs/expansion-20261227-review/proof.json'),...require('../docs/expansion-20261229/proof.json')].filter(e=>!e.access);
 batches.push({
  photos:reviewedPlaces.map(e=>({id:e.id,source:e.photo.source,photo:e.photo})),
  facilities:reviewedPlaces.map(e=>({id:e.id,policySource:e.source}))

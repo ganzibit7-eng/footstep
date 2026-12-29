@@ -433,3 +433,8 @@ body.editorial-detail{margin:0;background:#faf8f1;color:#243c32;font-family:syst
 .editorial-detail .detail-visit-note{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-block-start:16px}
 .editorial-detail .detail-visit-note [role=status]{font-size:.9rem}
 .editorial-detail .detail-visit-note textarea{box-sizing:border-box;width:100%;padding:10px;font:inherit;font-size:1rem;line-height:1.55;resize:vertical}
+
+/* Shared styles for the original fields in a place’s source notes. */
+#detail-sources .detail-source-notes .raw-row{margin:8px 0}
+#detail-sources .detail-source-notes .raw-row>dt{font-weight:700;font-size:12px}
+#detail-sources .detail-source-notes .raw-value{margin:3px 0 0;font-size:13px;line-height:1.65;overflow-wrap:anywhere}

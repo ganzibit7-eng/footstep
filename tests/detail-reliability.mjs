@@ -46,6 +46,7 @@ test('home content and all search records stay intact after approved home remova
  const publishedHome=normalize(fs.readFileSync('index.html','utf8'));
  // The shared shell filters the withdrawn cafe before sending data to the map.
  const homeBeforeFacilityExclusion=publishedHome
+  .replace('place-photos.js?v=20261229-venues','place-photos.js?v=20261227-review')
   .replace(/(course-photos|course-addresses|course-pet-access)\.js\?v=20261227-review/g,'$1.js?v=20261204-expansion')
   .replace('place-photos.js?v=20261227-review','place-photos.js?v=20261227-outlets')
   .replace('facility-info.js?v=20261227-review','facility-info.js?v=20261215-place-exclusion')

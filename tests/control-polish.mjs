@@ -46,7 +46,7 @@ test('a delayed points response uses the current viewport after screen rotation'
 });
 test('all generated user pages use current shared styles; home has no detail/list stylesheet',()=>{
  const files=execFileSync('git',['ls-files','-z','--','*.html'],{encoding:'utf8',maxBuffer:10000000}).split('\0').filter(Boolean);let covered=0;
- for(const file of files){if(/^(?:tests|docs|admin)/.test(file))continue;const h=readFileSync(file,'utf8'),links=[...h.matchAll(/<link\b[^>]*href="\/(detail-editorial|listing-editorial|internal-pages|product-ui|design-system|legal)\.css\?v=([^"?]+)"/g)];if(h.includes('data-detail-template=')||h.includes('data-listing-template='))assert(links.length,file);if(links.length)covered++;for(const link of links)assert.equal(link[2],controlAssetVersion(link[1]),file);}
+ for(const file of files){if(/^(?:tests|docs|admin)/.test(file))continue;const h=readFileSync(file,'utf8'),links=[...h.matchAll(/<link\b[^>]*href="\/(detail-editorial|listing-editorial|internal-pages|product-ui|design-system|legal)\.css\?v=([^"?]+)"/g)];if(h.includes('data-detail-template=')||h.includes('data-listing-template='))assert(links.length,file);if(links.length)covered++;for(const link of links)assert.equal(link[2],controlAssetVersion(link[1],h),file);}
  const counts=JSON.parse(readFileSync('data/public-counts.json','utf8'));
  const professional=JSON.parse(readFileSync('data/place-count-summary.json','utf8')).professionalPlaces;
  const minimum=counts.courses+counts.facilities+professional+38+1100;

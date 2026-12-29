@@ -13,7 +13,7 @@ const detail = path => fs.readFileSync('.' + path + 'index.html','utf8');
 
 test('reviewed additions and withdrawals reconcile with publication and discovery', () => {
   assert.equal(counts.courses, batch.baseline.courses + batch.courses.length);
-  assert.equal(counts.facilities, batch.baseline.visible + batch.facilities.length - batch.withdrawn.length);
+  assert.equal(require('../docs/expansion-20261229/batch.json').baseline.visible, batch.baseline.visible + batch.facilities.length - batch.withdrawn.length);
   assert.equal(paths.size, search.length);
   for (const [folder, total] of [['courses', counts.courses], ['places', counts.facilities]]) {
     assert.equal(search.filter(r => r.path.startsWith('/' + folder + '/')).length, total);

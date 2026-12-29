@@ -365,11 +365,13 @@ export function editorialDetail(html,{relatedIndex=sharedRelatedIndex}={}){
  const editorialIntro=kind==='course'&&description?section('detail-about','코스 소개',editedDescription):distinctIntro.length?section('detail-about',kind==='dining'?'이 공간의 이야기':'장소 소개',distinctIntro.map(s=>'<p>'+esc(s)+'</p>').join('')):'';
  const original=description&&(kind!=='course'||editedDescription!==description)?'<details class="detail-original"><summary>등록 안내 원문</summary><div>'+description+'</div></details>':'';
  const remaining=nodes.filter((n,i)=>!used.has(i)&&!/^<p class="meta"/.test(n)).join('');
- const sourceNotes=sources.join('')+provenance.join('')+remaining+(condition||visit?'<details class="detail-raw-fields"><summary>동반·운영 항목 원문</summary><div>'+condition+visit+'</div></details>':'');
+ let sourceNotes=sources.join('')+provenance.join('')+remaining+(condition||visit?'<details class="detail-raw-fields"><summary>동반·운영 항목 원문</summary><div>'+condition+visit+'</div></details>':'');
  const uniqueLinks=new Map();for(const m of sourceNotes.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g))if(!uniqueLinks.has(m[1]))uniqueLinks.set(m[1],m[0]);
  const dates=[...new Set(text(sourceNotes).match(/\d{4}-\d{2}-\d{2}/g)||[])];
  const dateRows=[['동반 자료',sources.join('')],['운영·방문 자료',provenance.join('')],['등록·공식 안내',remaining]].map(([label,raw])=>({label,value:[...new Set(text(raw).match(/\d{4}-\d{2}-\d{2}/g)||[])].join(' · ')})).filter(r=>r.value);
  const trust=trustHTML(trustLabels(kind,petRows,{links:[...uniqueLinks.keys()],dates:dateRows.flatMap(r=>r.value.split(' · ')),historical:sourceNotes.includes('과거에 작성된 참고 자료'),conflict:cautions.length>0}));
+ const placeNotes=!professional&&kind!=='course'&&kind!=='amenity';
+ if(placeNotes)sourceNotes=compactPlaceNotes(sourceNotes,uniqueLinks);
  const sourceSection=section('detail-sources','자료와 방문 전 확인',dl(dateRows,'detail-proof-dates')+'<p class="detail-caption">자료에 표시된 검토·조회 날짜입니다. 현장 방문이나 운영정책 갱신 확인을 뜻하지 않습니다. 당일 출입·예약·요금은 방문 전에 확인해 주세요.</p><div class="detail-source-links">'+[...uniqueLinks.values()].join(' ')+'</div>'+moreSources.join('')+original+'<details class="detail-source-notes"><summary>출처별 확인 기록과 주의사항</summary><div>'+sourceNotes+'</div></details>');
  const links=professional?careBack:'<a class="detail-back" data-detail-back href="'+(kind==='course'?'/discover.html?kind=courses#find-place':'/discover.html?kind=facilities#find-place')+'">← 목록으로</a>';
  const tabs='<nav class="detail-sections" aria-label="상세 정보 바로가기">'+(kind==='course'?'<a href="#detail-route">산책 경로</a>':'')+'<a href="#detail-conditions">'+(kind==='course'?'코스 정보':professional?'등록 정보':'동반 조건')+'</a>'+(kind==='course'?'':'<a href="#detail-visit">방문 준비</a>')+(kind==='course'&&relatedIndex&&html.includes('3km 이내 애견동반 장소')?'<a href="#detail-companions">함께 갈 장소</a>':'')+'<a href="#detail-sources">출처·주의사항</a></nav>';
@@ -396,4 +398,16 @@ export function editorialDetail(html,{relatedIndex=sharedRelatedIndex}={}){
  html=html.replace(/<script>\s*\(function\(\)\{\s*var button=document\.getElementById\('share-detail'\)[\s\S]*?<\/script>/,'');
  html=relatedCards(html,relatedIndex);
  return cardReliability(detailReliability(html));
+}
+
+// Reuse the correction link already shown in detail-source-links. Only collapse
+// identical notices within the same place. Never combine separate photo credits.
+export function compactPlaceNotes(notes, links) {
+ const seen=new Set();
+ return notes.replace(/<a href="(mailto:contact@balzaguk\.com\?subject=[^"]*)" style="font-size:13px">정보 수정 제보 ↗<\/a>/g,
+    (tag,href)=>links.get(href)===tag?'':tag)
+  .replace(/<details class="place-official-notes">(?:(?!<details)[\s\S])*?<\/details>|<p style="font-size:12px(?:;margin:10px 0 0)?">(?:(?!<\/p>)[\s\S])*?<\/p>/g,
+    tag=>{if(seen.has(tag))return '';seen.add(tag);return tag;})
+  .replaceAll('<div style="margin:8px 0"><dt style="font-weight:700;font-size:12px">','<div class="raw-row"><dt>')
+  .replaceAll('<dd style="margin:3px 0 0;font-size:13px;line-height:1.65;overflow-wrap:anywhere">','<dd class="raw-value">');
 }

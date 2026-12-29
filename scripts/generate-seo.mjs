@@ -132,7 +132,12 @@ const addressFor = item => {
  const candidate=compact(CourseInfo.cleanDescription(item.description)).split(' · ')[0];
  return REGIONS.some(r=>r[2].includes(candidate.split(' ')[0])) && candidate.includes(' ') ? candidate : '';
 };
-const regionFor = item => REGIONS.find(r => r[2].includes(addressFor(item).split(' ')[0])) || (Array.isArray(item.tags) ? REGIONS.find(r => item.tags.some(tag=>r[2].includes(tag))) : undefined);
+const regionFor = item => {
+ const [province,district]=addressFor(item).split(' ');
+ // Keep the supplied address intact and use the existing Gwangju search area.
+ if(province==='전남광주통합특별시' && /^(동구|서구|남구|북구|광산구)$/.test(district))return REGIONS.find(r=>r[0]==='gwangju');
+ return REGIONS.find(r=>r[2].includes(province)) || (Array.isArray(item.tags) ? REGIONS.find(r=>item.tags.some(tag=>r[2].includes(tag))) : undefined);
+};
 const coordinateMetroRegion = item => {
  const lat=Number(item.lat), lng=Number(item.lng);
  if(!Number.isFinite(lat)||!Number.isFinite(lng)) return null;
