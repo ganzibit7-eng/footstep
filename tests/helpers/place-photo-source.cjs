@@ -5,6 +5,9 @@ const decemberPhotos=new Map(['20261201','20261204'].flatMap(date=>require('../.
 for(const row of [...require('../../docs/expansion-20261227-review/proof.json'),...require('../../docs/expansion-20261229/proof.json')]){
  if(!row.access)decemberPhotos.set(row.photo.src,row);
 }
+for(const row of require('../../docs/verified-photos-20261229/proof.json')){
+ if(row.photo.photoKind==='kto-verified-photo')decemberPhotos.set(row.photo.src,row);
+}
 module.exports=function verifySource(p){
  assert(!['Type2','Type4'].includes(p.rightsType));
  if(decemberPhotos.has(p.src)){

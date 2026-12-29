@@ -3,10 +3,21 @@ import Conditions from '../place-conditions.js';const Evidence=Conditions.eviden
 import CourseInfo from '../course-info.js';import Presentation from '../place-presentation.js';
 import Media from '../card-media.js';
 import {factLabel} from './detail-reliability.mjs';
+import {reviewedFacts} from './reviewed-pet-facts.mjs';
+// Bound only for this build's public course objects by setRelatedIndex.
+const courseStatuses=new WeakMap();
+export function setCourseStatus(item,status){courseStatuses.set(item,status);}
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function cardFacts(item,type){
- if(type.table==='facilities')return Presentation.cardSummary([...Conditions.get(item),...Presentation.visitRows(Evidence.visit(item)?.rows||[])],{kind:item.category,caution:Boolean(Evidence.caution(item)),limit:3});
- if(type.table==='courses'){const time=CourseInfo.walkTime(item.description,item.distance);return [...((item.tags||[]).includes('동반 확인 필요')?[{label:'동반 확인 필요',value:'경로 자료만 확인했습니다. 동반 허용 범위는 운영기관에 확인해 주세요.'}]:[]),{label:'등록 거리',value:item.distance||'미확인'},{label:'등록 난이도',value:item.diff||'미확인'},...(time.minutes?[{label:time.official?'공식 안내 시간':'평지 예상 시간',value:time.minutes+'분'}]:[])];}
+ if(type.table==='facilities')return reviewedFacts(item)||Presentation.cardSummary([...Conditions.get(item),...Presentation.visitRows(Evidence.visit(item)?.rows||[])],{kind:item.category,caution:Boolean(Evidence.caution(item)),limit:3});
+ if(type.table==='courses'){
+  const time=CourseInfo.walkTime(item.description,item.distance),status=courseStatuses.get(item);
+  const distance=item.distance||'미확인',difficulty=item.diff||'미확인';
+  const metrics=status&&distance==='미확인'&&difficulty==='미확인'
+   ?[{label:'경로 정보',value:status},{label:'거리·난이도',value:'미확인'}]
+   :[{label:status?status+' · 등록 거리':'등록 거리',value:distance},{label:'등록 난이도',value:difficulty}];
+  return [...((item.tags||[]).includes('동반 확인 필요')?[{label:'동반 확인 필요',value:'경로 자료만 확인했습니다. 동반 허용 범위는 운영기관에 확인해 주세요.'}]:[]),...metrics,...(time.minutes?[{label:time.official?'공식 안내 시간':'평지 예상 시간',value:time.minutes+'분'}]:[])];
+ }
  return [{label:'방문 전 확인',value:'시설 위치·작동·수거 여부는 상세 안내를 확인해 주세요.'}];
 }
 export function cardRecord(item,type){

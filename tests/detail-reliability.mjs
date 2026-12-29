@@ -46,6 +46,9 @@ test('home content and all search records stay intact after approved home remova
  const publishedHome=normalize(fs.readFileSync('index.html','utf8'));
  // The shared shell filters the withdrawn cafe before sending data to the map.
  const homeBeforeFacilityExclusion=publishedHome
+  .replace('place-saves.js?v=s7','place-saves.js?v=20261026-quality8')
+  .replace('place-conditions.js?v=p7','place-conditions.js?v=20261227-outlets')
+  .replace('place-photos.js?v=i7','place-photos.js?v=20261229-venues')
   .replace('place-photos.js?v=20261229-venues','place-photos.js?v=20261227-review')
   .replace(/(course-photos|course-addresses|course-pet-access)\.js\?v=20261227-review/g,'$1.js?v=20261204-expansion')
   .replace('place-photos.js?v=20261227-review','place-photos.js?v=20261227-outlets')
@@ -101,7 +104,9 @@ test('home content and all search records stay intact after approved home remova
  const proposalIcon='M4 19 9 5l5 14M6 14h6M17 5v14M17 12l4-4m-4 4 4 4';
  assert.ok(baseAssets.includes(proposalIcon));
  const beforeProposalIcon=baseAssets.replace(proposalIcon,'M4 19 9 5l5 14M6 14h6M17 5v14m0-7 4-4m-4 4 4');
- assert.equal(createHash('sha256').update(beforeProposalIcon).digest('hex'),'65be5292f3eb546c4115f459b2137499df51fbe8b100c4bed37bd75621e66617','home content must stay unchanged');
+ // 2026-12-29 includes the keyboard skip link, explicit empty saved-place state,
+ // guest save rollback and map result refresh. Keep all of these in the digest.
+ assert.equal(createHash('sha256').update(beforeProposalIcon).digest('hex'),'370bf50b0aa25547cb9430344a066dce028dbd3a8df35c4141bdfd485d48620c','home content must stay unchanged');
  // Publication may move the existing favicon after the new stylesheet. Its adjacent
  // whitespace is not a visual home change; every other byte remains protected.
  assert.equal(normalize(searchHead(fs.readFileSync('index.html','utf8'))),publishedHome);

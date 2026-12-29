@@ -11,7 +11,8 @@ export function trustLabels(kind,rows=[],{links=[],dates=[],historical=false,now
  }
  if(links.some(officialSource))labels.push(kind==='professional'?'공공 등록 출처':'공식 출처 연결');
  const times=dates.flatMap(s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return [];const n=Date.parse(s+'T00:00:00Z');return Number.isFinite(n)&&n<=now+9*3600000&&new Date(n).toISOString().slice(0,10)===s?[n]:[];});
- if(historical)labels.push('과거 참고자료 포함');
+ if(kind==='professional')labels.push('당일 영업 미확인');
+ else if(historical)labels.push('과거 참고자료 포함');
  else if(!times.length)labels.push('자료 확인일 미상');
  else if(now-Math.max(...times)>180*86400000)labels.push('자료 대조 180일 경과');
  return labels.slice(0,3);

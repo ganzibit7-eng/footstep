@@ -1,4 +1,4 @@
-export const CORRECTION_VERSION='20261106-corrections';
+export const CORRECTION_VERSION='c7';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const correctionButton=(path='',name='')=>'<button type="button" class="detail-correction-open" data-correction-open'+(path?' data-correction-path="'+esc(path)+'"':'')+(name?' data-correction-name="'+esc(name)+'"':'')+'>정보 정정 요청</button>';
 export function correctionAssets(html){
@@ -10,5 +10,5 @@ export function correctionAssets(html){
  html=html.replace(/(<button type="button" class="detail-correction-open" data-correction-open>)<svg[^>]*>[\s\S]*?<\/svg><span>정보 정정 요청<\/span>/g,'$1정보 정정 요청');
  if(!html.includes('/correction-request.css?'))html=html.replace('</head>','<link rel="stylesheet" href="/correction-request.css?v='+CORRECTION_VERSION+'"></head>');
  if(!html.includes('/correction-request.js?'))html=html.replace('</body>','<script defer src="/correction-request.js?v='+CORRECTION_VERSION+'"></script></body>');
- return html;
+ return html.replace(/correction-request\.(css|js)\?v=[\w-]+/g,'correction-request.$1?v='+CORRECTION_VERSION);
 }

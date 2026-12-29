@@ -55,6 +55,14 @@ test('each added place is uniquely bound to its own official evidence, search pa
 test('new photos retain source identity, individual reuse permission and original bytes',()=>{
  const byAsset=new Map(proof.photos.map(photo=>[photo.src,photo]));
  assert.equal(byAsset.size,batch.photographedPlaces+batch.coursePhotos);
+ // Five of the original unillustrated MFDS rows now have same-venue KTO photos.
+ const additions=readJSON('docs/verified-photos-20261229/proof.json').filter(p=>batch.places.some(row=>row.id===p.id));
+ assert.equal(additions.length,5);
+ for(const {id,photo} of additions){
+  assert(!byAsset.has(photo.src));
+  assert.equal(evidence.get(batch.places.find(row=>row.id===id)).photo.src,photo.src);
+  byAsset.set(photo.src,{...photo,rights:photo.rightsType});
+ }
  const all=[...batch.places.map(row=>evidence.get(row)?.photo),...batch.courses.map(photos.get)].filter(Boolean);
  assert.equal(all.length,byAsset.size);
  for(const photo of all){

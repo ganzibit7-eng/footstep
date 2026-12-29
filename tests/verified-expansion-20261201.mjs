@@ -27,6 +27,7 @@ const search = new Map(allSearch.map(r => [r.path,r]));
 const courseProof = byId(walks.evidence);
 const placeProof = byId(proof.facilities);
 const photoProof = byId(proof.photos);
+const laterPhotos = byId(json('docs/verified-photos-20261229/proof.json'));
 const site = 'https://balzaguk.com';
 const sitemap = new Set([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname));
 
@@ -173,7 +174,7 @@ test('venue detail and search keep each policy and licensed photograph bound to 
         const fact = row.description.split(' · ').find(part => part.startsWith(prefix));
         if (fact) assert.equal(conditions.get(row).find(item => item.label === label)?.value, fact.slice(prefix.length));
       }
-      const photo=placePhotos.get(row), ePhoto=photoProof.get(row.id);
+      const photo=placePhotos.get(row), ePhoto=photoProof.get(row.id) || laterPhotos.get(row.id);
       if(!ePhoto){
         assert.equal(photo,null,'unproven photograph on venue');
         assert(!record.photo,'unproven photograph in search');

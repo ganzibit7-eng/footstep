@@ -10,7 +10,7 @@ test('renderer refuses a restricted photo even if later imported accidentally',(
  const r=records.find(x=>x.photo&&x.gallery?.length),stored=E.get(r),primary=stored.photo.rightsType,extra=stored.gallery[0].rightsType,before=P.gallery(r).length;try{stored.photo.rightsType='Type4';stored.gallery[0].rightsType='Type2';assert.equal(P.get(r),null);assert.equal(P.gallery(r).length,before-1);assert(!P.figure(r).includes(stored.photo.src));}finally{if(primary===undefined)delete stored.photo.rightsType;else stored.photo.rightsType=primary;if(extra===undefined)delete stored.gallery[0].rightsType;else stored.gallery[0].rightsType=extra;}
 });
 test('same-place course photographs preserve their existing open licence and credited source',()=>{
- const verify=require('./helpers/place-photo-source.cjs');let n=0;for(const r of records)for(const p of [r.photo,...r.gallery||[]].filter(Boolean))if(p.photoKind==='shared-course-photo'){verify(p);assert(P.credit(p).includes(p.author));assert(P.credit(p).includes(p.licenseUrl));n++;}assert.equal(n,13);
+ const verify=require('./helpers/place-photo-source.cjs');let n=0;for(const r of records)for(const p of [r.photo,...r.gallery||[]].filter(Boolean))if(p.photoKind==='shared-course-photo'){verify(p);assert(P.credit(p).includes(p.author));assert(P.credit(p).includes(p.licenseUrl));n++;}assert.equal(n,14);
 });
 
 test('new Commons pictures retain per-file authors, titles, licence links and source snapshots',()=>{

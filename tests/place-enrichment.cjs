@@ -16,6 +16,11 @@ batches.push({
 });
 const decemberProof={photos:batches.flatMap(x=>x.photos),facilities:batches.flatMap(x=>x.facilities)};
 const decemberPhotos=new Map(decemberProof.photos.map(row=>[row.id,row]));
+const verifiedPhotos=require('../docs/verified-photos-20261229/proof.json');
+for(const row of verifiedPhotos){
+ assert(!decemberPhotos.has(row.id));
+ decemberPhotos.set(row.id,{source:row.source??undefined,photo:row.photo});
+}
 const departmentBranches=decemberProof.facilities.filter(row=>row.branchCode&&row.source==='https://home.ehyundai.com/newPortal/VH/PE000000_V.do');
 const decemberPolicies=new Map();
 for(const row of decemberProof.facilities){
@@ -55,7 +60,8 @@ test('all enriched identities are public records; photographs are intact with ri
  const followupIds=new Set([...followup.conditions,...followup.photos].map(row=>row.id));
  const decemberIds=new Set([...decemberPhotos.keys(),...decemberPolicies.keys()]);
  for(const id of decemberIds)assert(ids.has(id),id);
- assert.equal(records.length,coverage.records+added.photographedPlaces+newPhotos+followupIds.size+decemberIds.size);
+ const priorRows=verifiedPhotos.filter(r=>!r.newRecord&&!decemberPolicies.has(r.id)).length;
+ assert.equal(records.length,coverage.records+added.photographedPlaces+newPhotos+followupIds.size+decemberIds.size-priorRows);
  assert.equal(photos,coverage.photoPlaces+added.photographedPlaces+newPhotos+followup.photos.length+decemberPhotos.size);
  assert.equal(pets,coverage.petRecords+added.places.filter(row=>row.id.startsWith('kto_new_')).length+followup.conditions.length+departmentBranches.length);
  console.log({reviewed:coverage.publicFacilities,matched:records.length,photos,petRecords:pets,photoUnresolved:coverage.publicFacilities-photos});

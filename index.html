@@ -1643,7 +1643,12 @@ html[data-theme="dark"] #nearby-section .collection-grid button,html[data-theme=
  html.galaxy-phone .home-update-anchor:has(.home-update-toast[hidden]){margin-bottom:0}
 }
 </style>
-<style>#member-summary button{font-weight:650}</style>
+<style>#member-summary button{font-weight:650}
+.app-skip{position:fixed;inset:8px auto auto 8px;z-index:99999;padding:12px 18px;background:var(--paper);color:var(--pine-deep);border:2px solid currentColor}
+.app-skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap;pointer-events:none}
+#saved-places{scroll-margin-top:88px}
+#saved-places [data-place-saved-empty] a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}
+</style>
 <link rel="stylesheet" href="/experience.css?v=20261106-header">
 
 <link rel="stylesheet" href="course-comfort.css?v=20261010-env">
@@ -1685,10 +1690,11 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
 <link rel="stylesheet" href="/course-detail-editorial.css?v=20261025-editorial">
 
 
-<link rel="stylesheet" href="/correction-request.css?v=20261106-corrections">
+<link rel="stylesheet" href="/correction-request.css?v=c7">
 <link rel="icon" href="https://balzaguk.com/icon-192.png" type="image/png" sizes="192x192">
 </head>
 <body>
+<a class="app-skip" href="#home-hero">본문으로 바로가기</a>
 
 <header>
   <div class="nav">
@@ -1880,7 +1886,9 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
       <div id="recent-viewed-grid" class="drawer-grid" aria-live="polite"></div><p class="drawer-note" id="drawer-note">최근 본 코스는 이 브라우저에 보관돼요.</p>
     </section>
 
-    <section id="saved-places" class="walk-drawer" data-place-saved-section hidden aria-labelledby="saved-places-title"><div class="drawer-heading"><div><h2 id="saved-places-title">찜한 동반장소</h2><p>다음에 갈 곳을 다시 찾아보세요. 이 브라우저에만 보관돼요.</p></div><span class="drawer-mark" aria-hidden="true">♡</span></div><ul class="place-saved-list" data-place-saved-list></ul><p data-place-save-status role="status" aria-live="polite"></p></section>
+    <section id="saved-places" class="walk-drawer" data-place-saved-section hidden tabindex="-1" aria-labelledby="saved-places-title"><div class="drawer-heading"><div><h2 id="saved-places-title">찜한 동반장소</h2><p>다음에 갈 곳을 다시 찾아보세요. 이 브라우저에만 보관돼요.</p></div><span class="drawer-mark" aria-hidden="true">♡</span></div>
+      <p data-place-saved-empty hidden>이 브라우저에 찜한 장소가 없어요. 장소 상세에서 ‘장소 찜’을 눌러 보세요.<br><a href="/discover.html?kind=facilities#find-place">동반장소 찾기</a></p>
+      <ul class="place-saved-list" data-place-saved-list></ul><p data-place-save-status role="status" aria-live="polite"></p></section>
 
     <details class="home-more-discovery"><summary><span>더 둘러보기</span><small>동반장소 · 산책 준비 · 주말 나들이</small></summary><div class="home-more-content"><a class="home-all-area-link" href="/pet-care/">동물병원·미용·돌봄 찾기 <small>공개 전문업소 17,698곳</small></a><!--home-count-method:start--><details class="home-count-method"><summary>장소 수 집계 기준</summary><p>전문업소 17,698곳은 지도 위치가 확인된 공개 등록 자료입니다. 반려생활 장소 23,097곳은 동반장소 5,400곳과 전문업소를 합친 뒤 중복 가능 1곳을 제외한 집계입니다. 집계 기준일 2026-12-29. 실제 영업·진료·예약 가능 여부는 업소에 확인해 주세요.</p></details><!--home-count-method:end--><a href="/weekend/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5ZM8 2v5M16 2v5M5 10h14M9 14h2M14 14h2M9 17h2"/></svg><span><strong>주말 나들이</strong><small>사진과 동반 조건으로 고르는 5곳</small></span></a><a class="home-all-area-link" href="/discover.html">전국 지역·테마별 전체 안내 <span aria-hidden="true"></span></a>
     <nav class="journey-shortcuts" aria-label="장소와 산책 준비 찾기">
@@ -2437,7 +2445,7 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
 <script src="/signup-consent.js?v=20261018-consent"></script>
 <script src="auth-presentation.js?v=20261024-shop"></script>
 
-<script src="/place-saves.js?v=20261026-quality8"></script>
+<script src="/place-saves.js?v=s7"></script>
 <script src="bin-info.js?v=20261008-disposal-sites"></script>
 <script src="facility-info.js?v=20261227-review"></script>
 <script src="/card-media.js?v=20261027-quality10"></script>
@@ -2530,7 +2538,13 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     if(favoriteOwner===myDeviceId)return;
     favoriteOwner=myDeviceId;favoriteIds=readFavoriteCache(myDeviceId);favoriteRevision++;favoriteSyncVersion++;
   }
-  function persistFavorites(){try{localStorage.setItem(favoriteStorageKey(myDeviceId),JSON.stringify([...favoriteIds]));}catch(e){}}
+  function persistFavorites(){
+    try{
+      const key=favoriteStorageKey(myDeviceId),value=JSON.stringify([...favoriteIds]);
+      localStorage.setItem(key,value);
+      return localStorage.getItem(key)===value;
+    }catch{return false;}
+  }
   function refreshFavoriteViews(){
     updateDetailFavorite();renderGrid();loadNearbyRecommendations();renderPopularCourses();
     const peek=document.getElementById('map-course-peek'),button=peek?.querySelector('[data-peek-save]');
@@ -2543,7 +2557,14 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     const wasSaved=favoriteIds.has(courseId);favoriteRevision++;
     if(wasSaved)favoriteIds.delete(courseId);else favoriteIds.add(courseId);
     if(!owner){
-      persistFavorites();if(wasSaved)document.getElementById('favorite-join-note').hidden=true;if(!wasSaved&&!favoriteJoinShown){favoriteJoinShown=true;document.getElementById('favorite-join-note').hidden=false;}
+      if(persistFavorites()===false){
+        if(wasSaved)favoriteIds.add(courseId);else favoriteIds.delete(courseId);
+        favoriteRevision++;
+        document.getElementById('favorite-join-note').hidden=true;
+        toast('찜 목록을 변경하지 못했어요. 브라우저의 저장 권한과 여유 공간을 확인해 주세요.');
+        return;
+      }
+      if(wasSaved)document.getElementById('favorite-join-note').hidden=true;if(!wasSaved&&!favoriteJoinShown){favoriteJoinShown=true;document.getElementById('favorite-join-note').hidden=false;}
       refreshFavoriteViews();return;
     }
     favoritePending.add(key);refreshFavoriteViews();
@@ -2697,10 +2718,11 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     const pending=fetchAllRows('facilities','created_at').then(rows=>{
       const data=rows.filter(place=>!FacilityInfo.isExcluded(place.id));
       facilities=data;facilityDataState='ready';facilityDataAvailable=true;renderStats();
+      if(typeof refreshMapRegistration==='function')refreshMapRegistration();
       if(typeof map!=='undefined'&&map)renderFacilityMap();
       if(typeof activeCourseId!=='undefined'&&activeCourseId){const course=allCourses().find(c=>c.id===activeCourseId);if(course)renderWalkNearby(course);}
       return data;
-    },error=>{facilityDataState='error';renderStats();if(typeof map!=='undefined'&&map)renderFacilityMap();throw error;});
+    },error=>{facilityDataState='error';if(typeof refreshMapRegistration==='function')refreshMapRegistration();renderStats();if(typeof map!=='undefined'&&map)renderFacilityMap();throw error;});
     facilityLoadPromise=pending;pending.then(()=>{if(facilityLoadPromise===pending)facilityLoadPromise=null;},()=>{if(facilityLoadPromise===pending)facilityLoadPromise=null;});return pending;
   }
   async function loadData(options={}){
@@ -2712,8 +2734,9 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     const results=await Promise.allSettled([
       fetchAllRows('courses','created_at').then(data=>{
         courses=data.map(rowToCourse);courseDataState='ready';courseDataAvailable=true;
+        if(typeof refreshMapRegistration==='function')refreshMapRegistration();
         renderStats();renderGrid();renderWalkReference();return data;
-      },error=>{renderStats();throw error;}),fetchAllRows('bins','created_at'),
+      },error=>{courseDataState='error';if(typeof refreshMapRegistration==='function')refreshMapRegistration();renderStats();throw error;}),fetchAllRows('bins','created_at'),
       options.deferFacilities?Promise.resolve(facilities):ensureFacilityData(true),fetchAllRows('reviews','created_at')
     ]);
     let publicDataFailed=false;
@@ -4334,16 +4357,31 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
   let placeSearchMarker = null;
   function registeredPlaceLabel(f){return CourseInfo.sourceURL(f.description)?'공식 동반 안내 자료':'이용자 등록 · 동반 조건 확인 필요';}
   function localMapSearch(query){
-    const terms=CourseAddresses.normalize(query).split(/\s+/).filter(Boolean);
+    const needle=CourseAddresses.normalize(query).trim(),terms=needle.split(/\s+/).filter(Boolean);
     const coords=c=>c.lat!=null&&c.lng!=null&&Number.isFinite(Number(c.lat))&&Number.isFinite(Number(c.lng));
-    return [
-      ...allCourses().filter(c=>!isHidden('course',c.id)&&coords(c)&&CourseAddresses.matches(c,query,CourseInfo.cleanDescription(c.desc))).slice(0,4).map(c=>({kind:'course',item:c})),
-      ...facilities.filter(f=>!isHidden('facility',f.id)&&coords(f)&&terms.every(t=>CourseAddresses.normalize([f.name,f.address,CourseInfo.cleanDescription(f.description)].join(' ')).includes(t))).slice(0,4).map(f=>({kind:'facility',item:f}))
-    ];
+    const hits=[];
+    function collect(rows,kind,matches){
+      for(const item of rows){
+        if(!coords(item))continue;
+        const name=CourseAddresses.normalize(item.name).trim();
+        const rank=name===needle?0:name.startsWith(needle)?1:terms.every(t=>name.includes(t))?2:3;
+        if((rank===3&&!matches(item))||isHidden(kind,item.id))continue;
+        hits.push({kind,item,rank});
+      }
+    }
+    collect(allCourses(),'course',c=>CourseAddresses.matches(c,query,CourseInfo.cleanDescription(c.desc)));
+    collect(facilities,'facility',f=>{
+      const hay=CourseAddresses.normalize([f.name,f.address,CourseInfo.cleanDescription(f.description)].join(' '));
+      return terms.every(t=>hay.includes(t));
+    });
+    const remaining={course:4,facility:4};
+    return hits.sort((a,b)=>a.rank-b.rank).filter(hit=>remaining[hit.kind]-- > 0).map(({kind,item})=>({kind,item}));
   }
   let mapPlaceSearchVersion=0;
+  let refreshMapRegistration=null;
   function cancelMapPlaceSearch(){
     mapPlaceSearchVersion++;
+    refreshMapRegistration=null;
     const input=document.getElementById('place-search-input'),btn=document.getElementById('place-search-btn');
     document.getElementById('place-search-results').style.display='none';input.setAttribute('aria-expanded','false');
     btn.disabled=false;btn.textContent='검색';btn.removeAttribute('aria-busy');
@@ -4355,17 +4393,27 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     const query=input.value.trim();if(!query){toast('검색어를 입력해주세요');return;}if(btn.disabled)return;
     const version=++mapPlaceSearchVersion,original=btn.textContent;btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent='검색 중…';
     const active=()=>version===mapPlaceSearchVersion&&input.value.trim()===query;
+    let rendered=[];
     const publish=(entries,pending,failed)=>{
       if(!active())return;
+      const focused=resultsEl.contains?.(document.activeElement)?rendered[Number(document.activeElement.dataset.idx)]:null;
+      rendered=entries;
+      const loading=(typeof courseDataState!=='undefined'&&courseDataState==='loading')||(typeof facilityDataState!=='undefined'&&facilityDataState==='loading');
+      const unavailable=(typeof courseDataState!=='undefined'&&courseDataState==='error')||(typeof facilityDataState!=='undefined'&&facilityDataState==='error');
       const row=(entry,i)=>{
         const p=entry.item,label=entry.kind==='course'?'발자국 산책 코스':entry.kind==='facility'?registeredPlaceLabel(p):'일반 장소 · 동반 여부 미확인';
         const name=p.place_name||p.name,address=entry.kind==='course'?CourseAddresses.get(p)?.address:p.road_address_name||p.address_name||p.address;
         return `<button type="button" class="place-result-row" data-idx="${i}" style="display:block;width:100%;text-align:left;padding:12px 14px;min-height:44px;border:0;border-bottom:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer"><small style="display:block;color:var(--muted-text)">${escapeHtml(label)}</small><strong>${escapeHtml(name)}</strong><span style="display:block;font-size:12px;margin-top:3px">${escapeHtml(address||'주소는 상세 안내에서 확인하세요.')}</span></button>`;
       };
 
-      resultsEl.innerHTML='<p class="map-search-explanation">등록 코스·동반 장소와 일반 장소를 구분해 보여드려요. 동반 조건은 상세에서 확인하세요.</p>'+entries.map(row).join('')+(pending?'<p class="map-search-explanation">일반 장소도 찾는 중이에요. 등록 결과는 먼저 선택할 수 있어요.</p>':failed?'<p class="map-search-explanation">일반 장소 검색에 연결하지 못했어요. 등록 정보는 계속 볼 수 있어요. 다시 검색해 주세요.</p>':!entries.length?'<p class="map-search-explanation">검색 결과가 없어요. 다른 지역·장소 이름으로 찾아보세요.</p>':'');
+      const notice=loading?'등록 정보를 불러오고 있어요.':unavailable?'일부 등록 정보를 불러오지 못했어요.':'';
+      resultsEl.innerHTML='<p class="map-search-explanation">등록 코스·동반 장소와 일반 장소를 구분해 보여드려요. 동반 조건은 상세에서 확인하세요.</p>'+entries.map(row).join('')+(pending?'<p class="map-search-explanation">일반 장소도 찾는 중이에요. 등록 결과는 먼저 선택할 수 있어요.</p>':failed?'<p class="map-search-explanation">일반 장소 검색에 연결하지 못했어요. 다시 검색해 주세요.</p>':!notice&&!entries.length?'<p class="map-search-explanation">검색 결과가 없어요. 다른 지역·장소 이름으로 찾아보세요.</p>':'');
       resultsEl.style.display='';input.setAttribute('aria-expanded','true');
-      const status=document.getElementById('place-search-status');if(status)status.textContent=pending?'등록 결과 '+entries.length+'개 · 일반 장소 검색 중':entries.length+'개 검색 결과'+(failed?' · 일반 장소 조회 실패':'');
+      if(focused){
+        const i=entries.findIndex(e=>e.kind===focused.kind&&e.item===focused.item);
+        (resultsEl.querySelector('[data-idx="'+i+'"]')||input).focus({preventScroll:true});
+      }
+      const status=document.getElementById('place-search-status');if(status)status.textContent=(pending?'등록 결과 '+entries.length+'개 · 일반 장소 검색 중':entries.length+'개 검색 결과'+(failed?' · 일반 장소 조회 실패':''))+(notice?' · '+notice:'');
       resultsEl.querySelectorAll('.place-result-row').forEach(button=>button.addEventListener('click',()=>{
         const {kind,item:p}=entries[Number(button.dataset.idx)];
         cancelMapPlaceSearch();
@@ -4375,9 +4423,16 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
       }));
     };
     try{
-      const local=localMapSearch(query);publish(local,true,false);
-      let results=[],failed=false;try{results=await kakaoKeywordSearch(query,null);}catch{failed=true;}
-      publish([...local,...results.slice(0,8).map(item=>({kind:'general',item}))],false,failed);
+      let local=localMapSearch(query),general=[],pending=true,failed=false;
+      publish(local,true,false);
+      refreshMapRegistration=()=>{
+        if(!active())return;
+        local=localMapSearch(query);
+        publish([...local,...general],pending,failed);
+      };
+      try{general=(await kakaoKeywordSearch(query,null)).slice(0,8).map(item=>({kind:'general',item}));}catch{failed=true;}
+      pending=false;
+      publish([...local,...general],false,failed);
     }catch(e){if(active()){console.error(e);resultsEl.innerHTML='<p class="map-search-explanation">검색 정보를 표시하지 못했어요. 다시 시도해 주세요.</p>';resultsEl.style.display='';}}
     finally{if(version===mapPlaceSearchVersion){btn.textContent=original;btn.disabled=false;btn.removeAttribute('aria-busy');}}
   }
@@ -5799,7 +5854,11 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     window.scrollTo({ top:0, behavior:'instant' in window ? 'instant' : 'auto' });
     if(!opts.skipHistory){
       const newHash = '#' + page;
-      if(window.location.hash !== newHash) history.pushState({page}, '', newHash);
+      if(window.location.hash !== newHash){
+        const leavingSaved=window.location.hash==='#saved-places';
+        history.pushState({page}, '', newHash);
+        if(leavingSaved)window.PlaceSaves?.render();
+      }
     }
     // 등록 페이지로 들어올 때마다 이전에 남아있을 수 있는 수정 모드 상태를 초기화
     // (startEditCourse/startEditBin은 이 showPage 호출 직후에 각자 editingXId를 다시 세팅하므로 순서상 안전함)
@@ -5823,6 +5882,14 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
     }, 80);
     window.PawUI?.page(page);
   }
+  document.querySelector('.app-skip').addEventListener('click',event=>{
+    const heading=document.querySelector('.app-page.active h1, .app-page.active > .wrap > .section-head h2, .app-page.active h2');
+    if(!heading)return;
+    event.preventDefault();
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'center'});
+  });
   let draftCheckedOnce = false;
   document.querySelectorAll('[data-page-nav]').forEach(el=>{
     el.addEventListener('click', (e)=>{
@@ -5843,6 +5910,7 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
   });
   window.addEventListener('popstate', (e)=>{
     const page = (e.state && e.state.page) || window.location.hash.slice(1).split('&')[0] || 'home';
+    if(page==='saved-places'){openSavedPlaces();return;}
     if(VALID_PAGES.includes(page)) showPage(page, { skipHistory:true });
   });
   // Search choices stay in this tab; no account records or GPS coordinates are saved here.
@@ -5869,9 +5937,18 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
   }
   restoreExploreState();
   window.addEventListener('pagehide',()=>{listFilterState.query=document.getElementById('course-search-input').value.trim();persistExploreState();});
+  function openSavedPlaces(){
+    showPage('home',{skipHistory:true});
+    window.PlaceSaves?.render();
+    setTimeout(()=>{
+      if(window.location.hash!=='#saved-places')return;
+      const section=document.getElementById('saved-places');
+      section.focus({preventScroll:true});section.scrollIntoView({block:'start'});
+    },300);
+  }
   (function initialPageFromHash(){
     const initial = window.location.hash.slice(1).split('&')[0];
-    if(initial==='saved-places'){showPage('home');setTimeout(()=>document.getElementById('saved-places')?.scrollIntoView({block:'start'}),300);return;}
+    if(initial==='saved-places'){openSavedPlaces();return;}
     if(initial && VALID_PAGES.includes(initial) && initial !== 'home'){
       showPage(initial, { skipHistory:true });
     }
@@ -6343,5 +6420,5 @@ body:has(.modal-overlay.show) .compare-dock,html.mobile-keyboard-open .compare-d
  document.getElementById('home-update-dialog-close').addEventListener('click',()=>dialog.close());
 })();
 </script>
-<script defer src="/photo-display.js?v=20261026-quality9"></script><script defer src="/correction-request.js?v=20261106-corrections"></script></body>
+<script defer src="/photo-display.js?v=20261026-quality9"></script><script defer src="/correction-request.js?v=c7"></script></body>
 </html>

@@ -24,20 +24,22 @@ export function refineWalkDirectory(html,counts,regionEntries){
  if(!html.includes('data-listing-template="quality3"'))html=html.replace('data-walk-directory="1"','data-walk-directory="1" data-listing-template="quality3"');
  if(!html.includes('/listing-editorial.css?'))html=html.replace('<link rel="stylesheet" href="/walk-directory.css','<link rel="stylesheet" href="/listing-editorial.css?v='+controlAssetVersion('listing-editorial')+'"><link rel="stylesheet" href="/walk-directory.css');
  if(regionEntries){
-  const links=regionEntries.map(({key,label})=>{
+  const links=regionEntries.map(({key,label,filter})=>{
    if(!HomeExplore.regions.some(r=>r.key===key&&r.label===label))throw Error('Unknown region');
-   return '<a href="/courses/regions/'+key+'/"><span>'+label+'</span>'+arrow+'</a>';
+   const href=filter?'/discover.html?kind=courses&amp;region='+encodeURIComponent(label):'/courses/regions/'+key+'/';
+   return '<a href="'+href+'"><span>'+label+'</span>'+arrow+'</a>';
   }).join('');
   html=html.replace(/(<nav class="walk-region-grid"[^>]*>)[\s\S]*?(<\/nav>)/,'$1'+links+'$2');
  }
  return html.replace(/(<strong data-walk-count>)[\s\S]*?(<\/strong>)/,'$1'+counts.courses.toLocaleString('ko-KR')+'$2').replace(/(<time data-walk-date>)[\s\S]*?(<\/time>)/,'$1'+counts.checked+'$2');
 }
-export async function generateWalkDirectory(root){
+export async function generateWalkDirectory(root,available=new Set()){
  const file=path.join(root,'dog-walks/index.html'),html=await readFile(file,'utf8'),counts=JSON.parse(await readFile(path.join(root,'data/public-counts.json'),'utf8'));
  const regions=[];
  for(const region of HomeExplore.regions){
-  let page;try{page=await readFile(path.join(root,'courses/regions',region.key,'index.html'),'utf8');}catch(e){if(e.code==='ENOENT')continue;throw e;}
+  let page;try{page=await readFile(path.join(root,'courses/regions',region.key,'index.html'),'utf8');}catch(e){if(e.code!=='ENOENT')throw e;page='';}
   if(page.includes('rel="canonical" href="https://balzaguk.com/courses/regions/'+region.key+'/"')&&!/content="[^"]*noindex|http-equiv="refresh"/.test(page))regions.push(region);
+  else if(available.has(region.key))regions.push({...region,filter:true});
  }
  if(!regions.length)throw Error('No published course regions');
  await writeFile(file,refineWalkDirectory(html,counts,regions),'utf8');

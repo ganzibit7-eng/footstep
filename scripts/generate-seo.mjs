@@ -7,6 +7,9 @@ import {directoryPhoto} from './directory-data.mjs';
 import {refineListing,publishListingEditorial,setListingRecords,listingFacts} from './listing-editorial.mjs';
 import {publishControlPolish,refineControlAssets} from './publish-control-polish.mjs';
 import {nearbyEntries as spatialNearbyEntries,sameAreaEntries} from './place-recommendations.mjs';
+import HomeExplore from '../home-explore.js';
+import {reviewedFacts} from './reviewed-pet-facts.mjs';
+import {visitRules} from './visit-rules.mjs';
 import {setRelatedIndex} from './detail-editorial.mjs';
 import {refineHubInformation} from './hub-information-layout.mjs';
 import {refineDiscovery} from './discovery-layout.mjs';
@@ -133,9 +136,9 @@ const addressFor = item => {
  return REGIONS.some(r=>r[2].includes(candidate.split(' ')[0])) && candidate.includes(' ') ? candidate : '';
 };
 const regionFor = item => {
- const [province,district]=addressFor(item).split(' ');
- // Keep the supplied address intact and use the existing Gwangju search area.
- if(province==='전남광주통합특별시' && /^(동구|서구|남구|북구|광산구)$/.test(district))return REGIONS.find(r=>r[0]==='gwangju');
+ const address=addressFor(item),province=address.split(' ')[0];
+ // Use explicit districts only, keeping the source address and branch name intact.
+ if(province==='전남광주통합특별시')return REGIONS.find(r=>r[0]===HomeExplore.regionKey(null,{address}));
  return REGIONS.find(r=>r[2].includes(province)) || (Array.isArray(item.tags) ? REGIONS.find(r=>item.tags.some(tag=>r[2].includes(tag))) : undefined);
 };
 const coordinateMetroRegion = item => {
@@ -444,13 +447,14 @@ function detailHtml(item, type, url) {
   const needsPetCheck = type.table==='courses' && (item.tags||[]).includes('동반 확인 필요');
   const label = needsPetCheck ? '걷기 코스 · 반려견 동반 확인 필요' : item.category === '숙소' ? '애견동반 숙소' : item.category ? '애견동반 '+FacilityInfo.get(item.category).label : type.label;
   const region = type.table==='bins' ? binRegionFor(item) : regionFor(item);
+  const courseStats = type.table==='courses' ? [item.distance,item.diff].filter(Boolean).map(compact).filter(s=>s && s!=='미확인').join(' · ') : '';
   const isDuplicateName = duplicateNamesByTable.get(type.table)?.has(compact(item.name));
   const qualifier = isDuplicateName
     ? type.table === 'courses'
-      ? [item.distance && compact(item.distance), item.diff && compact(item.diff)].filter(Boolean).join(' · ')
+      ? courseStats
       : [areaFor(item), item.category && compact(item.category)].filter(Boolean).join(' · ')
     : '';
-  const routeSummary = type.table==='courses' ? [compact(item.distance),compact(item.diff)].filter(Boolean).join(' · ') : '';
+  const routeSummary = courseStats;
   const title = `${item.name}${qualifier ? ' ('+qualifier+')' : routeSummary ? ' '+routeSummary : ''} | ${region ? region[1]+' ' : ''}${label} | 발자국`;
   const hubs = hubLinks(item, type);
   const meta=itemMetaByTable.get(type.table)?.get(item.id) || {};
@@ -718,7 +722,7 @@ async function directoryHtml(groups,officialGpx) {
     name:item.name,path:detailPath(item,type),kind:type.table,
     region:(type.table==='bins'?binRegionFor(item):regionFor(item))?.[1]||'',
     info:[item.address,item.category,item.distance,item.diff,...(Array.isArray(item.tags)?item.tags:[])].filter(Boolean).join(' · '),
-    ...(type.table==='facilities'?{conditions:PlaceConditions.summary(item),facts:listingFacts(item,type).map(({label,value})=>({label,value})),photo:directoryPhoto(PlacePhotos.get(item),PlacePhotos.get(item)?{src:PlacePhotos.url(PlacePhotos.get(item)),deliveryNote:PlacePhotos.deliveryNote(PlacePhotos.get(item))}:{})}:{}),
+    ...(type.table==='facilities'?{...visitRules(item),conditions:reviewedFacts(item)?.map(r=>r.value).join(' · ')||PlaceConditions.summary(item),facts:listingFacts(item,type).map(({label,value})=>({label,value})),photo:directoryPhoto(PlacePhotos.get(item),PlacePhotos.get(item)?{src:PlacePhotos.url(PlacePhotos.get(item)),deliveryNote:PlacePhotos.deliveryNote(PlacePhotos.get(item))}:{})}:{}),
     ...(type.table==='courses'?{facts:listingFacts(item,type).map(({label,value})=>({label,value})),photo:directoryPhoto(CoursePhotos.get(item))}:{})
   })));
   const searchWidget=`<p><a href="/pet-care/">동물병원·미용·돌봄 등 전문업소 찾기 ↗</a></p><section id="find-place"><h2>동네·장소 이름으로 바로 찾기</h2><form id="place-search"><label for="place-query">지역 또는 장소 이름</label><input id="place-query" type="search" maxlength="100" placeholder="예: 남산, 수원, 제주" autocomplete="off"><label for="place-kind">찾을 종류</label><select id="place-kind"><option value="">전체</option><option value="courses">산책 코스</option><option value="facilities">애견동반 장소</option><option value="bins">배변봉투함</option></select><label for="place-region">지역 선택</label><select id="place-region"><option value="">전체 지역</option></select><label for="place-category">동반장소 업종</label><select id="place-category"><option value="">전체 업종</option><option value="공원관광">공원·관광</option><option value="쇼핑">쇼핑</option><option value="숙소">숙소</option><option value="식당카페">식당·카페</option><option value="캠핑">캠핑</option></select><button type="submit">찾기</button><button id="place-clear" type="button">검색 초기화</button></form><p id="place-curation-entry" class="directory-curation-entry" hidden></p><p id="place-count" role="status" aria-live="polite">지역이나 장소 이름을 입력하세요.</p><ul id="place-results"></ul><button id="place-more" type="button" hidden>결과 더 보기</button><noscript>아래 지역·테마별 링크에서도 장소를 찾을 수 있습니다.</noscript></section>`;
@@ -733,7 +737,7 @@ async function directoryHtml(groups,officialGpx) {
   try{if(await readFile(immutablePath,'utf8')!==payload)throw new Error('Immutable search payload collision');}catch(error){if(error.code!=='ENOENT')throw error;await writeFile(immutablePath,payload,'utf8');}
   const manifest={version:2,parts:await searchParts(ROOT,searchData),src:'/assets/search-data/'+immutable,count:searchData.length,regions:[...new Set(searchData.map(r=>r.region).filter(Boolean))],officialGpx};
   const curatedScopes=searchHubs.filter(h=>h.type.table==='facilities'&&!h.path.includes('/areas/')&&selectCurated(h.items,{limit:1}).length>0).map(h=>({path:h.path,region:REGIONS.find(([slug])=>h.path.includes('/regions/'+slug+'/'))?.[1]||'',category:FacilityInfo.categories.find(c=>h.path.endsWith('/'+c.slug+'/'))?.category||''}));
-  const searchScript=`<script type="application/json" id="place-curation-scopes">${JSON.stringify(curatedScopes).replaceAll('<','\\u003c')}</script><script type="application/json" id="place-data">${JSON.stringify(manifest).replaceAll('<','\\u003c')}</script><script src="/place-search.js?v=20261026-quality8-data"></script>`;
+  const searchScript=`<script type="application/json" id="place-curation-scopes">${JSON.stringify(curatedScopes).replaceAll('<','\\u003c')}</script><script type="application/json" id="place-data">${JSON.stringify(manifest).replaceAll('<','\\u003c')}</script><script src="/visit-tools.js?v=v7"></script><script src="/place-search.js?v=20261026-quality8-data"></script>`;
   const sections = groups.map(({ type, items }) => {
     const limit=type.table==='bins'?40:60;
     const featured=[...items]
@@ -847,7 +851,7 @@ for (const {type,items} of groups) {
     const url = `${SITE}/${type.folder}/${segment}/`;
     await mkdir(dir, { recursive: true });
     const detail=withTraffic(detailHtml(item,type,url));
-    const generatedHtml=type.table==='courses'?applyCourseSearchCopy(detail,item.id):detail;
+    const generatedHtml=type.table==='courses'?applyCourseSearchCopy(detail,item.id):type.table==='facilities'?detail.replace('</body>','<script defer src="/visit-tools.js?v=v7"></script></body>'):detail;
     if(type.table==='courses'&&generatedHtml.includes('data-official-gpx-download'))officialGpx.push(detailPath(item,type));
     const oldDescription=previousDescriptions.get(url),newDescription=generatedHtml.match(/<meta name="description" content="([^"]*)"/)?.[1]||'';
     await writeFile(path.join(dir,'index.html'),generatedHtml,'utf8');
@@ -896,7 +900,7 @@ sitemap.push({url:`${SITE}/guides/`,lastmod:'2026-10-12'});
 console.log('Scoped course guide connections:',await publishEvidenceLinks(ROOT,GUIDES));
 await writeFile(path.join(ROOT, 'discover.html'), withTraffic(await directoryHtml(groups,officialGpx)), 'utf8');
 sitemap.push(...await generatePetCare(ROOT),...await generatePetLife(ROOT));
-await generateWalkDirectory(ROOT);
+await generateWalkDirectory(ROOT,new Set(groups.find(g=>g.type.table==='courses').items.map(item=>regionFor(item)?.[0])));
 const sitemapByUrl = new Map();
 for (const entry of sitemap) {
   const prev = sitemapByUrl.get(entry.url);

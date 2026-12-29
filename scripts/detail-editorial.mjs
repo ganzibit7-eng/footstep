@@ -1,11 +1,13 @@
 import {petHighlights,registryIntroduction,hasSpecificPetCondition} from './pet-highlights.mjs';
 import Conditions from '../place-conditions.js';
 import {curationEvidence} from './place-curation.mjs';
-import {cardRecord,renderPlaceCard} from './place-card.mjs';
+import {cardRecord,renderPlaceCard,setCourseStatus} from './place-card.mjs';
+import CourseInfo from '../course-info.js';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {CONTROL_VERSION} from './publish-control-polish.mjs';
 import {trustLabels,trustHTML} from './detail-trust.mjs';
+import {reviewedDetailFacts} from './reviewed-pet-facts.mjs';
 import {detailReliability,cardReliability} from './detail-reliability.mjs';
 import {officialCourseFile} from './course-download.mjs';
 const placePhotos=createRequire(import.meta.url)('../place-photos.js');
@@ -214,10 +216,21 @@ function proposedRoute(id,html){
  return [...html.matchAll(/href="([^"]+)"/g)].some(match=>text(match[1])===record.source);
 }
 export function verifiedRoute(id,html){
+ return verifiedGpx(id,source=>[...html.matchAll(/href="([^"]+)"/g)].some(m=>text(m[1])===source));
+}
+function verifiedGpx(id,matchesSource){
  const r=routes()[id];if(!r||r.proposed||r.geometryProvider!=='두루누비 공식 GPX'||!r.geometryURL)return null;
- const links=[...html.matchAll(/href="([^"]+)"/g)].map(m=>text(m[1]));if(!links.includes(r.source))return null;
+ if(!r.source||!matchesSource(r.source))return null;
  const parts=r.parts||[r.path];if(!parts.length||parts.some(p=>!Array.isArray(p)||p.length<2||p.length>50000||p.some(v=>!Array.isArray(v)||v.length!==2||!Number.isFinite(v[0])||!Number.isFinite(v[1])||v[0]<32||v[0]>40||v[1]<123||v[1]>133)))return null;
  return {parts,source:r.geometryURL,provider:r.geometryProvider,segment:r.segment?.parent||null};
+}
+// The same source used to emit the detail link, including first-time builds.
+export function courseRouteLabel(item){
+ const source=CourseInfo.sourceURL(item.description);
+ const gpx=verifiedGpx(item.id,expected=>source===expected);
+ if(gpx)return gpx.segment?'공식 GPX 선택 구간':'공식 GPX';
+ const proposal=proposalRecord(item.id);
+ return source&&proposal?.proposed&&proposal.source===source?'제안 경로':'위치 안내';
 }
 
 function pedestrianRoute(id,html){
@@ -253,13 +266,13 @@ export function buildRelatedIndex(pages){
 let sharedRelatedIndex;
 export function setRelatedIndex(pages,groups=[]){
  sharedRelatedIndex=buildRelatedIndex(pages);
- const originals=new Map(pages);
  for(const group of groups)for(const item of group.items){
+  if(group.type.table==='courses')setCourseStatus(item,courseRouteLabel(item));
   const record=cardRecord(item,group.type);
   if(group.type.table==='facilities'){
    const known=Conditions.get(item).some(hasSpecificPetCondition);
-   record.connectionNote=curationEvidence(item).eligible?'사진·구체 조건 자료 있음':known?'일부 동반 조건 자료 있음':'세부 동반 조건 미확인';
-  }else if(group.type.table==='courses')record.connectionNote=verifiedRoute(item.id,originals.get(record.url)||'')?'공식 GPX 제공 구간':routes()[item.id]?.proposed?'제안 경로 · 검증 경로 아님':'위치 안내 · 경로 미확인';
+   record.connectionNote=record.facts.some(r=>r.label==='체중 기준 상충')?'예약 전 체중 기준 재확인':curationEvidence(item).eligible?'사진·구체 조건 자료 있음':known?'일부 동반 조건 자료 있음':'세부 동반 조건 미확인';
+  }
   sharedRelatedIndex.set(record.url,record);
  }
 }
@@ -334,13 +347,21 @@ export function editorialDetail(html,{relatedIndex=sharedRelatedIndex}={}){
  const concepts={"세부 출입 조건":/쇼핑 공간|실내|실외|야외|테라스|객실|입장 제한|출입 제한/,'체중·견종 기준':/견종|크기|체중/,'허용 구역':/허용 구역|허용구역|입장 가능|출입 가능|동반가능/,'목줄·이동장 조건':/준비물|목줄|이동장|리드줄/,'허용 객실·공용 공간':/객실|공용/,'허용 사이트·숙박 시설':/사이트|숙박/,'동반 마릿수':/마릿수|마리/,'추가요금':/요금|비용/,'출입 가능 구역':/구역/,'목줄·입마개 기준':/목줄|입마개/};
  const sizeUnknown=unknownLabels.some(label=>/견종|크기/.test(label));
  const knownText=petRows.map(r=>r.value).join(' ');
- const missing=[...new Set([...unknownLabels,...cfg.missing.filter(label=>!petRows.some(r=>(concepts[label]||/a^/).test(r.label+' '+r.value)))].map(label=>/견종|크기/.test(label)?'견종·체중 기준':/체중/.test(label)?(sizeUnknown?'견종·체중 기준':'세부 체중 기준'):/준비물|목줄·이동장/.test(label)?(/목줄|리드줄|이동장/.test(knownText)?'추가 준비물 기준':'목줄·이동장 조건'):label==='실내·객실 출입'?(/입장|출입|객실|민박/.test(knownText)?'세부 출입 기준':kind==='stay'?'허용 객실·공용 공간':label):label).filter(label=>kind!=='park'||label!=='실내·객실 출입'))];
+ // A specific weight in the original access rule must not be labelled unknown
+ // merely because the independent breed/size column was left empty.
+ const weightLimit=/\d\s*(?:kg|㎏|킬로그램)\s*(?:이하|미만|이상|초과)/i.test(knownText);
+ const sizeLabel=weightLimit?'견종 제한':'견종·체중 기준';
+ const missing=[...new Set([...unknownLabels,...cfg.missing.filter(label=>!petRows.some(r=>(concepts[label]||/a^/).test(r.label+' '+r.value)))].map(label=>/견종|크기/.test(label)?sizeLabel:/체중/.test(label)?(sizeUnknown?sizeLabel:'세부 체중 기준'):/준비물|목줄·이동장/.test(label)?(/목줄|리드줄|이동장/.test(knownText)?'추가 준비물 기준':'목줄·이동장 조건'):label==='실내·객실 출입'?(/입장|출입|객실|민박/.test(knownText)?'세부 출입 기준':kind==='stay'?'허용 객실·공용 공간':label):label).filter(label=>kind!=='park'||label!=='실내·객실 출입'))];
  const conditionExtras=condition?fragments(inside(condition)).filter(n=>!/^<h3|^<dl/.test(n)):[];
  const cautions=conditionExtras.filter(n=>/role="note"/.test(n));
  const sources=conditionExtras.filter(n=>!cautions.includes(n));
  const provenance=visit?fragments(inside(visit)).filter(n=>!/^<summary|^<dl/.test(n)):[];
  const geo=(()=>{for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{let a=JSON.parse(m[1]);const items=Array.isArray(a)?a:a['@graph']||[a];const p=items.find(v=>v.geo);if(p)return p.geo;}catch{}}return null;})();
  const address=text(location[0]?.replace(/^<p><strong>[\s\S]*?<\/strong><br>/,'').replace(/<\/p>$/,''))||rows(careFacts).find(r=>r.label==='주소')?.value||'';
+ const reviewed=match[1]==='places'&&!cautions.length?reviewedDetailFacts(match[2],name,address,text(rawDescription.join('')),petRows,condition):null;
+ if(reviewed?.some(r=>r.label==='체중 기준 상충')){
+  cautions.push('<p role="note"><strong>체중 기준이 서로 다릅니다.</strong> 등록 자료에 10kg 미만과 12kg 미만이 함께 적혀 있습니다. 예약 전 숙소에 적용 기준을 확인해 주세요.</p>');
+ }
  const mapLink=actionNodes.join('').match(/href="([^"]+)"/)?.[1]||('https://balzaguk.com/#map'+(kind==='course'?'&course='+encodeURIComponent(match[2]):''));
  const directions=geo&&Number.isFinite(Number(geo.latitude))&&Number.isFinite(Number(geo.longitude))?'<a class="detail-button detail-directions" href="https://map.kakao.com/link/to/'+encodeURIComponent(name)+','+Number(geo.latitude)+','+Number(geo.longitude)+'" target="_blank" rel="noopener noreferrer">길찾기 ↗</a>':'';
  const phone=visiting.find(r=>/문의|연락|전화/.test(r.label))?.value.match(/(?:\+82[-\s]?)?0?\d{1,3}[-\s]\d{3,4}[-\s]\d{4}/)?.[0];
@@ -376,7 +397,7 @@ export function editorialDetail(html,{relatedIndex=sharedRelatedIndex}={}){
  const links=professional?careBack:'<a class="detail-back" data-detail-back href="'+(kind==='course'?'/discover.html?kind=courses#find-place':'/discover.html?kind=facilities#find-place')+'">← 목록으로</a>';
  const tabs='<nav class="detail-sections" aria-label="상세 정보 바로가기">'+(kind==='course'?'<a href="#detail-route">산책 경로</a>':'')+'<a href="#detail-conditions">'+(kind==='course'?'코스 정보':professional?'등록 정보':'동반 조건')+'</a>'+(kind==='course'?'':'<a href="#detail-visit">방문 준비</a>')+(kind==='course'&&relatedIndex&&html.includes('3km 이내 애견동반 장소')?'<a href="#detail-companions">함께 갈 장소</a>':'')+'<a href="#detail-sources">출처·주의사항</a></nav>';
  const addressLabel=kind==='course'?text(location[0]?.match(/<strong>([\s\S]*?)<\/strong>/)?.[1]):'';
- const essentialData=essentialFacts(kind,petRows,visiting,facilities,{caution:cautions.length>0});
+ const essentialData=reviewed||essentialFacts(kind,petRows,visiting,facilities,{caution:cautions.length>0});
  const essentials=!['course','amenity'].includes(kind)?'<div class="detail-essentials" aria-label="핵심 방문 정보">'+essentialData.map(r=>'<p><span>'+esc(r.label)+'</span><strong>'+esc(r.value)+'</strong></p>').join('')+'<a href="#detail-conditions">'+(kind==='camping'?'사이트·동반 조건 전체 보기':'동반 조건 전체 보기')+' ↓</a></div>':'';
  const photo=gallery(photoNodes,kind),hasPhoto=photoNodes.some(n=>/<img\b/.test(n));
  const summary=essentials||(!['course','amenity'].includes(kind)?'<p class="detail-caption">등록된 동반 조건은 아래 안내에서 확인해 주세요.</p>':'');

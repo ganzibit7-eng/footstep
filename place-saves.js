@@ -14,7 +14,9 @@
     if(!root.document)return;
     const rows=list(),ids=new Set(rows.map(item=>item.id));
     root.document.querySelectorAll('[data-place-save]').forEach(button=>{const saved=ids.has(button.dataset.placeSave);button.textContent=saved?'♥ 찜 해제':'♡ 장소 찜';button.setAttribute('aria-pressed',String(saved));});
-    root.document.querySelectorAll('[data-place-saved-section]').forEach(section=>section.hidden=rows.length===0);
+    const requested=root.location?.hash==='#saved-places';
+    root.document.querySelectorAll('[data-place-saved-section]').forEach(section=>section.hidden=!requested&&rows.length===0);
+    root.document.querySelectorAll('[data-place-saved-empty]').forEach(note=>note.hidden=!requested||rows.length>0);
     root.document.querySelectorAll('[data-place-saved-list]').forEach(container=>{container.replaceChildren();rows.forEach(item=>{const li=root.document.createElement('li'),link=root.document.createElement('a'),remove=root.document.createElement('button');li.className='saved-place-card';if(root.CardMedia){const media=root.document.createElement('div');media.className='premium-card-media';media.innerHTML=root.CardMedia.placeholder('찜한 장소','사진은 상세에서 확인');li.append(media);}link.href='/places/'+item.id+'/';link.textContent=item.name;remove.type='button';remove.textContent='찜 해제';remove.setAttribute('aria-label',item.name+' 찜 해제');remove.addEventListener('click',()=>act(item.id,item.name));li.append(link,remove);container.append(li);});});
   }
   function act(id,name){const result=toggle(id,name);render();root.document.querySelectorAll('[data-place-save-status]').forEach(status=>status.textContent=result.message);return result;}
@@ -26,7 +28,12 @@
       link.addEventListener('click',event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||link.target==='_blank'||root.history.length<2)return;event.preventDefault();root.history.back();});
     });
   }
-  function boot(){directoryBack();render();root.document.querySelectorAll('[data-place-save]').forEach(button=>button.addEventListener('click',()=>act(button.dataset.placeSave,button.dataset.placeName)));root.addEventListener('storage',event=>{if(event.key===KEY||event.key===null)render();});}
+  function boot(){directoryBack();render();root.document.querySelectorAll('[data-place-save]').forEach(button=>button.addEventListener('click',()=>act(button.dataset.placeSave,button.dataset.placeName)));root.addEventListener('storage',event=>{if(event.key===KEY||event.key===null)render();});
+    if(root.document.querySelectorAll('[data-place-saved-section]').length){
+      root.addEventListener('hashchange',render);
+      root.addEventListener('pageshow',event=>{if(event.persisted)render();});
+    }
+  }
   if(root.document){if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();}
   return {list,toggle,render,directoryReturn};
 });
