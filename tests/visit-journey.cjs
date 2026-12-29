@@ -57,3 +57,14 @@ test('discover and every published venue can use visit tools, never home',()=>{
   assert(html.includes('rel="canonical" href="https://balzaguk.com'+item.path+'"'),item.path);
  }
 });
+
+test('home and generated preview use the photo script URL cached by the service worker',async()=>{
+ const {refineControlAssets}=await import('../scripts/publish-control-polish.mjs');
+ const sw=read('sw.js');
+ for(const file of ['index.html','hero-park-preview.html']){
+  const html=read(file), url=html.match(/src="(\/place-photos\.js\?v=[\w-]+)"/)?.[1];
+  assert(url && sw.includes(url),file);
+  const rebuilt=refineControlAssets(html.replace(url,'/place-photos.js?v=old'));
+  assert(rebuilt.includes('src="'+url+'"'),file);
+ }
+});
