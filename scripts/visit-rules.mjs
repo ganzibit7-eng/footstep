@@ -1,5 +1,5 @@
 import Conditions from '../place-conditions.js';
-import {reviewedFacts} from './reviewed-pet-facts.mjs';
+import {landingReview,reviewedFacts} from './reviewed-pet-facts.mjs';
 
 // Only explicit, single-scope limits can narrow search. No inference from size
 // words, business type, the presence of a terrace, or blank fields.
@@ -41,5 +41,7 @@ export function extractVisitRules(rows) {
 }
 export function visitRules(item){
  if(Conditions.evidence.caution(item))return {};
+ const landing=landingReview(item);
+ if(landing)return landing.restricted?{}:{visit:{outdoor:1}};
  return extractVisitRules([...Conditions.get(item),...(reviewedFacts(item)||[])]);
 }

@@ -1,5 +1,5 @@
 // Offline app shell only: no database responses, location data, ads or map tiles.
-const CACHE_NAME='balzaguk-shell-v288-visit';
+const CACHE_NAME='balzaguk-shell-v289-area';
 const MAP_DESIGN_FILE='/map-premium.css?v=20261024-tools';
 const SHELL_FILES=["/course-detail-editorial.css?v=20261025-editorial", "./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css", "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css", "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4", "/legal.css?v=20261031-light", "/home-premium.css?v=20261111-footer-framing", "/experience.css?v=20261106-header", "traffic.js?v=20261009-affiliate", "course-photos.js?v=20261227-review", "course-info.js?v=20261227-outlets", "bin-info.js?v=20261008-disposal-sites", "/place-saves.js?v=s7", "account-deletion-client.js?v=20261105-contact", "auth-presentation.js?v=20261024-shop", "/account-ui.css?v=20261024-touch", "facility-info.js?v=20261227-review", "course-routes.js?v=20261004-expansion", "course-expansion-300.js?v=20261004-300", "course-expansion-20261009.js?v=20261009", "course-expansion-20261009-night.js?v=20261009-night", "course-addresses.js?v=20261227-review", "security-monitor.js?v=20261009", "/readability.css?v=20261026-quality8"];
 SHELL_FILES.push("/professional-map.js?v=20261023-explorer",MAP_DESIGN_FILE,"/map-explorer.js?v=20261024-tools","/map-services.js?v=20261020");
@@ -78,5 +78,5 @@ SHELL_FILES.push('/card-media.js?v=20261027-quality10');
 SHELL_FILES.push('/assets/course-photos/pet_20261012c_d79bd99d8905.webp');
 SHELL_FILES.push('/home-browse.css?v=20261102','/home-browse.js?v=20261102');
 SHELL_FILES.push('/correction-request.css?v=c7','/correction-request.js?v=c7');
-SHELL_FILES.push('/visit-tools.js?v=v7','/visit-tools.css?v=v7','/place-search.js?v=20261229-search','/discovery-search.css?v=20261229-search','/detail-editorial.js?v=20261220-visit');
+SHELL_FILES.push('/visit-tools.js?v=v8','/visit-tools.css?v=v8','/place-search.js?v=20261231-search','/discovery-search.css?v=20261229-search','/detail-editorial.js?v=20261220-visit');
 const allowed=new Set(SHELL_FILES.map(path=>new URL(path,self.location.href).href));

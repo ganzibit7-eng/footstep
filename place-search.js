@@ -64,6 +64,7 @@
     result.minutes=time?parseInt(time,10)*(time.endsWith('시간')?60:1):null;
     result.easy=easy&&walk;result.large=large;result.inside=inside;result.terrace=terrace;result.outside=outside;
     result.admission=large||inside||terrace||outside;
+    result.dogEntry=dog;
     result.words=tokens.filter(w=>!skip.has(w)).map(compact);
     result.labels=[region,bin?'배변봉투함':walk?'산책코스':result.category==='식당카페'?'식당·카페 통합':result.category||'동반 장소',
       result.minutes&&result.minutes+'분 이하',result.easy&&'등록 난이도 쉬움',large&&'대형견',inside&&'실내',terrace&&'테라스',outside&&'야외',result.admission&&'조건부 동반 포함'].filter(Boolean);
@@ -128,6 +129,7 @@
     var words=intent.words.map(wordPattern),exact=intent.kind&&!intent.admission?compact(state.q):'';
     var duration=Object.hasOwn(durations,state.duration)?state.duration:'',difficulty=difficulties.includes(state.difficulty)?state.difficulty:'';
     return data.filter(function(item){
+      if((intent.dogEntry||intent.admission||state.pet)&&item.facts?.some(f=>f.label==='출입 제한'&&f.value.includes('동반 출입 원칙 금지')))return false;
       if(state.photo==='yes'&&!item.photo?.src)return false;
       if(state.gpx==='yes'&&(item.kind!=='courses'||!officialGpx?.has(item.path)))return false;
       if((state.kind&&item.kind!==state.kind)||(state.region&&item.region!==state.region)||(state.category&&category(item)!==state.category)||(state.pet&&!companionKnown(item)))return false;

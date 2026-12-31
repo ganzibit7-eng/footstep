@@ -46,7 +46,7 @@ test('comparisons and opt-in history accept only bounded same-site detail IDs',(
  assert(script.includes('new Date(Date.now()+9*3600000)'));
 });
 test('discover and every published venue can use visit tools, never home',()=>{
- const page=read('discover.html'),tag='/visit-tools.js?v=v7';
+ const page=read('discover.html'),tag='/visit-tools.js?v=v8';
  assert(page.indexOf(tag)>0 && page.indexOf(tag)<page.indexOf('/place-search.js?'));
  assert(!read('index.html').includes('visit-tools'));
  assert(read('sw.js').includes(tag));

@@ -7,7 +7,7 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {CONTROL_VERSION} from './publish-control-polish.mjs';
 import {trustLabels,trustHTML} from './detail-trust.mjs';
-import {reviewedDetailFacts} from './reviewed-pet-facts.mjs';
+import {landingReview,reviewedDetailFacts} from './reviewed-pet-facts.mjs';
 import {detailReliability,cardReliability} from './detail-reliability.mjs';
 import {officialCourseFile} from './course-download.mjs';
 const placePhotos=createRequire(import.meta.url)('../place-photos.js');
@@ -359,6 +359,25 @@ export function editorialDetail(html,{relatedIndex=sharedRelatedIndex}={}){
  const geo=(()=>{for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{let a=JSON.parse(m[1]);const items=Array.isArray(a)?a:a['@graph']||[a];const p=items.find(v=>v.geo);if(p)return p.geo;}catch{}}return null;})();
  const address=text(location[0]?.replace(/^<p><strong>[\s\S]*?<\/strong><br>/,'').replace(/<\/p>$/,''))||rows(careFacts).find(r=>r.label==='주소')?.value||'';
  const reviewed=match[1]==='places'&&!cautions.length?reviewedDetailFacts(match[2],name,address,text(rawDescription.join('')),petRows,condition):null;
+ const [street,group]=address.split(' · ');
+ const landing=reviewed&&landingReview({id:match[2],name,address:street,category:group?.replace('·',''),description:text(rawDescription.join(''))});
+ if(landing){
+  const source=landing.restricted?'스타필드 코엑스몰 공식 FAQ':'한국관광공사 장소 안내';
+  sources.unshift('<p><a href="'+esc(landing.url)+'" target="_blank" rel="noopener noreferrer">'+source+' ↗</a> · 자료 확인 '+landing.checked+'</p>');
+  // Keep the complete prior registration and fields in the original-source disclosures.
+  petRows.splice(0,petRows.length,...reviewed);
+  if(landing.restricted){
+   cautions.push('<p role="note"><strong>코엑스몰은 반려동물 동반 출입을 원칙적으로 금지합니다.</strong> 이전 관광 자료와 안내가 달라 운영사 FAQ를 우선했습니다. 동반 보행은 불가하니 방문 전 예외 적용 여부를 문의하세요.</p>');
+   missing.splice(0,missing.length);
+  }
+  const description=name+' · '+street+' · '+reviewed.map(r=>r.value).join(' · ');
+  html=html.replace(/<head>[\s\S]*?<\/head>/,head=>{
+   const previous=head.match(/<meta name="description" content="([^"]+)"/)?.[1];
+   if(previous)head=head.replaceAll(previous,esc(description));
+   if(landing.restricted)head=head.replaceAll('스타필드 코엑스몰 | 서울 애견동반 쇼핑·체험','스타필드 코엑스몰 | 반려동물 출입 제한과 예외');
+   return head;
+  });
+ }
  if(reviewed?.some(r=>r.label==='체중 기준 상충')){
   cautions.push('<p role="note"><strong>체중 기준이 서로 다릅니다.</strong> 등록 자료에 10kg 미만과 12kg 미만이 함께 적혀 있습니다. 예약 전 숙소에 적용 기준을 확인해 주세요.</p>');
  }
@@ -407,6 +426,7 @@ export function editorialDetail(html,{relatedIndex=sharedRelatedIndex}={}){
  const peek=!['course','amenity'].includes(kind)?'<p class="detail-arrival-summary"><span>등록 동반 자료</span> '+esc(essentialData.find(r=>!/운영시간|입실|문의처|연락처/.test(r.label))?.value||'세부 동반 조건 미확인')+' <a href="#detail-conditions">조건 확인 ↓</a></p>':'';
  let next=links+'<div class="detail-lead'+(hasPhoto?' has-photo':' is-information')+'" data-detail-experience="quality11"><header class="detail-heading"><p class="detail-kicker">'+esc(cfg.label)+'</p>'+h1+(address?addressHTML(address,name,addressLabel):'')+peek+'</header>'+(kind==='course'?overview+routeHero+photo:(hasPhoto?photo+overview:overview+photo))+'</div>'+tabs+'<div class="detail-content">'+(critical.length?'<div class="detail-critical">'+critical.join('')+'</div>':'')+editorialIntro+content+sourceSection+'</div>';
  html=html.replace(article[0],'<article class="detail-article" data-detail-template="editorial-v3" data-detail-kind="'+kind+'">'+next+'</article>');
+ if(landing?.restricted)html=html.replace('<p class="detail-kicker">반려견 동반 쇼핑</p>','<p class="detail-kicker">쇼핑 시설 · 출입 제한</p>');
  html=html.replace(/<body([^>]*)>/,(all,attrs)=>attrs.includes('class="')?'<body'+attrs.replace('class="','class="editorial-detail ') +'>':'<body class="editorial-detail"'+attrs+'>');
  html=html.replace('</head>','<link rel="stylesheet" href="/detail-editorial.css?v='+DETAIL_VERSION+'"></head>');
  if(!professional&&!html.includes('class="place-site-header"'))html=html.replace(/<a class="brand"[^>]*>[\s\S]*?<\/a>/,brand=>'<header class="place-site-header">'+brand+'<a class="place-back" href="/discover.html">장소·산책 둘러보기 ↗</a></header>');

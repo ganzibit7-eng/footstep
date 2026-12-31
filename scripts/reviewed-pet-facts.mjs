@@ -1,5 +1,37 @@
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import Conditions from '../place-conditions.js';
+import CourseInfo from '../course-info.js';
+
+// Fingerprints cover the complete registration prose as shown under 등록 안내 원문.
+// Only the separate source suffix and HTML whitespace differ between card and detail.
+const landings=new Map([
+ ['kto_new_20261111_2667888',{
+  name:'김유정역 폐역',address:'강원특별자치도 춘천시 신동면 김유정로 1435',category:'공원관광',
+  digest:'e491da61def8a53a7f13d8cdd5306675abfa2fe8f5013901e9dbc78e3a7a6cc9',
+  url:'https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=21b9221d-bc4f-4071-964f-b9c508e6633e',
+  facts:[['동반 구역','기차 내부 동반 불가 · 야외 공원과 산책로 동반 가능'],['필수 준비','목줄 착용 · 맹견은 입마개 필수'],['배변 처리','배변봉투 지참 및 배설물 처리 필수']]
+ }],
+ ['kto_new_20261020_2011963',{
+  name:'동기간',address:'경기도 가평군 가평읍 보납로 459-158',category:'식당카페',
+  digest:'17cec1278006b84bbdb7813f94164c1c2e8a5bf7353307abaa16852f833e11ec',
+  url:'https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=6a344893-8200-413d-81d0-32ccb60e6399',
+  facts:[['동반 구역','야외 방갈로 반려견 동반 가능'],['방문 전 확인','실내 온돌룸 동반 여부는 매장에 문의']]
+ }],
+ ['kto_1c9a8770-2bbd-4b23-8b87-00ba2388dba4',{
+  name:'스타필드 코엑스몰',address:'서울특별시 강남구 영동대로 513 (삼성동)',category:'쇼핑',
+  digest:'f41bb56e1ea4352dfce7ba64922f99d770ab3de4828a104b08b47deb2bbcbe63',
+  url:'https://starfield.co.kr/coexmall/service/faq.do',restricted:true,
+  facts:[['출입 제한','반려동물 동반 출입 원칙 금지'],['예외 조건','부득이한 경우 캐리어 이용 또는 목줄 착용 후 보호자가 직접 안고 이동'],['방문 전 확인','예외 적용 여부를 코엑스몰에 먼저 문의']]
+ }]
+]);
+export function landingReview(item){
+ const entry=landings.get(item.id);
+ if(!entry||item.name!==entry.name||item.address!==entry.address||item.category!==entry.category)return null;
+ const prose=CourseInfo.cleanDescription(item.description).replace(/\s+/g,' ').trim();
+ if(createHash('sha256').update(prose).digest('hex')!==entry.digest)return null;
+ return {...entry,checked:'2026-12-31',facts:entry.facts.map(([label,value])=>({label,value}))};
+}
 
 // Hand-reviewed short labels, tied to the exact published entry and its source text.
 // Never apply them to another branch or after an update to the entry.
@@ -45,6 +77,8 @@ const reviewed={
 };
 
 export function reviewedFacts(item){
+ const landing=landingReview(item);
+ if(landing&&!Conditions.evidence.caution(item))return landing.facts;
  if(item.id==='pub1788410826322_158_i7gfy0'&&item.name==='반디빌리지'){
   const pet=item.petRows||Conditions.get(item);
   if(pet.some(r=>r.value.includes('12kg 미만의 소형견'))&&pet.some(r=>r.value.includes('소형견(10kg미만)까지 가능'))){
@@ -65,6 +99,9 @@ export function reviewedFacts(item){
 // The detail generator reads HTML fragments. Require the same source condition
 // there too, including the official URL and date, before reusing the summary.
 export function reviewedDetailFacts(id,name,address,description,petRows,panel){
+ const [street,category]=address.split(' · ');
+ const landing=landingReview({id,name,address:street,category:category?.replace('·',''),description});
+ if(landing)return landing.facts;
  const source=snapshot.get(id);
  if(!source)return id==='pub1788410826322_158_i7gfy0'?reviewedFacts({id,name,petRows}):null;
  const [condition,reference]=source.description.split(' · 공식안내: ');

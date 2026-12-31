@@ -34,6 +34,14 @@
 .vt-scroll :is(td,th){padding:11px 10px;border-block:1px solid var(--vt-line);font-size:14px;text-align:left;line-height:1.6;vertical-align:top;white-space:pre-line;overflow-wrap:anywhere;min-width:128px;word-break:keep-all}
 .vt-scroll th[scope=row]{min-width:62px;width:84px;background:var(--vt-soft)}
 .vt-scroll th[scope=col] a{font-size:16px;font-weight:700}
+.vt-wrap .vt-preview{padding:14px 16px;margin:0 0 18px;background:var(--vt-soft);border-radius:10px;overflow-wrap:anywhere}
+.vt-wrap .vt-preview ul{list-style:none;padding:0;margin:6px 0 12px}
+.vt-wrap .vt-preview li{display:flex;align-items:center;gap:0 12px;flex-wrap:wrap;border-bottom:1px solid var(--vt-line);padding:0 0 4px}
+.vt-wrap .vt-preview li a{font-weight:650}
+.vt-wrap .vt-actions small,.vt-wrap .vt-preview small{margin:0;font-size:14px;line-height:1.6}
+.vt-wrap .vt-preview button:first-child:not(:only-child){background:#284737;border-color:#284737;color:#fffdf5}
+.vt-wrap .vt-actions .vt-address{order:4;box-sizing:border-box;width:100%;padding:8px 10px;min-width:0;height:44px;border:1px solid var(--vt-line);border-radius:8px;color:inherit;background:var(--vt-bg);font:inherit;font-size:16px}
+.vt-wrap .vt-preview[hidden],.vt-wrap .vt-address[hidden]{display:none}
 @media(max-width:640px){
  .vt-wrap{display:block}
  .vt-wrap .vt+.vt{border-top:1px solid var(--vt-line)}
@@ -45,4 +53,16 @@
 @media(prefers-color-scheme:dark){
  .vt-wrap,.vt,.vt-actions{--vt-ink:#eff4eb;--vt-line:#52655b;--vt-bg:#1c2c24;--vt-soft:#273c32}
  .vt-wrap,.vt,.vt-actions{background-color:var(--vt-bg)}
+}
+
+#detail-conditions a.vt-district{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 10px;color:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+#detail-conditions a.vt-district:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.vt-preview .vt-scroll caption{font-size:17px;letter-spacing:-.02em;margin-bottom:4px}
+.vt-preview .vt-scroll td{background:var(--vt-bg)}
+.vt-preview .vt-scroll th[scope=row]{position:sticky;left:0;z-index:1}
+@media(max-width:480px){
+ .vt-wrap .vt-preview{padding:14px 0;background:transparent}
+ .vt-scroll :is(th,td){min-width:94px;word-break:normal}
+ .vt-scroll th[scope=row]{min-width:42px;width:46px}
 }

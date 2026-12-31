@@ -18,10 +18,31 @@
  function paths(values,limit){
   return [...new Set(Array.isArray(values)?values.filter(validPath):[])].slice(0,limit);
  }
- if(typeof module==='object'&&module.exports){module.exports={matches,criteria,paths};return;}
+ function inquiryText(name,kind,missing,hasAccess){
+  if(kind!=='dining'||hasAccess||!missing||!name)return '';
+  return '안녕하세요. '+name+' 방문 전에 문의드립니다. 현재 반려견과 함께 이용할 수 있나요? 가능하다면 실내와 야외 중 이용 가능한 좌석, 체중·마릿수 제한, 이동장이나 유모차가 필요한지도 알려주시면 감사하겠습니다.';
+ }
+ const sharePrefix='#visit-compare=';
+ function sharedPaths(hash){
+  if(typeof hash!=='string'||!hash.startsWith(sharePrefix))return null;
+  const value=hash.slice(sharePrefix.length);
+  if(!/^[a-z0-9_-]{1,160}(?:,[a-z0-9_-]{1,160}){1,2}$/i.test(value))return [];
+  const ids=value.split(',');
+  return new Set(ids).size===ids.length?ids.map(id=>'/places/'+id+'/'):[];
+ }
+ function comparisonUrl(values,origin){
+  if(!Array.isArray(values)||values.length<2||values.length>3||!values.every(validPath))return '';
+  const hash=sharePrefix+values.map(path=>path.split('/')[2]).join(',');
+  if(!sharedPaths(hash).length)return '';
+  try{
+   const base=new URL(origin);
+   return /^https?:$/.test(base.protocol)?new URL('/discover.html?utm_source=share&utm_medium=referral&utm_campaign=venue_compare'+hash,base.origin).href:'';
+  }catch{return '';}
+ }
+ if(typeof module==='object'&&module.exports){module.exports={matches,criteria,paths,sharedPaths,comparisonUrl,inquiryText};return;}
  const doc=root.document,form=doc.getElementById('place-search'),detail=doc.getElementById('detail-conditions');
  if(!form&&!detail)return;
- const sheet=doc.createElement('link');sheet.rel='stylesheet';sheet.href='/visit-tools.css?v=v7';doc.head.append(sheet);
+ const sheet=doc.createElement('link');sheet.rel='stylesheet';sheet.href='/visit-tools.css?v=v8';doc.head.append(sheet);
  const el=(tag,text,cls)=>{const n=doc.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
  function button(text,click){const b=el('button',text);b.type='button';b.addEventListener('click',click);return b;}
  function disclosure(title){
@@ -84,6 +105,23 @@
   const actions=el('div','','vt-actions');addButton(actions,path,title);
   const link=el('a','비교 목록 보기');link.href='/discover.html#visit-compare';actions.append(link);
   box.append(el('small','이 탭에서 오늘만 유지돼요. 한국 시간 기준입니다.'),notice);
+  const question=inquiryText(title,doc.querySelector('[data-detail-kind]')?.dataset.detailKind,
+    detail.querySelector('.detail-unconfirmed'),detail.querySelector('.detail-feature-access'));
+  if(question){
+   const ask=disclosure('동반 조건 문의 문구'),text=el('p',question),feedback=el('span');
+   feedback.setAttribute('role','status');
+   const line=el('div','','vt-actions'),copy=button('문의 문구 복사',async()=>{
+    try{
+     await root.navigator.clipboard.writeText(question);
+     feedback.textContent='복사했어요. 업체에 직접 붙여넣어 보내세요.';
+    }catch{
+     const range=doc.createRange();range.selectNodeContents(text);
+     const selection=root.getSelection();selection?.removeAllRanges();selection?.addRange(range);
+     feedback.textContent='위 문구를 선택해 복사해 주세요.';
+    }
+   });
+   line.append(copy,feedback);ask.append(text,line);detail.append(ask);
+  }
   detail.append(actions,box);
   root.addEventListener('pageshow',e=>{if(e.persisted){checkDay();compare=paths(read('compare'),3);syncButtons();record(path);}});
   return;
@@ -128,7 +166,9 @@
  const remember=el('input');remember.type='checkbox';remember.checked=read('remember')===true;
  const permission=el('label');permission.append(remember,'이 탭에서 최근 본 장소 8곳 기억하기');
  const body=el('div'),history=el('div'),clear=button('최근 기록 지우기',()=>{recent=[];write('recent',null);refresh();});
- planner.append(body,permission,history,clear,notice);
+ const preview=el('div','','vt-preview');
+ preview.hidden=true;preview.setAttribute('role','region');preview.setAttribute('aria-label','비교 목록 미리보기');
+ planner.append(preview,body,permission,history,clear,notice);
  remember.addEventListener('change',()=>{
   if(!write('remember',remember.checked)){remember.checked=false;notice.textContent='브라우저 저장을 사용할 수 없어요.';}
   if(!remember.checked){recent=[];write('recent',null);}
@@ -136,29 +176,111 @@
  });
  const known=new Map();
  let load,seq=0;
- function catalog(rows){for(const r of rows)if(r.kind==='facilities'&&validPath(r.path))known.set(r.path,r);}
+ function catalog(rows){known.clear();for(const r of rows)if(r.kind==='facilities'&&validPath(r.path))known.set(r.path,r);}
  function link(r){const a=el('a',r.name);a.href=r.path;return a;}
- function renderPlan(){
-  body.replaceChildren();history.replaceChildren();
-  if(compare.length){
+ function offerShare(selection=compare,host=body){
+  const url=comparisonUrl(selection,root.location.origin);
+  if(!url)return;
+  const line=el('div','','vt-actions'),status=el('span'),field=el('input','','vt-address');
+  status.setAttribute('role','status');
+  field.readOnly=true;field.hidden=true;field.setAttribute('aria-label','직접 복사할 비교 목록 주소');
+  const share=button('비교 목록 공유',async()=>{
+   if(share.disabled)return;
+   share.disabled=true;share.setAttribute('aria-busy','true');field.hidden=true;status.textContent='';
+   let state;
+   try{state=(await root.PawShare.send({url,title:'발자국 · 반려견 동반 장소 비교'})).state;}
+   catch{state='manual';}
+   finally{share.disabled=false;share.removeAttribute('aria-busy');}
+   if(!share.isConnected||!planner.open)return;
+   if(state==='manual'){
+    status.textContent='비교 목록 주소를 직접 복사해 주세요.';
+    field.value=url;field.hidden=false;field.focus();field.select();
+   }else if(state==='copied')status.textContent='비교 목록 링크를 복사했어요.';
+  });
+  line.append(share,el('small','선택한 장소만 공유해요. 반려견 조건과 최근 기록은 제외돼요.'),status,field);
+  host.append(line);
+ }
+ function showPreview(requested){
+  preview.replaceChildren();preview.hidden=!requested;
+  if(!requested)return;
+  const available=requested.filter(path=>known.has(path));
+  if(available.length<2)preview.append(el('strong','선택한 장소 미리보기'));
+  notice.textContent=available.length?'선택한 장소 '+available.length+'곳을 미리 볼 수 있어요.':'미리 볼 수 있는 장소가 없어요.';
+  if(!requested.length)preview.append(el('p','비교 링크 형식이 올바르지 않아요. 링크를 다시 확인해 주세요.'));
+  else if(available.length!==requested.length)preview.append(el('p','현재 공개 목록에서 찾을 수 없는 장소 '+(requested.length-available.length)+'곳을 제외했어요.'));
+  if(available.length>=2){
+   preview.append(comparisonTable(available,false));
+   offerShare(available,preview);
+  }else if(available.length){
+   const list=el('ul');
+   for(const path of available){
+    const r=known.get(path),li=el('li');
+    li.append(link(r),el('small',[r.region,criteria(r.visit).join(' · ')||'동반 기준 별도 확인'].filter(Boolean).join(' · ')));
+    list.append(li);
+   }
+   preview.append(list);
+  }
+  function finish(message){
+   try{root.history.replaceState(root.history.state,'',root.location.pathname+root.location.search+'#visit-compare');}catch{}
+   preview.hidden=true;preview.replaceChildren();renderPlan();syncButtons();
+   planner.firstChild.focus();notice.textContent=message;
+  }
+  const actions=el('div','','vt-actions');
+  if(available.length>=2){
+   if(compare.length)preview.append(el('p','불러오면 이 탭의 기존 비교 목록 '+compare.length+'곳이 바뀝니다.'));
+   actions.append(button(compare.length?'기존 목록 대신 불러오기':'비교 목록 불러오기',()=>{
+    compare=available;
+    finish(write('compare',compare)?'선택한 '+compare.length+'곳을 불러왔어요.':'저장할 수 없어 이 화면에서만 비교할 수 있어요.');
+   }));
+  }else if(available.length)preview.append(el('p','공개된 장소가 두 곳 이상이어야 비교 목록을 불러올 수 있어요.'));
+  actions.append(button('미리보기 닫기',()=>finish(compare.length?'기존 비교 목록을 유지했어요.':'미리보기를 닫았어요.')));
+  preview.append(actions);
+ }
+ function updateSummary(){
+  planner.firstChild.textContent=(compare.length?'비교 '+compare.length+'곳':'장소 비교')+' · 최근 본 장소';
+ }
+ function comparisonTable(selection,editable){
    const scroller=el('div','','vt-scroll'),table=el('table');
    scroller.tabIndex=0;scroller.setAttribute('role','region');scroller.setAttribute('aria-label','선택한 장소 비교');
-   table.append(el('caption',compare.length===1?'한 곳 더 담아 비교해 보세요.':'장소별 방문 조건 비교'));
-   const records=compare.map(k=>known.get(k));
+   table.append(el('caption',selection.length===1?'한 곳 더 담아 비교해 보세요.':'장소별 방문 조건 비교'));
+   const records=selection.map(k=>known.get(k));
    function row(label,create,first=false){
     const tr=table.insertRow(),head=el('th',label);head.scope='row';tr.append(head);
     for(const r of records){const cell=el(first?'th':'td');if(first)cell.scope='col';cell.append(create(r));tr.append(cell);}
    }
    row('장소',link,true);
-   row('위치',r=>r.info.split(' · ')[0]||r.region);
-   row('동반 기준',r=>criteria(r.visit).join(' · ')||'별도 확인 필요');
-   row('확인할 내용',r=>r.facts?.map(x=>x.label+' · '+x.value).join('\n')||'상세 안내 확인');
-   row('선택',r=>{
+   row('위치',r=>(r.info||'').split(' · ')[0]||r.region);
+   // Keep each restriction intact. A note about a terrace must not imply indoor access.
+   const fields=r=>(r.facts||[]).filter(f=>f.value&&f.value!=='상세 확인');
+   const isTime=f=>/운영시간|이용 시간|입실|퇴실|체크인/.test(f.label);
+   const isParking=f=>f.label==='주차';
+   const isPet=f=>f.label!=='아동 동반'&&/동반|견종|체중|출입|허용|목줄|입마개|필수 준비|예외 조건|준비물|제한|방문 전 확인/.test(f.label);
+   const describe=f=>/^(주차|운영시간|이용 시간|동반 조건)$/.test(f.label)?f.value:f.label+' · '+f.value;
+   const combine=(r,fn)=>fields(r).filter(fn).map(describe).join('\n');
+   row('동반 기준',r=>{
+    const notes=combine(r,isPet);
+    const rules=criteria(r.visit).filter(x=>!notes.includes(x));
+    return [...rules,notes].filter(Boolean).join('\n')||'세부 조건 문의';
+   });
+   for(const [label,fn] of [['시간',isTime],['주차',isParking]]){
+    if(records.some(r=>fields(r).some(fn)))row(label,r=>combine(r,fn)||'정보 없음');
+   }
+   const other=f=>!isPet(f)&&!isTime(f)&&!isParking(f);
+   if(records.some(r=>fields(r).some(other)))row('이용 안내',r=>fields(r).filter(other).map(f=>f.label+' · '+f.value).join('\n')||'정보 없음');
+   if(editable)row('선택',r=>{
     const b=button('빼기',()=>{compare=compare.filter(path=>path!==r.path);write('compare',compare);syncButtons();refresh();planner.firstChild.focus();});
     b.setAttribute('aria-label',r.name+' 비교에서 빼기');return b;
    });
-   scroller.append(table);body.append(scroller);
-  }else body.append(el('p','검색 결과나 장소 상세에서 두세 곳을 담아 동반 조건을 비교하세요.'));
+   scroller.append(table);return scroller;
+ }
+ function renderPlan(){
+  updateSummary();
+  body.hidden=!preview.hidden;
+  body.replaceChildren();history.replaceChildren();
+  if(compare.length&&!body.hidden){
+   body.append(comparisonTable(compare,true));
+   if(compare.length>=2)offerShare();
+  }else if(preview.hidden)body.append(el('p','검색 결과나 장소 상세에서 두세 곳을 담아 동반 조건을 비교하세요.'));
   if(recent.length){
    history.append(el('strong','최근 본 장소'));
    for(const p of recent){const r=known.get(p),line=el('div');line.append(link(r),' · '+r.region);history.append(line);}
@@ -167,21 +289,27 @@
  }
  async function refresh(){
   const n=++seq;
-  planner.firstChild.textContent=(compare.length?'비교 '+compare.length+'곳':'장소 비교')+' · 최근 본 장소';
+  updateSummary();
   if(!planner.open||!load)return;
   notice.textContent='';
-  if([...compare,...recent].some(path=>!known.has(path))){
-   body.replaceChildren(el('p','최신 장소 정보를 불러오고 있어요.'));
+  const requested=sharedPaths(root.location.hash);
+  if([...compare,...recent,...(requested||[])].some(path=>!known.has(path))){
+   preview.hidden=true;preview.replaceChildren();body.hidden=false;
+   const loading=el('p','최신 장소 정보를 불러오고 있어요.');loading.setAttribute('role','status');
+   body.replaceChildren(loading);
    try{
     const rows=await load();if(n!==seq)return;catalog(rows);
+    const oldCount=compare.length,oldRecent=recent.length;
     compare=compare.filter(k=>known.has(k));recent=recent.filter(k=>known.has(k));
-    write('compare',compare);write('recent',recent);syncButtons();
+    if(!requested&&oldCount!==compare.length)write('compare',compare);
+    if(oldRecent!==recent.length)write('recent',recent);
+    syncButtons();
    }catch{
-    if(n===seq)body.replaceChildren(el('p','비교 자료를 가져오지 못했어요.'),button('다시 시도',refresh));
+    if(n===seq){loading.textContent='비교 자료를 가져오지 못했어요.';body.append(button('다시 시도',refresh));}
     return;
    }
   }
-  renderPlan();
+  showPreview(requested);renderPlan();
  }
  planner.addEventListener('toggle',refresh);
  root.addEventListener('pageshow',e=>{
@@ -203,5 +331,16 @@
   cta.replaceWith(tail);tail.append(cta,line);
  }
  root.VisitTools={connect(fn){load=fn;refresh();},catalog,decorate,active,matches:r=>matches(r,pref),reset:()=>set({},false)};
- if(root.location.hash==='#visit-compare')planner.open=true;
+ function followHash(){
+  const hash=root.location.hash,incoming=hash.startsWith(sharePrefix);
+  if(hash==='#visit-compare'||incoming)planner.open=true;
+  if(load)refresh();
+  if(incoming)root.requestAnimationFrame(()=>{
+   if(planner.open&&root.location.hash===hash){
+    planner.firstChild.focus({preventScroll:true});planner.scrollIntoView({block:'start'});
+   }
+  });
+ }
+ root.addEventListener('hashchange',followHash);
+ followHash();
 })(typeof window==='undefined'?globalThis:window);
