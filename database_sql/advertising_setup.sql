@@ -34,5 +34,5 @@ $$;
 revoke all on function public.public_ad_slot() from public;
 grant execute on function public.public_ad_slot() to anon,authenticated;
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('ad-images','ad-images',true,1048576,array['image/jpeg','image/png','image/webp']);
-create policy ad_image_read on storage.objects for select to anon,authenticated using(bucket_id='ad-images');
+create policy ad_image_read on storage.objects for select to authenticated using(bucket_id='ad-images' and (select public.is_admin(auth.uid()::text)));
 create policy ad_image_insert on storage.objects for insert to authenticated with check(bucket_id='ad-images' and public.is_admin((select auth.uid())::text));

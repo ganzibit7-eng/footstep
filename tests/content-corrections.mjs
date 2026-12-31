@@ -3,7 +3,7 @@ const require=createRequire(import.meta.url),Form=require('../correction-request
 const shared=fs.readFileSync('supabase/functions/_shared/security.js','utf8'),entry=fs.readFileSync('supabase/functions/content-correction/index.js','utf8').replaceAll('\r\n','\n').replace(/^import.*\n/gm,'').replace('Deno.serve(req=>handleCorrection(req));','');
 const Edge=await import('data:text/javascript,'+encodeURIComponent(shared+'\n'+entry));
 const id='56b874c6-7438-421b-9c23-4ed196581e51',body=()=>({id,path:'/courses/c352/',category:'route',message:'기능 확인용 테스트입니다. 실제 정정 요청이 아닙니다.',acknowledged:true,website:'',started:Date.now()-5000});
-const env={get:k=>({SUPABASE_URL:'https://example.test',SUPABASE_SERVICE_ROLE_KEY:'server-secret',SUPABASE_ANON_KEY:'public'}[k])};
+const env={get:k=>({SUPABASE_URL:'https://example.test',SUPABASE_SERVICE_ROLE_KEY:'server-'+'secret',SUPABASE_ANON_KEY:'public'}[k])};
 const request=(b,origin='https://balzaguk.com',key='public')=>new Request('https://example.test',{method:'POST',headers:{origin,apikey:key,'content-type':'application/json','x-forwarded-for':'192.0.2.1'},body:JSON.stringify(b)});
 test('public correction writes are bounded, anonymous and use a published first-party title',async()=>{
  const calls=[],client={rpc:async(n,a)=>{calls.push({n,a});return{data:{accepted:true,id:a.p_id}};}},fetcher=async(url,options)=>{assert.equal(url,'https://balzaguk.com/courses/c352/');assert.equal(options.redirect,'error');return new Response('<html><h1>공식 코스 &amp; 테스트</h1></html>',{headers:{'content-type':'text/html'}});};

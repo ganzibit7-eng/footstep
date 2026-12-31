@@ -13,6 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,10 +27,12 @@ jobs:
         run: |
           git add -- data/weather.json
           if git diff --cached --quiet; then exit 0; fi
+          node scripts/check-public-secrets.mjs --staged
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Refresh public regional weather forecasts'
           git fetch origin main
           git rebase origin/main
+          node scripts/check-public-secrets.mjs --outgoing
           git push origin main
           # The serialized publication workflow handles deployment after this run succeeds.

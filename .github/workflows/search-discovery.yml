@@ -17,16 +17,20 @@ concurrency:
   cancel-in-progress: false
 jobs:
   notify:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main'))
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           ref: ${{ (github.event.workflow_run.name == 'Generate SEO pages' || github.event.workflow_run.name == 'Refresh regional weather') && 'main' || github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Check indexed files before requesting publication
+        if: github.event.workflow_run.name == 'Generate SEO pages' || github.event.workflow_run.name == 'Refresh regional weather'
+        run: node scripts/check-public-secrets.mjs
       - name: Serialize publication and confirm the live commit
         id: publish
         env:

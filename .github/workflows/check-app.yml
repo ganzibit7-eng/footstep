@@ -1,7 +1,7 @@
 name: Application checks
 on:
   push:
-    branches: [main]
+    branches: [main, 'security/publish-guard-*']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -15,10 +15,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Check indexed files for private configuration and credentials
+        run: node scripts/check-public-secrets.mjs
       - name: Check application behavior and public data integrity
         run: node --test tests/*.cjs tests/*.mjs
-      - name: Prevent common private credentials from reaching the published tree
-        run: node scripts/check-public-secrets.mjs

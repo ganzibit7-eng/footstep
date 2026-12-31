@@ -97,6 +97,7 @@ concurrency:
 
 jobs:
   generate:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -142,6 +143,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No SEO page changes"
           else
+            node scripts/check-public-secrets.mjs --staged
             git commit -m "검색용 상세 페이지 자동 갱신"
             # Generator side effects outside the published allowlist can leave
             # tracked files dirty and cause git rebase to fail. The intended
@@ -154,5 +156,6 @@ jobs:
             fi
             git fetch origin main
             git rebase origin/main
+            node scripts/check-public-secrets.mjs --outgoing
             git push origin main
           fi
