@@ -45,6 +45,13 @@ test('all enriched identities are public records; photographs are intact with ri
    // The operator corrected only the two terrace names in the tourism office's pet rules.
    const expected=r.id==='kto_98af05fe-90f1-44ec-8505-65eea292533f'
     ? {...r.pet,etcAcmpyInfo:r.pet.etcAcmpyInfo.replace('그릴휘바, 카페휘바','레스토랑 헤세, 카페 헤세')}
+    : r.id==='kto_new_20261020b_754052'
+    ? {
+      "acmpyTypeCd": "하단 산책로(탄성매트 구간)는 슬링백 또는 반려견 유모차 이용 시 동반 가능",
+      "acmpyPsblCpam": "구간별 현장 안내 확인",
+      "acmpyNeedMtr": "하단 탄성매트 구간은 슬링백 또는 반려견 유모차(안내견 예외)",
+      "etcAcmpyInfo": "하단 탄성매트 구간은 목줄만 착용한 상태로는 이용할 수 없습니다. 안내견은 예외입니다. 그 밖의 구간은 현장 안내와 송파구청 공원녹지과에 확인해 주세요."
+    }
     : r.pet;
    assert.deepEqual(Conditions.evidence.conditions(r),expected,r.name);
    const rows=Conditions.get(r).map(x=>x.value).join('\n');

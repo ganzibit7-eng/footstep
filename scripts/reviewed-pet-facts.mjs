@@ -77,6 +77,8 @@ const reviewed={
 };
 
 export function reviewedFacts(item){
+ const operatorFacts=Conditions.evidence.operator(item)?.cardFacts;
+ if(operatorFacts)return operatorFacts;
  const landing=landingReview(item);
  if(landing&&!Conditions.evidence.caution(item))return landing.facts;
  if(item.id==='pub1788410826322_158_i7gfy0'&&item.name==='반디빌리지'){

@@ -60,17 +60,111 @@
   }
 };
 
-  function matchCorrection(p){return p?.id===correction.id&&p.name===correction.name&&p.address===correction.address&&p.lat!=null&&p.lng!=null&&Math.abs(Number(p.lat)-correction.lat)<0.000001&&Math.abs(Number(p.lng)-correction.lng)<0.000001&&(p.description===correction.description||p.description===correction.correctedDescription)?correction:null;}
-  function correct(p){return matchCorrection(p)?{...p,description:correction.correctedDescription}:p;}
-  function correctDescription(description){return description===correction.description?correction.correctedDescription:description;}
+  // Public operator and municipal corrections take priority over the older tourism record.
+  const recentCorrections = new Map([
+  {
+    "id": "kto_new_20261020_2867787",
+    "name": "팔숲",
+    "address": "경기도 남양주시 와부읍 경강로849번길 38-41",
+    "lat": 37.5633259864,
+    "lng": 127.2390585,
+    "originalDescription": "공식 관광 소개의 반려동물 동반 가능 안내 · 세부 허용 구역은 안내문과 운영기관 확인 · 동반가능동물: 미확인 · 견종·체중은 방문 전 문의 · 동반시 필요사항: 미확인 · 방문 전 문의 · 동반 관련 상세정보: 커피, 에이드, 스무디 등 여러 가지 음료 외에 스콘, 크로플, 브런치처럼 간단한 먹을거리도 주문할 수 있다. 반려동물 동반도 가능하다. · 문의: 0507-1479-0538 · 실내·객실·체험시설의 별도 출입 허용을 뜻하지 않습니다. 현재 운영·예약·허용 구역은 방문 전 확인해 주세요. · 공식안내: https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=2867787&langDiv=KOR 확인일: 2026-10-20",
+    "correctedDescription": "동반구분: 별도 야외 애견운동장(안내지도 ⑤)에서만 동반 가능 · 동반가능동물: 소형견·중형견·대형견 · 동반 관련 상세정보: 카페 실내와 일반 테라스는 반려견 출입이 불가합니다. 주말 입장 팔찌는 한 마리당 5,000원이며 평일 요금은 매장에 문의해 주세요. · 운영: 평일 11:00~19:00, 토·일 11:00~21:00, 연중무휴, 브런치 주문 마감 17:00 · 주차: 약 80대 무료 · 문의: 0507-1479-0538 · 공식안내: https://palsoop-forest-cafe.poeticshrimp1024.chatgpt.site/dogs/ 확인일: 2027-01-02",
+    "source": "https://palsoop-forest-cafe.poeticshrimp1024.chatgpt.site/dogs/",
+    "checked": "2027-01-02",
+    "cardFacts": [{"label":"허용 구역·제한","value":"별도 야외 애견운동장(안내지도 ⑤)에서만 동반 가능"},{"label":"실내·테라스","value":"카페 실내와 일반 테라스는 동반 불가"},{"label":"견종·크기 조건","value":"소형견·중형견·대형견"}],
+    "pet": {
+      "acmpyTypeCd": "별도 야외 애견운동장(안내지도 ⑤)에서만 동반 가능",
+      "acmpyPsblCpam": "소형견·중형견·대형견",
+      "etcAcmpyInfo": "카페 실내와 일반 테라스는 반려견 출입이 불가합니다. 주말 입장 팔찌는 한 마리당 5,000원이며 평일 요금은 매장에 문의해 주세요.",
+      "relaPosesFclty": "별도 야외 애견운동장"
+    },
+    "visitInfo": {
+      "source": "https://palsoop-forest-cafe.poeticshrimp1024.chatgpt.site/",
+      "sourceLabel": "팔숲 운영 안내",
+      "checked": "2027-01-02",
+      "phone": "0507-1479-0538",
+      "rows": [
+        {
+          "label": "영업시간",
+          "value": "평일 11:00~19:00 · 토·일 11:00~21:00"
+        },
+        {
+          "label": "쉬는 날",
+          "value": "연중무휴"
+        },
+        {
+          "label": "브런치 주문",
+          "value": "11:00~17:00"
+        },
+        {
+          "label": "주차",
+          "value": "전용 주차장 약 80대 무료"
+        },
+        {
+          "label": "문의처",
+          "value": "0507-1479-0538"
+        }
+      ],
+      "petNotes": [],
+      "links": [
+        {
+          "url": "https://palsoop-forest-cafe.poeticshrimp1024.chatgpt.site/dogs/",
+          "label": "반려견 이용 안내"
+        }
+      ]
+    }
+  },
+  {
+    "id": "kto_new_20261020b_754052",
+    "name": "석촌호수",
+    "address": "서울특별시 송파구 잠실동",
+    "lat": 37.507916,
+    "lng": 127.098944,
+    "originalDescription": "전구역 동반가능 · 동반가능동물: 전 견종 동반 가능 · 동반시 필요사항: 목줄 착용,반려동물 유모차 탑승,이동장(켄넬)사용 · 동반 관련 상세정보: - 맹견의 경우, 입마개 착용 필수 - 배변봉투 지참 및 배변처리 필수 · 사고 대비사항: 전 견종 동반 가능 · 문의: 서울 송파구청 공원녹지과 02-2147-3380 · 실내·객실·체험시설의 별도 출입 허용을 뜻하지 않습니다. 현재 운영·예약·허용 구역은 방문 전 확인해 주세요. · 공식안내: https://api.visitkorea.or.kr/#/hubTourSearchCatDetail?contentId=754052&langDiv=KOR 확인일: 2026-10-20",
+    "correctedDescription": "동반구분: 하단 산책로(탄성매트 구간)는 슬링백 또는 반려견 유모차 이용 시 동반 가능 · 동반시 필요사항: 하단 탄성매트 구간은 슬링백 또는 반려견 유모차(안내견 예외) · 동반 관련 상세정보: 하단 탄성매트 구간은 목줄만 착용한 상태로는 이용할 수 없습니다. 안내견은 예외입니다. 그 밖의 구간은 현장 안내와 송파구청 공원녹지과에 확인해 주세요. · 문의: 02-2147-3380 · 공식안내: https://www.songpa.go.kr/child/detailInfo.do?key=3626&resrceCd=TR0147-1000053 확인일: 2027-01-02",
+    "source": "https://www.songpa.go.kr/child/detailInfo.do?key=3626&resrceCd=TR0147-1000053",
+    "checked": "2027-01-02",
+    "checkedLabel": " 송파구 동반 안내 확인",
+    "cardFacts": [{"label":"하단 산책로","value":"탄성매트 구간은 슬링백 또는 반려견 유모차 필요(안내견 예외)"},{"label":"동반 조건","value":"하단 구간은 목줄만 착용해 이용할 수 없음"}],
+    "pet": {
+      "acmpyTypeCd": "하단 산책로(탄성매트 구간)는 슬링백 또는 반려견 유모차 이용 시 동반 가능",
+      "acmpyPsblCpam": "구간별 현장 안내 확인",
+      "acmpyNeedMtr": "하단 탄성매트 구간은 슬링백 또는 반려견 유모차(안내견 예외)",
+      "etcAcmpyInfo": "하단 탄성매트 구간은 목줄만 착용한 상태로는 이용할 수 없습니다. 안내견은 예외입니다. 그 밖의 구간은 현장 안내와 송파구청 공원녹지과에 확인해 주세요."
+    }
+  }
+].map(entry => [entry.id, entry]));
+
+  function matchHistoricCorrection(p){return p?.id===correction.id&&p.name===correction.name&&p.address===correction.address&&p.lat!=null&&p.lng!=null&&Math.abs(Number(p.lat)-correction.lat)<0.000001&&Math.abs(Number(p.lng)-correction.lng)<0.000001&&(p.description===correction.description||p.description===correction.correctedDescription)?correction:null;}
+  function matchCorrection(place) {
+    const recent = recentCorrections.get(place?.id);
+    if (recent && (place.description === recent.originalDescription || place.description === recent.correctedDescription)
+        && place.name === recent.name && place.address === recent.address
+        && place.lat != null && place.lng != null
+        && Math.abs(Number(place.lat) - recent.lat) < 0.000001
+        && Math.abs(Number(place.lng) - recent.lng) < 0.000001) return recent;
+    return matchHistoricCorrection(place);
+  }
+  function correct(place) {
+    const entry = matchCorrection(place);
+    return entry ? {...place, description:entry.correctedDescription} : place;
+  }
+  function correctDescription(description) {
+    return description === correction.description ? correction.correctedDescription : description;
+  }
   // In the browser PlacePhotos.load() installs the registry only on demand.
   const importedEvidence=evidence;
   const lookup=(key,p)=>(importedEvidence||root.PlaceEvidence)?.[key]?.(p)??null;
   evidence=Object.freeze({correct,correctDescription,
     operator:p=>matchCorrection(p)||lookup('operator',p),
     conditions:p=>matchCorrection(p)?.pet||lookup('conditions',p),
-    visit:p=>matchCorrection(p)?.visitInfo||lookup('visit',p),
-    notes:p=>matchCorrection(p)?.notes||lookup('notes',p),
+    visit(p) {
+      const entry = matchCorrection(p);
+      if (entry?.visitInfo) return entry.visitInfo;
+      return lookup('visit', entry?.originalDescription ? {...p, description:entry.originalDescription} : p);
+    },
+    notes:p=>matchCorrection(p)?(matchCorrection(p).notes||null):lookup('notes',p),
     camping:p=>lookup('camping',p),caution:p=>lookup('caution',p),
     get:p=>lookup('get',p),intro:p=>lookup('intro',p),
     culture:p=>lookup('culture',p),listing:p=>lookup('listing',p),
@@ -130,7 +224,7 @@
     return '<details class="place-cultural-info" style="margin:16px 0;padding:16px;border:1px solid #ddd3c4;border-radius:12px;background:#fffef9"><summary style="font-weight:700;cursor:pointer">공공자료의 동반 조건 · '+escape(info.written)+' 기록</summary><p role="note" style="font-size:13px;line-height:1.7;color:#6b5143">과거에 작성된 참고 자료입니다. 현재 동반 허용·크기·요금이 확인된 정보가 아니며, 위의 최근 안내와 다를 수 있습니다. 방문 전 운영기관에 확인해 주세요.</p><dl>'+rows.map(row=>'<div style="margin:10px 0"><dt style="font-size:12px;font-weight:700">'+escape(row.label)+'</dt><dd style="margin:4px 0 0;font-size:14px;line-height:1.7;overflow-wrap:anywhere">'+escape(row.value)+'</dd></div>').join('')+'</dl><p style="font-size:12px;line-height:1.7"><a href="https://www.data.go.kr/data/15111389/fileData.do" target="_blank" rel="noopener noreferrer">한국문화정보원 공공자료 ↗</a><br>자료 작성 '+escape(info.written)+' · 발자국 자료 대조 '+escape(info.checked)+'<br>자료 대조일은 운영정책 갱신일·현장 확인일과 다릅니다.</p></details>';
   }
   function visitPanel(place){const info=(evidence||root.PlaceEvidence)?.visit?.(place);if(!info)return '';return '<details class="place-visit-info" style="margin:16px 0;padding:16px;border:1px solid #ddd3c4;border-radius:12px;background:#fffef9"><summary style="font-weight:700;cursor:pointer">운영시간·주차·공식 이용 안내</summary><dl style="margin:14px 0">'+info.rows.map(row=>'<div style="margin:10px 0"><dt style="font-weight:700;font-size:13px">'+escape(row.label)+'</dt><dd style="margin:4px 0 0;white-space:pre-line;font-size:14px;line-height:1.7">'+escape(row.value)+'</dd></div>').join('')+'</dl>'+(info.petNotes.length?'<h3 style="font-size:15px">반려견 관련 추가 안내</h3>'+info.petNotes.map(note=>'<p style="white-space:pre-line;font-size:14px;line-height:1.7">'+escape(note)+'</p>').join(''):'')+'<p style="font-size:12px;line-height:1.7"><a href="'+escape(info.source)+'" target="_blank" rel="noopener noreferrer">'+escape(info.sourceLabel||'공식 관광 상세 자료')+' ↗</a> · 자료 조회 '+escape(info.checked)+'<br>방문 전 운영시간·요금·동반 조건을 운영기관에 확인해 주세요.</p>'+(info.links||[]).map(link=>'<p><a href="'+escape(link.url)+'" target="_blank" rel="noopener noreferrer">'+escape(link.label)+' ↗</a></p>').join('')+'</details>';}
-  function summary(place){const data=evidence||root.PlaceEvidence,operator=data?.operator?.(place);if(operator&&!operator.pet.acmpyPsblCpam)return operator.pet.acmpyTypeCd+' · 견종·체중은 매장 문의';const rows=get(place),caution=data?.caution?.(place);return (caution?caution.summary+' · ':'')+rows[1].value+' · 준비물: '+rows[2].value;}
+  function summary(place){const data=evidence||root.PlaceEvidence,operator=data?.operator?.(place);if(operator&&!operator.pet.acmpyPsblCpam)return operator.pet.acmpyTypeCd+' · 견종·체중은 매장 문의';if(operator?.cardFacts)return operator.cardFacts.map(row=>row.value).join(' · ');const rows=get(place),caution=data?.caution?.(place);return (caution?caution.summary+' · ':'')+rows[1].value+' · 준비물: '+rows[2].value;}
   function sourceDetails(place){
     // Some official records supply an operator name in policySource, not a URL.
     const policy=evidence.policySource(place);
@@ -159,7 +253,7 @@
   }
   function freshness(place,now=Date.now()){
     const data=evidence||root.PlaceEvidence,pet=data?.conditions(place),camp=data?.camping?.(place),operator=data?.operator?.(place),record=data?.get?.(place),checked=pet?(operator?.checked||record?.petChecked||record?.checked):camp?.checked;
-    if((pet||camp)&&/^\d{4}-\d{2}-\d{2}$/.test(checked||'')){const time=Date.parse(checked+'T00:00:00+09:00');if(Number.isFinite(time)&&new Date(time+9*3600000).toISOString().slice(0,10)===checked&&time<=now)return checked+(operator?' 매장 동반 안내 확인':' 공식 동반 자료 확인')+' · 당일 운영은 방문 전 확인';}
+    if((pet||camp)&&/^\d{4}-\d{2}-\d{2}$/.test(checked||'')){const time=Date.parse(checked+'T00:00:00+09:00');if(Number.isFinite(time)&&new Date(time+9*3600000).toISOString().slice(0,10)===checked&&time<=now)return checked+(operator?.checkedLabel||(operator?' 매장 동반 안내 확인':' 공식 동반 자료 확인'))+' · 당일 운영은 방문 전 확인';}
     const description=String(place?.description||'');
     const intro=data?.intro?.(place),introTime=Date.parse(String(intro?.checked)+'T00:00:00+09:00');
     if(intro&&/^\d{4}-\d{2}-\d{2}$/.test(intro.checked)&&Number.isFinite(introTime)&&new Date(introTime+9*3600000).toISOString().slice(0,10)===intro.checked&&introTime<=now)return intro.checked+' 공식 소개 대조 · 세부 허용 구역은 안내문·운영기관 확인';

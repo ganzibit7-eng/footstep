@@ -8,7 +8,16 @@ function matchesCoordinate(source, value) {
   return Number.isFinite(expected) && Number.isFinite(received) &&
     (expected === received || Number(expected.toPrecision(15)) === received);
 }
-function get(c){if(!c||(c.path!==null&&!Array.isArray(c.path))||(c.tags||[]).includes('동반 확인 필요'))return null;const r=records[c.id];if(!r||r.name!==c.name||!matchesCoordinate(r.lat,c.lat)||!matchesCoordinate(r.lng,c.lng)||r.pathSignature!==signature(c.path))return null;const source=String(c.description||c.desc||'').match(/공식안내:\s*(https:\/\/\S+)/)?.[1];return source===r.source?r:null;}
-function operatorURL(c){try{const u=new URL(get(c)?.operatorSource);return u.protocol==='https:'&&!u.username&&!u.password&&['www.namisum.com','www.guc.or.kr','www.incheon.go.kr','www.daejeon.go.kr','www.yongin.go.kr'].includes(u.hostname)?u.href:'';}catch{return '';}}
+const seokchonUpdate = {
+  "operatorSource": "https://www.songpa.go.kr/child/detailInfo.do?key=3626&resrceCd=TR0147-1000053",
+  "checkedDate": "2027-01-02",
+  "conditions": {
+    "동반구분": "하단 산책로(탄성매트 구간)는 슬링백 또는 반려견 유모차 이용 시 동반 가능",
+    "동반시 필요사항": "하단 탄성매트 구간은 슬링백 또는 반려견 유모차(안내견 예외)",
+    "동반 관련 상세정보": "하단 탄성매트 구간은 목줄만 착용한 상태로는 이용할 수 없습니다. 안내견은 예외입니다. 그 밖의 구간은 현장 안내와 송파구청 공원녹지과에 확인해 주세요."
+  }
+};
+function get(c){if(!c||(c.path!==null&&!Array.isArray(c.path))||(c.tags||[]).includes('동반 확인 필요'))return null;const r=records[c.id];if(!r||r.name!==c.name||!matchesCoordinate(r.lat,c.lat)||!matchesCoordinate(r.lng,c.lng)||r.pathSignature!==signature(c.path))return null;const source=String(c.description||c.desc||'').match(/공식안내:\s*(https:\/\/\S+)/)?.[1];if(source!==r.source)return null;return c.id==='c370'?{...r,...seokchonUpdate}:r;}
+function operatorURL(c){try{const u=new URL(get(c)?.operatorSource);return u.protocol==='https:'&&!u.username&&!u.password&&['www.namisum.com','www.guc.or.kr','www.incheon.go.kr','www.daejeon.go.kr','www.yongin.go.kr','www.songpa.go.kr'].includes(u.hostname)?u.href:'';}catch{return '';}}
 const api=Object.freeze({get,operatorURL});if(typeof module==='object'&&module.exports)module.exports=api;else root.CoursePetAccess=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
